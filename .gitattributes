@@ -1,2 +1,4 @@
 SOURCE/key-packages/thunderbird/thunderbird_78.12.0.orig.tar.xz filter=lfs diff=lfs merge=lfs -text
 DEBIANS/all/key-packages/supertux-data_0.6.2-1_all.deb filter=lfs diff=lfs merge=lfs -text
+DEBIANS/all/apps-desktop/supertux-data_0.6.2-1_all.deb filter=lfs diff=lfs merge=lfs -text
+**/supertux-data_*.deb filter=lfs diff=lfs merge=lfs -text
