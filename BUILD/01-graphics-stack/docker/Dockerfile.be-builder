@@ -1,0 +1,29 @@
+# SnipeOS-PPC — BE PowerPC builder host (amd64 tooling only).
+# Real compiles happen in a Debian Ports chroot under QEMU (powerpc|ppc64).
+# NEVER ppc64el.
+FROM debian:bookworm-slim
+
+ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8
+
+# Keep this lean — package builds run inside /chroots/$ARCH
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    debootstrap \
+    debian-ports-archive-keyring \
+    qemu-user-static \
+    binfmt-support \
+    dpkg-dev \
+    python3 \
+    patch \
+    rsync \
+    xz-utils \
+    wget \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /work
+COPY setup-chroot.sh build-inside.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/setup-chroot.sh /usr/local/bin/build-inside.sh
+
+VOLUME ["/chroots", "/work/out"]
+ENTRYPOINT ["/usr/local/bin/build-inside.sh"]

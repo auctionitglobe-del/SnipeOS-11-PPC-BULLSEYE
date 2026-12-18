@@ -1,0 +1,10 @@
+Description: Allow building xf86-video-vmware for big-endian PowerPC (parity).
+ Packaging used any-amd64/any-i386 only; add powerpc and ppc64.
+Author: SnipeOS-PPC
+Forwarded: not-needed
+
+--- a/debian/control
++++ b/debian/control
+@@ -Source: xserver-xorg-video-vmware
+-Architecture: any-amd64 any-i386
++Architecture: any-amd64 any-i386 powerpc ppc64

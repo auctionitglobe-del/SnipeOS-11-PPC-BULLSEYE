@@ -1,0 +1,17 @@
+# Compile queue — OOO step 2 for key-packages EXACT-MISS / COMPILE-GAP
+# order	package	exact_bullseye	source_pkg	source_ver	arch_target	status	notes
+1	libdrm-intel1	2.4.104-1	libdrm	2.4.104-1	ppc64	done	WE-COMPILED out/ppc64/libdrm-intel1_2.4.104-1_ppc64.deb (+ stack)
+2	xserver-xorg-video-intel	2:2.99.917+git20200714-1+b1	xserver-xorg-video-intel	2:2.99.917+git20200714-1	ppc64	done	WE-COMPILED (SNA off; libdrm_intel /usr symlink for shlibdeps)
+3	xserver-xorg-video-vmware	1:13.3.0-3	xserver-xorg-video-vmware	1:13.3.0-3	ppc64	done	WE-COMPILED (no libxatracker)
+4	bash	5.1-2+b3	bash	5.1-2	ppc64	done	WE-COMPILED bash_5.1-2_ppc64.deb (+builtins/static/doc)
+5	coreutils	8.32-4+b1	coreutils	8.32-4	ppc64	done	WE-COMPILED out/ppc64/coreutils_8.32-4_ppc64.deb
+6	zenity	3.32.0-6	zenity	3.32.0-6	ppc64	done	WE-COMPILED (webkit4.1 + GTK_LABEL)
+7	libayatana-ido3-0.4-0	0.8.2-1	ayatana-ido	0.8.2-1	ppc64	done	WE-COMPILED
+8	lxqt-qtplugin	0.16.0-1	lxqt-qtplugin	0.16.0-1	ppc64	done	WE-COMPILED lxqt-qtplugin_0.16.0-1_ppc64.deb
+9	mokutil	0.3.0+1538710437.fb6250f-1+b1	mokutil	0.3.0+1538710437.fb6250f-1	ppc64	stand-in-none	no libefivar-dev on BE
+10	shim-unsigned	15.4-7	shim	15.4-7	ppc64	stand-in-none	no gnu-efi/sbsigntool/pesign on BE
+11	shim-helpers-amd64-signed	1+15.4+7	shim-helpers-amd64-signed	1+15.4+7	ppc64	stand-in-none	amd64 EFI blob
+12	darktable	3.4.1-5	darktable	3.4.1-5	ppc64	done	WE-COMPILED darktable_3.4.1-5_ppc64.deb (BE endian + GCC16 omp -include)
+13	kodi	2:19.1+dfsg2-2	kodi	2:19.1+dfsg2-2	ppc64	done	WE-COMPILED kodi_19.1+dfsg2-2_ppc64.deb (+ bin/data; day-1 ffmpeg 4.3.2)
+14	thunderbird	1:78.12.0-1	thunderbird	1:78.12.0-1	ppc64	done	WE-COMPILED thunderbird_78.12.0-1_ppc64.deb (+lightning/l10n; rustc1.48/ICU67/elfv1 stub/mozwayland)
+15	wine32/wine64	5.0.3-3	wine	5.0.3-3	ppc64	stand-in-none	PCONTEXT/winnt.h on ppc64

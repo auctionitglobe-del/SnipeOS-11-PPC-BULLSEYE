@@ -1,0 +1,16 @@
+Docker BE builder status (2026-11-16)
+
+DONE:
+- Docker (debian docker.io 26.x) working
+- QEMU binfmt: qemu-ppc, qemu-ppc64 (BE — not ppc64le)
+- Image: snipeos-ppc-be-builder:bookworm
+- Volume: snipeos-ppc-be-chroots
+- ppc64 Ports sid chroot: READY
+- FIRST BUILD OK: xserver-xorg-input-wacom_0.34.99.1-1_ppc64.deb
+  → out/ppc64/
+
+NEXT:
+  ./docker/build-be.sh powerpc wacom     # needs powerpc chroot bootstrap
+  ./docker/build-be.sh ppc64 libdrm
+  ./docker/build-be.sh ppc64 video-intel
+  ./docker/build-be.sh ppc64 video-vmware

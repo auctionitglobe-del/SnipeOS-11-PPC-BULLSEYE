@@ -1,0 +1,6 @@
+package	bullseye_exact	source	source_version	be_blocker	compile_status	out_powerpc	out_ppc64	notes
+libdrm-intel1	2.4.104-1	libdrm	2.4.104-1	debian/control Architecture x86-only	sources-ready		need Arch widen + rebuild; Intel GPU N/A on G5 but parity gap
+xserver-xorg-input-wacom	0.34.99.1-1+b1	xf86-input-wacom	0.34.99.1-1	exact +b1 is amd64 binNMU; built source 0.34.99.1-1	built-ppc64		out/ppc64/xserver-xorg-input-wacom_0.34.99.1-1_ppc64.deb (Architecture: ppc64)
+xserver-xorg-video-intel	2:2.99.917+git20200714-1+b1	xserver-xorg-video-intel	2:2.99.917+git20200714-1	debian/control Architecture x86-only	sources-ready		need Arch widen + rebuild
+xserver-xorg-video-vmware	1:13.3.0-3	xserver-xorg-video-vmware	1:13.3.0-3	debian/control Architecture any-amd64/any-i386	sources-ready		need Arch widen + rebuild
+

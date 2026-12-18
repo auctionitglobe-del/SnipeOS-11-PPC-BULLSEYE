@@ -1,0 +1,20 @@
+Description: Emit libdrm-intel1 on big-endian PowerPC for SnipeOS-PPC day-1 parity.
+ Enable both debian/control Architecture and debian/rules -Dintel=true for
+ powerpc/ppc64 (control alone still left meson with -Dintel=false).
+Author: SnipeOS-PPC
+Forwarded: not-needed
+
+--- a/debian/control
++++ b/debian/control
+@@ -Package: libdrm-intel1
+-Architecture: amd64 i386 kfreebsd-amd64 kfreebsd-i386 hurd-i386 x32
++Architecture: amd64 i386 kfreebsd-amd64 kfreebsd-i386 hurd-i386 x32 powerpc ppc64
+
+--- a/debian/rules
++++ b/debian/rules
+@@ -Intel is only on x86:
+-ifneq (,$(filter amd64 i386,$(DEB_HOST_ARCH_CPU)))
++ifneq (,$(filter amd64 i386 powerpc ppc64,$(DEB_HOST_ARCH_CPU)))
+ ifneq (,$(filter linux kfreebsd hurd,$(DEB_HOST_ARCH_OS)))
+ 	INTEL = yes
+ endif

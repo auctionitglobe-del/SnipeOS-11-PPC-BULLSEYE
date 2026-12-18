@@ -1,0 +1,10 @@
+Description: Allow building xf86-video-intel for big-endian PowerPC (parity).
+ Upstream packaging limited Architecture to x86; widen for powerpc/ppc64.
+Author: SnipeOS-PPC
+Forwarded: not-needed
+
+--- a/debian/control
++++ b/debian/control
+@@ -Source: xserver-xorg-video-intel
+-Architecture: amd64 i386 kfreebsd-amd64 kfreebsd-i386 x32
++Architecture: amd64 i386 kfreebsd-amd64 kfreebsd-i386 x32 powerpc ppc64
