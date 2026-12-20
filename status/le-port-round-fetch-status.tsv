@@ -3,13 +3,13 @@ libqt6core6t64	fetched-ports-be	ppc64,powerpc	6.11.2+dfsg-10
 liblerc4	WE-COMPILED	ppc64	4.0.0+ds-5; dropped architecture-is-little-endian
 libefivar1t64	WE-COMPILED	ppc64	39-2; widened arches
 libefiboot1t64	WE-COMPILED	ppc64	same source efivar 39-2
-libsvtav1enc2	WE-COMPILED	ppc64	2.3.0+dfsg-1; QEMU LTO ok
 cpp-14-x86-64-linux-gnu	skip-x86-cross	-	cross-to-x86; use native gcc-14
 g++-14-x86-64-linux-gnu	skip-x86-cross	-	cross-to-x86
 gcc-14-x86-64-linux-gnu	skip-x86-cross	-	cross-to-x86
 cpp-x86-64-linux-gnu	skip-x86-cross	-	cross-to-x86 meta
-libupnp17t64	compile-retry	ppc64	drop libupnp-doc + -N; libs already built once
-libx265-215	compile-retry	ppc64	cmake4 policy/min version patch
+libsvtav1enc2	WE-COMPILED	ppc64	2.3.0+dfsg-1
+libx265-215	WE-COMPILED	ppc64	4.1-2; cmake4 policy patches
+libupnp17t64	compile-retry	ppc64	DH_OPTIONS -Nlibupnp-doc
 libicu76	queued	-	source staged
 libperl5.40	queued	-	heavy
 libdnnl3.6	queued	-	onednn; LE-oriented arches

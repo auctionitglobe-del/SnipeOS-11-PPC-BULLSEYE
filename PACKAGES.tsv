@@ -425,3 +425,7 @@ thunderbird-l10n-zh-tw	-	78.12.0-1	all	key-packages	we-compiled	DEBIANS/all/key-
 libsvtav1enc2	2.3.0+dfsg-1	ppc64	apps-desktop	WE-COMPILED-le-port
 libsvtav1enc-dev	2.3.0+dfsg-1	ppc64	apps-desktop	WE-COMPILED-le-port
 svt-av1	2.3.0+dfsg-1	ppc64	apps-desktop	WE-COMPILED-le-port
+libx265-215	4.1-2	ppc64	apps-desktop	WE-COMPILED-le-port
+libx265-dev	4.1-2	ppc64	apps-desktop	WE-COMPILED-le-port
+x265	4.1-2	ppc64	apps-desktop	WE-COMPILED-le-port
+libx265-doc	4.1-2	all	apps-desktop	WE-COMPILED-le-port
