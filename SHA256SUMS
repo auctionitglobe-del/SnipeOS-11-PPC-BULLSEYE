@@ -3306,3 +3306,6 @@ d0e253400ffd86f44d31b863b43bb56cf1f2d842643292cfdb1ea114a2ce3e81  ./status/FINAL
 0317d3c337dc92efb0e7cee9aa2b9dd7f914e3e42b956b07579064ebf0079a4d  ./status/next-round-be-fetch-status.tsv
 ec423642d8447588c3387fe0ea7be93e96895f5f9d2371d321976a507d79184e  ./status/next-round-bullseye-backports.tsv
 c951bb07aadf581ae726b6e5cc58eeb05fdba21cb4dd5caefd176024e5273212  ./wanted-bullseye-exact.tsv
+812a64ab1b51cd48357362c6c06c33572880f488d7cc80d32b923a8454b7fa4b  DEBIANS/ppc64/apps-desktop/libsvtav1enc2_2.3.0+dfsg-1_ppc64.deb
+a4e2d5d53954e156cdf3e127305b7e4a0c2b379d936e6989184cf9331d682b88  DEBIANS/ppc64/apps-desktop/libsvtav1enc-dev_2.3.0+dfsg-1_ppc64.deb
+99e2d06a3b07436ab9fcc00cd7fd559e3adc9830fe4bac528a61d5290acacc6f  DEBIANS/ppc64/apps-desktop/svt-av1_2.3.0+dfsg-1_ppc64.deb
