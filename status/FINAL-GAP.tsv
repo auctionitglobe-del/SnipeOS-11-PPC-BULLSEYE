@@ -59,7 +59,6 @@ libpython3.13-minimal	3.13.5-2+deb13u5	never-in-bullseye-or-bpo	no amd64/all ent
 libpython3.13-stdlib	3.13.5-2+deb13u5	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libqmobipocket6-2	4:25.04.0-1	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libqt6bodymovin6	6.8.2-2	be-compile-gap	no BE binary on current Ports sid
-libqt6core6t64	6.8.2+dfsg-9+deb13u2	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libqt6webenginecore6	6.8.2+dfsg-4	be-compile-gap	no BE binary on current Ports sid
 libqt6webenginecore6-bin	6.8.2+dfsg-4	be-compile-gap	no BE binary on current Ports sid
 libqt6webenginequick6	6.8.2+dfsg-4	be-compile-gap	no BE binary on current Ports sid

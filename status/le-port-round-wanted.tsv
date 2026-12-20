@@ -1,0 +1,15 @@
+package	ppc64el_ver	source	priority	notes
+libqt6core6t64	6.11.2+dfsg-10	qt6-base	0-fetched-be	already on Ports BE — fetch only
+liblerc4	4.3.1+ds-1	lerc	1-compile	small; first BE attempt
+libupnp17t64	1:1.14.31-1	pupnp	1-compile	small
+libefivar1t64	39-2+b2	efivar	1-compile	EFI; may be low value on Power
+libefiboot1t64	39-2+b2	efivar	1-compile	same source as libefivar1t64
+libsvtav1enc2	2.3.0+dfsg-1	svt-av1	2-compile	medium
+libx265-215	4.1-4+b2	x265	2-compile	medium; assembly may need BE care
+libicu76	76.1-4+b1	icu	3-compile	large
+libperl5.40	5.40.1-8	perl	3-compile	very large
+libdnnl3.6	3.14.2+ds-1	onednn	3-compile	often x86-oriented kernels
+cpp-14-x86-64-linux-gnu	14.4.0-6cross1	gcc-14-cross	9-skip-x86-cross	cross-compiler *to* x86-64; not a Power native runtime
+g++-14-x86-64-linux-gnu	14.4.0-6cross1	gcc-14-cross	9-skip-x86-cross	same
+gcc-14-x86-64-linux-gnu	14.4.0-6cross1	gcc-14-cross	9-skip-x86-cross	same
+cpp-x86-64-linux-gnu	4:16.2.0-2	gcc-defaults	9-skip-x86-cross	meta cross to x86-64
