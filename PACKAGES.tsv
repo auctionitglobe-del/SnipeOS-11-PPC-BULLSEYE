@@ -429,3 +429,6 @@ libx265-215	4.1-2	ppc64	apps-desktop	WE-COMPILED-le-port
 libx265-dev	4.1-2	ppc64	apps-desktop	WE-COMPILED-le-port
 x265	4.1-2	ppc64	apps-desktop	WE-COMPILED-le-port
 libx265-doc	4.1-2	all	apps-desktop	WE-COMPILED-le-port
+libupnp17t64	1.14.20-1+deb13u1	ppc64	apps-desktop	WE-COMPILED-le-port
+libupnp-dev	1.14.20-1+deb13u1	ppc64	apps-desktop	WE-COMPILED-le-port
+libixml11t64	1.14.20-1+deb13u1	ppc64	apps-desktop	WE-COMPILED-le-port

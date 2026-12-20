@@ -3312,3 +3312,6 @@ a4e2d5d53954e156cdf3e127305b7e4a0c2b379d936e6989184cf9331d682b88  DEBIANS/ppc64/
 5125e07fa2b0fc92f6f18ac2e8970eb46f1563b8962fa6bb94ccfa5aaba7dc5b  DEBIANS/ppc64/apps-desktop/libx265-dev_4.1-2_ppc64.deb
 47e6aadb0b383981fd5ad18d684f01bbf1c142547b420fff78f816acf08cbc2a  DEBIANS/ppc64/apps-desktop/x265_4.1-2_ppc64.deb
 3b931af801ef85db5071eef92955429fd8d6e6c0d26e4de22054bc139d57d783  DEBIANS/all/apps-desktop/libx265-doc_4.1-2_all.deb
+f9c9cfa1b7274e6dcb09c4f25370cb85d2d8bd9cd8b38347dcf693dfdc3d213e  DEBIANS/ppc64/apps-desktop/libupnp17t64_1.14.20-1+deb13u1_ppc64.deb
+2dcee7442ea73696e6dd59f9387a8d70d7f5dc579fd923c13bbe0b203f52acbe  DEBIANS/ppc64/apps-desktop/libupnp-dev_1.14.20-1+deb13u1_ppc64.deb
+9d4e251867c8ac4e338e5b6ed139f07e8ce528050331a410007af0695c4ca2e9  DEBIANS/ppc64/apps-desktop/libixml11t64_1.14.20-1+deb13u1_ppc64.deb
