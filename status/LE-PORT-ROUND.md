@@ -1,15 +1,17 @@
-# LE→BE port round (FINAL-GAP ppc64el-only + 1 BE)
+# LE→BE port round status
 
-## Fetched (Ports BE)
-- `libqt6core6t64` 6.11.2+dfsg-10 — ppc64 + powerpc
+## Done
+- **libqt6core6t64** — fetched Ports BE (ppc64+powerpc)
+- **liblerc4** — WE-COMPILED ppc64 (dropped LE-only build-dep)
+- **libefivar1t64 / libefiboot1t64** — WE-COMPILED ppc64 (efivar 39-2)
+- **4× x86-64 cross packages** — skipped (not Power native)
 
-## Compile queue (Debian source → BE chroot, SnipeOS 11 delivery tree)
-Sources under `SOURCE/apps-desktop/le-port-round/` and compile-gaps sources.
-Target binaries: liblerc4, libupnp17t64, libefivar1t64/libefiboot1t64, libsvtav1enc2, libx265-215, then icu76 / perl5.40 / onednn.
-
-## Skipped (x86-64 cross toolchains)
-- `gcc-14-x86-64-linux-gnu`, `g++-14-x86-64-linux-gnu`, `cpp-14-x86-64-linux-gnu`, `cpp-x86-64-linux-gnu`
-  These are cross-compilers *to* x86-64. On Power use native `gcc-14` / `g++-14` instead.
+## In flight / next
+- pupnp (`libupnp17t64`) — archive built; packaging failed on docs (fix ready)
+- svt-av1 / x265 — compiling under QEMU (LTO slow)
+- icu76 / perl5.40 / onednn — sources staged
 
 ## Snipe-branded
-See `docs/SNIPE-BRANDED-GAP.md` (17 packages).
+See `docs/SNIPE-BRANDED-GAP.md` — **17** packages.
+
+FINAL-GAP remaining: **89**

@@ -1,6 +1,4 @@
 package	trixie_or_note_ver	reason	detail
-cpp-14-x86-64-linux-gnu	14.2.0-19	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
-cpp-x86-64-linux-gnu	4:14.2.0-1	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 firmware-ast	20140808-10	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 firmware-cirrus	20250410-2	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 firmware-intel-graphics	20250410-2	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
@@ -9,8 +7,6 @@ firmware-marvell-prestera	20250410-2	never-in-bullseye-or-bpo	no amd64/all entry
 firmware-mediatek	20250410-2	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 firmware-nvidia-graphics	20250410-2	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 firmware-nvidia-tesla-535-gsp	535.274.02-1~deb13u1	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
-g++-14-x86-64-linux-gnu	14.2.0-19	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
-gcc-14-x86-64-linux-gnu	14.2.0-19	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 grub-efi-amd64-unsigned	2.12-9+deb13u2	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 kde-style-breeze-qt5	4:6.3.5-1	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libabsl20240722	20240722.0-4	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
@@ -22,8 +18,6 @@ libboost-thread1.83.0	1.83.0-4.2	never-in-bullseye-or-bpo	no amd64/all entry in 
 libdcmtk19	3.6.9-5+deb13u3	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libdisplay-info2	0.2.0-2	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libdnnl3.6	3.7.2+ds-2	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
-libefiboot1t64	38-3.1+b1	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
-libefivar1t64	38-3.1+b1	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libembree4-4	4.3.3+dfsg-1	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libfishcamp1t64	1.2+20220607003151-3	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libfm-qt6-15	2.1.0-1+b1	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
@@ -36,7 +30,6 @@ libicu76	76.1-4	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 in
 libigdgmm12	22.7.2+ds1-1	skip-intel-only	no Power GPU need
 libimath-3-1-29t64	3.1.12-1+b3	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libjim0.83	0.83-2	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
-liblerc4	4.0.0+ds-5	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libllvm19	1:19.1.7-3+b1	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libntfs-3g89t64	1:2022.10.3-5+deb13u3	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libonnxruntime1.21	1.21.0+dfsg-1	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index

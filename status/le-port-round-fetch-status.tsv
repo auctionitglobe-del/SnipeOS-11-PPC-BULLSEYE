@@ -1,6 +1,15 @@
 package	status	arches	notes
-libqt6core6t64	fetched-ports-be	ppc64,powerpc	6.11.2+dfsg-10 from current Ports
-cpp-14-x86-64-linux-gnu	skip-x86-cross	-	cross-to-x86; use native gcc-14 on BE instead
+libqt6core6t64	fetched-ports-be	ppc64,powerpc	6.11.2+dfsg-10
+liblerc4	WE-COMPILED	ppc64	4.0.0+ds-5; dropped architecture-is-little-endian
+libefivar1t64	WE-COMPILED	ppc64	39-2; widened arches
+libefiboot1t64	WE-COMPILED	ppc64	same source efivar 39-2
+cpp-14-x86-64-linux-gnu	skip-x86-cross	-	cross-to-x86; use native gcc-14
 g++-14-x86-64-linux-gnu	skip-x86-cross	-	cross-to-x86
 gcc-14-x86-64-linux-gnu	skip-x86-cross	-	cross-to-x86
 cpp-x86-64-linux-gnu	skip-x86-cross	-	cross-to-x86 meta
+libupnp17t64	compile-in-progress	ppc64	build ok; dh_install doc fail — retry dropping libupnp-doc
+libsvtav1enc2	compile-in-progress	ppc64	LTO link under qemu
+libx265-215	queued	ppc64	after svt-av1
+libicu76	queued	-	source staged
+libperl5.40	queued	-	heavy
+libdnnl3.6	queued	-	onednn; LE-oriented arches
