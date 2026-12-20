@@ -1,0 +1,699 @@
+package	trixie_ver	class	bullseye_related	bpo_related	ports_be	action
+libqt6bodymovin6	6.8.2-2	be-compile-gap	-	-	-	already-listed-gap
+libqt6webenginecore6	6.8.2+dfsg-4	be-compile-gap	-	-	-	already-listed-gap
+libqt6webenginecore6-bin	6.8.2+dfsg-4	be-compile-gap	-	-	-	already-listed-gap
+libqt6webenginequick6	6.8.2+dfsg-4	be-compile-gap	-	-	-	already-listed-gap
+qml6-module-qtquick-nativestyle	6.8.2+dfsg-7	be-compile-gap	-	-	-	already-listed-gap
+qml6-module-qtwebengine	6.8.2+dfsg-4	be-compile-gap	-	-	-	already-listed-gap
+libdcmtk19	3.6.9-5+deb13u3	bpo-related-only	-	libdcmtk17=3.6.7-6~bpo11+1	-	consider-bpo-src-compile-for-BE
+libqt6core6t64	6.8.2+dfsg-9+deb13u2	bpo-related-only	-	libqt6core6=6.4.2+dfsg-9~bpo11+1	ppc64:6.11.2+dfsg-10,powerpc:6.11.2+dfsg-10	consider-bpo-src-compile-for-BE
+dbus-bin	1.16.2-2	bullseye-provides	dbus=1.12.20-2	-	-	use-providing-package
+dbus-daemon	1.16.2-2	bullseye-provides	dbus=1.12.20-2	-	-	use-providing-package
+dbus-session-bus-common	1.16.2-2	bullseye-provides	dbus=1.12.20-2	-	-	use-providing-package
+dbus-system-bus-common	1.16.2-2	bullseye-provides	dbus=1.12.20-2	-	-	use-providing-package
+g++-x86-64-linux-gnu	4:14.2.0-1	bullseye-provides	g++=4:10.2.1-1	-	-	use-providing-package
+gcc-x86-64-linux-gnu	4:14.2.0-1	bullseye-provides	gcc=4:10.2.1-1	-	-	use-providing-package
+gir1.2-girepository-2.0	1.84.0-1	bullseye-provides	gir1.2-glib-2.0=1.66.1-1+b1	-	-	use-providing-package
+python3-numpy-dev	1:2.2.4+ds-1	bullseye-provides	python3-numpy=1:1.19.5-1	-	-	use-providing-package
+cpp-14	14.2.0-19	bullseye-related-or-src	cpp-9=9.3.0-22;cpp-10=10.2.1-6	-	ppc64:14.4.0-6,powerpc:14.4.0-6	stand-in-or-rebuild-from-bullseye-src
+dcmtk-data	3.6.9-5+deb13u3	bullseye-related-or-src	dcmtk=3.6.5-1;src:dcmtk→dcmtk,dcmtk-doc,libdcmtk-dev;src:dcmtk=3.6.5-1 bins=dcmtk,dcmtk-doc,libdcmtk-dev,libdcmtk15	dcmtk=3.6.7-6~bpo11+1;src:dcmtk	ppc64:3.7.0+really3.7.0-7,powerpc:3.7.0+really3.7.0-7	stand-in-or-rebuild-from-bullseye-src
+fonts-dejavu-mono	2.37-8	bullseye-related-or-src	fonts-dejavu=2.37-2;src:fonts-dejavu→fonts-dejavu,fonts-dejavu-core,fonts-dejavu-extra;src:fonts-dejavu=2.37-2 bins=fonts-dejavu,fonts-dejavu-core,fonts-dejavu-extra	-	ppc64:2.37-9,powerpc:2.37-9	stand-in-or-rebuild-from-bullseye-src
+fonts-liberation-sans-narrow	1:1.07.6-4	bullseye-related-or-src	fonts-liberation=1:1.07.4-11;src:fonts-liberation→fonts-liberation;src:fonts-liberation=1:1.07.4-11 bins=fonts-liberation	-	ppc64:1:1.07.6-4,powerpc:1:1.07.6-4	stand-in-or-rebuild-from-bullseye-src
+g++-14	14.2.0-19	bullseye-related-or-src	g++-9=9.3.0-22;g++-10=10.2.1-6	-	ppc64:14.4.0-6,powerpc:14.4.0-6	stand-in-or-rebuild-from-bullseye-src
+gcc-14	14.2.0-19	bullseye-related-or-src	gcc-10=10.2.1-6;src:gcc-10→cpp-10,g++-10,g++-10-multilib;gcc-9=9.3.0-22	-	ppc64:14.4.0-6,powerpc:14.4.0-6	stand-in-or-rebuild-from-bullseye-src
+gcc-14-base	14.2.0-19	bullseye-related-or-src	gcc-10=10.2.1-6;src:gcc-10→cpp-10,g++-10,g++-10-multilib;gcc-9=9.3.0-22	-	ppc64:14.4.0-6,powerpc:14.4.0-6	stand-in-or-rebuild-from-bullseye-src
+gcr4	4.4.0.1-3	bullseye-related-or-src	gcr=3.38.1-2;src:gcr→gcr,gir1.2-gck-1,gir1.2-gcr-3;src:gcr=3.38.1-2 bins=gcr,gir1.2-gck-1,gir1.2-gcr-3,libgck-1-0	-	ppc64:4.4.1-3,powerpc:4.4.1-3	stand-in-or-rebuild-from-bullseye-src
+initramfs-tools-bin	0.148.4	bullseye-related-or-src	initramfs-tools=0.140;src:initramfs-tools→initramfs-tools,initramfs-tools-core;src:initramfs-tools=0.140 bins=initramfs-tools,initramfs-tools-core	-	ppc64:0.151,powerpc:0.151	stand-in-or-rebuild-from-bullseye-src
+isa-support	27	bullseye-related-or-src	src:isa-support=6 bins=sse3-support,sse4.2-support	-	ppc64:34,powerpc:34	stand-in-or-rebuild-from-bullseye-src
+kde-style-breeze-data	4:6.3.5-1	bullseye-related-or-src	kde-style-breeze=4:5.20.5-4	-	ppc64:4:6.7.4-1,powerpc:4:6.7.4-1	stand-in-or-rebuild-from-bullseye-src
+kded6	6.13.0-1	bullseye-related-or-src	src:kded→kded5,kded5-dev;src:kded=5.78.0-2 bins=kded5,kded5-dev	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+kio6	6.13.0-6	bullseye-related-or-src	kio=5.78.0-5;src:kio→kio,libkf5kio-dev,libkf5kio-doc;src:kio=5.78.0-5 bins=kio,libkf5kio-dev,libkf5kio-doc,libkf5kiocore5	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libaccounts-qt6-1	1.17-4+b1	bullseye-related-or-src	libaccounts-qt5-1=1.16-2	-	ppc64:1.17-4+b2,powerpc:1.17-4+b2	stand-in-or-rebuild-from-bullseye-src
+libamd3	1:7.10.1+dfsg-1	bullseye-related-or-src	libamd2=1:5.8.1+dfsg-2	-	ppc64:1:7.14.1+dfsg-1,powerpc:1:7.14.1+dfsg-1	stand-in-or-rebuild-from-bullseye-src
+libappstream5	1.0.5-1	bullseye-related-or-src	libappstream4=0.14.4-1	-	ppc64:1.2.3-1,powerpc:1.1.6-1	stand-in-or-rebuild-from-bullseye-src
+libarchive13t64	3.7.4-4+deb13u1	bullseye-related-or-src	src:libarchive→libarchive-dev,libarchive-tools,libarchive13;libarchive13=3.4.3-2+b1;src:libarchive=3.4.3-2+b1 bins=libarchive-dev,libarchive-tools,libarchive13	-	ppc64:3.8.11-1,powerpc:3.8.11-1	stand-in-or-rebuild-from-bullseye-src
+libaribb24-0t64	1.0.3-2.1+b2	bullseye-related-or-src	libaribb24-0=1.0.3-2	-	ppc64:1.0.3-3+b1,powerpc:1.0.3-3+b1	stand-in-or-rebuild-from-bullseye-src
+libarpack2t64	3.9.1-6	bullseye-related-or-src	libarpack2=3.8.0-1	-	ppc64:3.9.1-6+b2,powerpc:3.9.1-6+b2	stand-in-or-rebuild-from-bullseye-src
+libasan8	14.2.0-19	bullseye-related-or-src	libasan6=10.2.1-6;libasan5=9.3.0-22	-	ppc64:17-20261212-2,powerpc:17-20261212-2	stand-in-or-rebuild-from-bullseye-src
+libasound2t64	1.2.14-1+deb13u1	bullseye-related-or-src	libasound2=1.2.4-1.1	-	ppc64:1.2.16.1-3,powerpc:1.2.16.1-3	stand-in-or-rebuild-from-bullseye-src
+libassuan9	3.0.2-2	bullseye-related-or-src	src:libassuan→libassuan-dev,libassuan-mingw-w64-dev,libassuan0;src:libassuan=2.5.3-7.1 bins=libassuan-dev,libassuan-mingw-w64-dev,libassuan0	-	ppc64:3.0.2-2+b2,powerpc:3.0.2-2+b2	stand-in-or-rebuild-from-bullseye-src
+libatk-bridge2.0-0t64	2.56.2-1+deb13u2	bullseye-related-or-src	libatk-bridge2.0-0=2.38.0-1	libatk-bridge2.0-0=2.38.0-4~bpo11+1	ppc64:2.62.2-1,powerpc:2.62.2-1	stand-in-or-rebuild-from-bullseye-src
+libatk1.0-0t64	2.56.2-1+deb13u2	bullseye-related-or-src	libatk1.0-0=2.36.0-2	libatk1.0-0=2.38.0-1~bpo11+1	ppc64:2.62.2-1,powerpc:2.62.2-1	stand-in-or-rebuild-from-bullseye-src
+libatopology2t64	1.2.14-1+deb13u1	bullseye-related-or-src	libatopology2=1.2.4-1.1	-	ppc64:1.2.16.1-3,powerpc:1.2.16.1-3	stand-in-or-rebuild-from-bullseye-src
+libatspi2.0-0t64	2.56.2-1+deb13u2	bullseye-related-or-src	libatspi2.0-0=2.38.0-4	libatspi2.0-0=2.44.1-1~bpo11+1	ppc64:2.62.2-1,powerpc:2.62.2-1	stand-in-or-rebuild-from-bullseye-src
+libavcodec61	7:7.1.5-0+deb13u1	bullseye-related-or-src	libavcodec58=7:4.3.2-0+deb11u2	-	-	stand-in-or-rebuild-from-bullseye-src
+libavdevice61	7:7.1.5-0+deb13u1	bullseye-related-or-src	libavdevice58=7:4.3.2-0+deb11u2	-	-	stand-in-or-rebuild-from-bullseye-src
+libavfilter10	7:7.1.5-0+deb13u1	bullseye-related-or-src	libavfilter7=7:4.3.2-0+deb11u2	-	-	stand-in-or-rebuild-from-bullseye-src
+libavformat61	7:7.1.5-0+deb13u1	bullseye-related-or-src	libavformat58=7:4.3.2-0+deb11u2	-	-	stand-in-or-rebuild-from-bullseye-src
+libavif16	1.2.1-1.2	bullseye-related-or-src	src:libavif→libavif-bin,libavif-dev,libavif-gdk-pixbuf;src:libavif=0.8.4-2 bins=libavif-bin,libavif-dev,libavif-gdk-pixbuf,libavif9	src:libavif;libavif13=0.9.3-2~bpo11+1	ppc64:1.4.2-1,powerpc:1.4.2-1	stand-in-or-rebuild-from-bullseye-src
+libavutil59	7:7.1.5-0+deb13u1	bullseye-related-or-src	libavutil56=7:4.3.2-0+deb11u2	-	-	stand-in-or-rebuild-from-bullseye-src
+libblockdev-crypto3	3.3.0-2.1	bullseye-related-or-src	libblockdev-crypto2=2.25-2	-	ppc64:3.6.0-2,powerpc:3.6.0-2	stand-in-or-rebuild-from-bullseye-src
+libblockdev-fs3	3.3.0-2.1	bullseye-related-or-src	libblockdev-fs2=2.25-2	-	ppc64:3.6.0-2,powerpc:3.6.0-2	stand-in-or-rebuild-from-bullseye-src
+libblockdev-loop3	3.3.0-2.1	bullseye-related-or-src	libblockdev-loop2=2.25-2	-	ppc64:3.6.0-2,powerpc:3.6.0-2	stand-in-or-rebuild-from-bullseye-src
+libblockdev-mdraid3	3.3.0-2.1	bullseye-related-or-src	libblockdev-mdraid2=2.25-2	-	ppc64:3.6.0-2,powerpc:3.6.0-2	stand-in-or-rebuild-from-bullseye-src
+libblockdev-part3	3.3.0-2.1	bullseye-related-or-src	libblockdev-part2=2.25-2	-	ppc64:3.6.0-2,powerpc:3.6.0-2	stand-in-or-rebuild-from-bullseye-src
+libblockdev-swap3	3.3.0-2.1	bullseye-related-or-src	libblockdev-swap2=2.25-2	-	ppc64:3.6.0-2,powerpc:3.6.0-2	stand-in-or-rebuild-from-bullseye-src
+libblockdev-utils3	3.3.0-2.1	bullseye-related-or-src	libblockdev-utils2=2.25-2	-	ppc64:3.6.0-2,powerpc:3.6.0-2	stand-in-or-rebuild-from-bullseye-src
+libblockdev3	3.3.0-2.1	bullseye-related-or-src	src:libblockdev→gir1.2-blockdev-2.0,libblockdev-btrfs-dev,libblockdev-btrfs2;libblockdev2=2.25-2;src:libblockdev=2.25-2 bins=gir1.2-blockdev-2.0,libblockdev-btrfs-dev,libblockdev-btrfs2,libblockdev-crypto-dev	-	ppc64:3.6.0-2,powerpc:3.6.0-2	stand-in-or-rebuild-from-bullseye-src
+libbotan-2-19	2.19.5+dfsg-4	bullseye-related-or-src	libbotan-2-17=2.17.3+dfsg-2	-	-	stand-in-or-rebuild-from-bullseye-src
+libbpf1	1:1.5.0-3	bullseye-related-or-src	src:libbpf→libbpf-dev,libbpf0;libbpf0=1:0.3-2;src:libbpf=1:0.3-2 bins=libbpf-dev,libbpf0	src:libbpf;libbpf0=1:0.7.0-2~bpo11+1	ppc64:1:1.8.0-1,powerpc:1:1.8.0-1	stand-in-or-rebuild-from-bullseye-src
+libburn4t64	1.5.6-1.1+b1	bullseye-related-or-src	libburn4=1.5.2-1;src:libburn→cdrskin,libburn-dev,libburn-doc;src:libburn=1.5.2-1 bins=cdrskin,libburn-dev,libburn-doc,libburn4	-	ppc64:1.5.8-1.3,powerpc:1.5.8-1.3	stand-in-or-rebuild-from-bullseye-src
+libcamd3	1:7.10.1+dfsg-1	bullseye-related-or-src	libcamd2=1:5.8.1+dfsg-2	-	ppc64:1:7.14.1+dfsg-1,powerpc:1:7.14.1+dfsg-1	stand-in-or-rebuild-from-bullseye-src
+libcapi20-3t64	1:3.27-3.2+b1	bullseye-related-or-src	libcapi20-3=1:3.27-3+b1;src:libcapi20-3→libcapi20-3,libcapi20-dev;src:libcapi20-3=1:3.27-3+b1 bins=libcapi20-3,libcapi20-dev	-	-	stand-in-or-rebuild-from-bullseye-src
+libccolamd3	1:7.10.1+dfsg-1	bullseye-related-or-src	libccolamd2=1:5.8.1+dfsg-2	-	ppc64:1:7.14.1+dfsg-1,powerpc:1:7.14.1+dfsg-1	stand-in-or-rebuild-from-bullseye-src
+libcdio-cdda2t64	10.2+2.0.2-1+b1	bullseye-related-or-src	libcdio-cdda2=10.2+2.0.0-1+b2	-	ppc64:10.2+2.0.2-2+b2,powerpc:10.2+2.0.2-2+b2	stand-in-or-rebuild-from-bullseye-src
+libcdio-paranoia2t64	10.2+2.0.2-1+b1	bullseye-related-or-src	src:libcdio-paranoia→cd-paranoia,libcdio-cdda-dev,libcdio-cdda2;libcdio-paranoia2=10.2+2.0.0-1+b2;src:libcdio-paranoia=10.2+2.0.0-1+b2 bins=cd-paranoia,libcdio-cdda-dev,libcdio-cdda2,libcdio-paranoia-dev	-	ppc64:10.2+2.0.2-2+b2,powerpc:10.2+2.0.2-2+b2	stand-in-or-rebuild-from-bullseye-src
+libcdio19t64	2.2.0-4.1~deb13u1	bullseye-related-or-src	src:libcdio→libcdio++-dev,libcdio++1,libcdio-dev;libcdio19=2.1.0-2;src:libcdio=2.1.0-2 bins=libcdio++-dev,libcdio++1,libcdio-dev,libcdio-utils	-	ppc64:2.2.0-4.1,powerpc:2.2.0-4.1	stand-in-or-rebuild-from-bullseye-src
+libcec7	7.0.0-1+b1	bullseye-related-or-src	libcec6=6.0.2-2;src:libcec→cec-utils,libcec-dev,libcec6;src:libcec=6.0.2-2 bins=cec-utils,libcec-dev,libcec6,python3-cec	-	ppc64:7.1.1-2,powerpc:7.1.1-2	stand-in-or-rebuild-from-bullseye-src
+libcfitsio10t64	4.6.2-2	bullseye-related-or-src	libcfitsio9=3.490-3	-	ppc64:4.7.0-2,powerpc:4.7.0-2	stand-in-or-rebuild-from-bullseye-src
+libcholmod5	1:7.10.1+dfsg-1	bullseye-related-or-src	libcholmod3=1:5.8.1+dfsg-2	-	ppc64:1:7.14.1+dfsg-1,powerpc:1:7.14.1+dfsg-1	stand-in-or-rebuild-from-bullseye-src
+libcolamd3	1:7.10.1+dfsg-1	bullseye-related-or-src	libcolamd2=1:5.8.1+dfsg-2	-	ppc64:1:7.14.1+dfsg-1,powerpc:1:7.14.1+dfsg-1	stand-in-or-rebuild-from-bullseye-src
+libcolord-gtk1t64	0.3.1-1+b1	bullseye-related-or-src	libcolord-gtk1=0.1.26-2	-	ppc64:0.3.1-2+b1,powerpc:0.3.1-2+b1	stand-in-or-rebuild-from-bullseye-src
+libcups2t64	2.4.10-3+deb13u2	bullseye-related-or-src	libcups2=2.3.3op2-3+deb11u1	-	ppc64:2.4.21-2,powerpc:2.4.21-2	stand-in-or-rebuild-from-bullseye-src
+libcupsfilters1t64	1.28.17-6+deb13u1	bullseye-related-or-src	libcupsfilters1=1.28.7-1	-	ppc64:1.28.17-7+b3,powerpc:1.28.17-7+b3	stand-in-or-rebuild-from-bullseye-src
+libcurl4t64	8.14.1-2+deb13u7	bullseye-related-or-src	libcurl4=7.74.0-1.3+b1	libcurl4=7.88.1-7~bpo11+2	ppc64:8.24.0-1,powerpc:8.21.0~rc3-1	stand-in-or-rebuild-from-bullseye-src
+libcwiid1t64	0.6.91-11	bullseye-related-or-src	libcwiid1=0.6.91-2+b1	-	ppc64:0.6.91-12+b1,powerpc:0.6.91-12+b1	stand-in-or-rebuild-from-bullseye-src
+libdav1d7	1.5.1-1	bullseye-related-or-src	libdav1d4=0.7.1-3	-	ppc64:1.5.5-1,powerpc:1.5.5-1	stand-in-or-rebuild-from-bullseye-src
+libdb5.3t64	5.3.28+dfsg2-9	bullseye-related-or-src	libdb5.3=5.3.28+dfsg1-0.8	-	ppc64:5.3.28+dfsg2-12,powerpc:5.3.28+dfsg2-12	stand-in-or-rebuild-from-bullseye-src
+libdmtx0t64	0.7.7-1.2+b1	bullseye-related-or-src	src:libdmtx→libdmtx-dev,libdmtx0b;src:libdmtx=0.7.5-3+b1 bins=libdmtx-dev,libdmtx0b	-	ppc64:0.7.8-1.1,powerpc:0.7.8-1.1	stand-in-or-rebuild-from-bullseye-src
+libduktape207	2.7.0-2+b2	bullseye-related-or-src	libduktape205=2.5.0-2	-	ppc64:2.7.0-2+b2,powerpc:2.7.0-2+b2	stand-in-or-rebuild-from-bullseye-src
+libdv4t64	1.0.0-17.1+b1	bullseye-related-or-src	libdv4=1.0.0-13;src:libdv→libdv-bin,libdv4,libdv4-dev;src:libdv=1.0.0-13 bins=libdv-bin,libdv4,libdv4-dev	-	ppc64:1.0.0-18,powerpc:1.0.0-18	stand-in-or-rebuild-from-bullseye-src
+libdvdread8t64	6.1.3-2	bullseye-related-or-src	libdvdread8=6.1.1-2;src:libdvdread→libdvdread-dev,libdvdread8;src:libdvdread=6.1.1-2 bins=libdvdread-dev,libdvdread8	-	ppc64:7.1.1-1,powerpc:7.1.1-1	stand-in-or-rebuild-from-bullseye-src
+libefiboot1t64	38-3.1+b1	bullseye-related-or-src	libefiboot1=37-6	-	-	stand-in-or-rebuild-from-bullseye-src
+libefivar1t64	38-3.1+b1	bullseye-related-or-src	libefivar1=37-6	-	-	stand-in-or-rebuild-from-bullseye-src
+libelf1t64	0.192-4	bullseye-related-or-src	libelf1=0.183-1	libelf1=0.187-1~bpo11+1	ppc64:0.197-2,powerpc:0.197-2	stand-in-or-rebuild-from-bullseye-src
+libevent-2.1-7t64	2.1.13-stable-1~deb13u1	bullseye-related-or-src	libevent-2.1-7=2.1.12-stable-1	-	ppc64:2.1.13-stable-1,powerpc:2.1.13-stable-1	stand-in-or-rebuild-from-bullseye-src
+libexiv2-28	0.28.5+dfsg-1	bullseye-related-or-src	libexiv2-27=0.27.3-3	-	ppc64:0.28.9+dfsg-1,powerpc:0.28.9+dfsg-1	stand-in-or-rebuild-from-bullseye-src
+libext2fs2t64	1.47.2-3+b12	bullseye-related-or-src	libext2fs2=1.46.2-2	libext2fs2=1.46.6-1~bpo11+1	ppc64:1.47.4-1+b3,powerpc:1.47.4-1+b3	stand-in-or-rebuild-from-bullseye-src
+libffi8	3.4.8-2	bullseye-related-or-src	src:libffi→libffi-dev,libffi7;libffi7=3.3-6;src:libffi=3.3-6 bins=libffi-dev,libffi7	-	ppc64:3.8.3-2,powerpc:3.8.3-2	stand-in-or-rebuild-from-bullseye-src
+libfluidsynth3	2.4.4+dfsg-1+deb13u3	bullseye-related-or-src	libfluidsynth2=2.1.7-1.1	-	ppc64:2.6.4-1,powerpc:2.6.4-1	stand-in-or-rebuild-from-bullseye-src
+libfm-extra4t64	1.4.0-2	bullseye-related-or-src	libfm-extra4=1.3.2-1	-	ppc64:1.4.1-1,powerpc:1.4.1-1	stand-in-or-rebuild-from-bullseye-src
+libfmt10	10.1.1+ds1-4	bullseye-related-or-src	libfmt7=7.1.3+ds1-5	-	-	stand-in-or-rebuild-from-bullseye-src
+libfontembed1t64	1.28.17-6+deb13u1	bullseye-related-or-src	libfontembed1=1.28.7-1	-	ppc64:1.28.17-7+b3,powerpc:1.28.17-7+b3	stand-in-or-rebuild-from-bullseye-src
+libfuse3-4	3.17.2-3	bullseye-related-or-src	libfuse3-3=3.10.3-2	-	ppc64:3.18.3-1,powerpc:3.18.3-1	stand-in-or-rebuild-from-bullseye-src
+libfyba0t64	4.1.1-11+b1	bullseye-related-or-src	libfyba0=4.1.1-7	-	ppc64:4.1.1-11+b2,powerpc:4.1.1-11+b2	stand-in-or-rebuild-from-bullseye-src
+libgail18t64	2.24.33-7	bullseye-related-or-src	libgail18=2.24.33-2	-	ppc64:2.24.33-10+b2,powerpc:2.24.33-10+b2	stand-in-or-rebuild-from-bullseye-src
+libgav1-1	0.19.0-3+b1	bullseye-related-or-src	src:libgav1→libgav1-0,libgav1-bin,libgav1-dev;libgav1-0=0.16.0-5;src:libgav1=0.16.0-5 bins=libgav1-0,libgav1-bin,libgav1-dev	-	ppc64:0.18.0-1+b2,powerpc:0.18.0-1+b1	stand-in-or-rebuild-from-bullseye-src
+libgavl2	2.0.0~svn6298-1+b3	bullseye-related-or-src	libgavl1=1.4.0-5	-	-	stand-in-or-rebuild-from-bullseye-src
+libgdbm-compat4t64	1.24-2	bullseye-related-or-src	libgdbm-compat4=1.19-2	-	ppc64:1.26-1+b2,powerpc:1.26-1+b2	stand-in-or-rebuild-from-bullseye-src
+libgdbm6t64	1.24-2	bullseye-related-or-src	libgdbm6=1.19-2	-	ppc64:1.26-1+b2,powerpc:1.26-1+b2	stand-in-or-rebuild-from-bullseye-src
+libgdcm3.0t64	3.0.24-5+b3	bullseye-related-or-src	libgdcm3.0=3.0.8-2	libgdcm3.0=3.0.17-4~bpo11+1	-	stand-in-or-rebuild-from-bullseye-src
+libgegl-0.4-0t64	1:0.4.62-2+deb13u2	bullseye-related-or-src	libgegl-0.4-0=1:0.4.26-2	-	ppc64:1:0.4.72-4,powerpc:1:0.4.72-4	stand-in-or-rebuild-from-bullseye-src
+libglew2.2	2.2.0-4+b2	bullseye-related-or-src	libglew2.1=2.1.0-4+b1	-	-	stand-in-or-rebuild-from-bullseye-src
+libglib2.0-0t64	2.84.4-3~deb13u5	bullseye-related-or-src	libglib2.0-0=2.66.8-1	-	ppc64:2.90.2-1,powerpc:2.90.2-1	stand-in-or-rebuild-from-bullseye-src
+libgnome-desktop-3-20t64	44.3-3	bullseye-related-or-src	libgnome-desktop-3-19=3.38.5-3	-	-	stand-in-or-rebuild-from-bullseye-src
+libgnome-games-support-common2	2.0.1-1	bullseye-related-or-src	libgnome-games-support-common=1.8.0-1	-	-	stand-in-or-rebuild-from-bullseye-src
+libgnutls30t64	3.8.9-3+deb13u4	bullseye-related-or-src	libgnutls30=3.7.1-5	-	ppc64:3.8.14-2,powerpc:3.8.14-2	stand-in-or-rebuild-from-bullseye-src
+libgpgme11t64	1.24.2-3	bullseye-related-or-src	libgpgme11=1.14.0-1+b2	-	-	stand-in-or-rebuild-from-bullseye-src
+libgpgmepp6t64	1.24.2-3	bullseye-related-or-src	libgpgmepp6=1.14.0-1+b2	-	-	stand-in-or-rebuild-from-bullseye-src
+libgphoto2-6t64	2.5.31-4	bullseye-related-or-src	libgphoto2-6=2.5.27-1;src:libgphoto2→libgphoto2-6,libgphoto2-dev,libgphoto2-dev-doc;src:libgphoto2=2.5.27-1 bins=libgphoto2-6,libgphoto2-dev,libgphoto2-dev-doc,libgphoto2-l10n	-	ppc64:2.5.34-2,powerpc:2.5.34-2	stand-in-or-rebuild-from-bullseye-src
+libgphoto2-port12t64	2.5.31-4	bullseye-related-or-src	libgphoto2-port12=2.5.27-1	-	ppc64:2.5.34-2,powerpc:2.5.34-2	stand-in-or-rebuild-from-bullseye-src
+libgraphicsmagick-q16-3t64	1.4+really1.3.45+hg17696-1	bullseye-related-or-src	libgraphicsmagick-q16-3=1.4+really1.3.36+hg16481-2	-	ppc64:1.4+really1.3.50-1,powerpc:1.4+really1.3.50-1	stand-in-or-rebuild-from-bullseye-src
+libgs10	10.05.1~dfsg-1+deb13u3	bullseye-related-or-src	libgs9=9.53.3~dfsg-7	-	ppc64:10.08.1~dfsg-1,powerpc:10.08.1~dfsg-1	stand-in-or-rebuild-from-bullseye-src
+libgsl28	2.8+dfsg-5	bullseye-related-or-src	libgsl25=2.6+dfsg-2	-	ppc64:2.9+dfsg-4,powerpc:2.9+dfsg-4	stand-in-or-rebuild-from-bullseye-src
+libgsound0t64	1.0.3-3.2+b4	bullseye-related-or-src	libgsound0=1.0.2-5	-	ppc64:1.0.3-4+b1,powerpc:1.0.3-4+b1	stand-in-or-rebuild-from-bullseye-src
+libgspell-1-3	1.14.0-2+b1	bullseye-related-or-src	libgspell-1-2=1.8.4-1	-	ppc64:1.14.5-1,powerpc:1.14.5-1	stand-in-or-rebuild-from-bullseye-src
+libgtk-3-0t64	3.24.49-3	bullseye-related-or-src	libgtk-3-0=3.24.24-4	-	ppc64:3.24.52-3,powerpc:3.24.52-3	stand-in-or-rebuild-from-bullseye-src
+libgtk2.0-0t64	2.24.33-7	bullseye-related-or-src	libgtk2.0-0=2.24.33-2	-	ppc64:2.24.33-10+b2,powerpc:2.24.33-10+b2	stand-in-or-rebuild-from-bullseye-src
+libgts-0.7-5t64	0.7.6+darcs121130-5.2+b1	bullseye-related-or-src	libgts-0.7-5=0.7.6+darcs121130-4+b1	-	ppc64:0.7.6+darcs121130-6,powerpc:0.7.6+darcs121130-6	stand-in-or-rebuild-from-bullseye-src
+libhogweed6t64	3.10.1-1	bullseye-related-or-src	libhogweed6=3.7.3-1	-	ppc64:3.10.2-1,powerpc:3.10.2-1	stand-in-or-rebuild-from-bullseye-src
+libidn12	1.43-1	bullseye-related-or-src	src:libidn→idn,libidn11,libidn11-dev;libidn11=1.33-3;src:libidn=1.33-3 bins=idn,libidn11,libidn11-dev,libidn11-java	-	ppc64:1.44-1,powerpc:1.44-1	stand-in-or-rebuild-from-bullseye-src
+libieee1284-3t64	0.2.11-14.1+b1	bullseye-related-or-src	libieee1284-3=0.2.11-14;src:libieee1284→libieee1284-3,libieee1284-3-dev;src:libieee1284=0.2.11-14 bins=libieee1284-3,libieee1284-3-dev	-	ppc64:0.2.11-15,powerpc:0.2.11-15	stand-in-or-rebuild-from-bullseye-src
+libimlib2t64	1.12.4-2	bullseye-related-or-src	libimlib2=1.7.1-2	-	ppc64:1.12.6-1+b1,powerpc:1.12.6-1+b2	stand-in-or-rebuild-from-bullseye-src
+libiso9660-12	2.2.0-4.1~deb13u1	bullseye-related-or-src	libiso9660-11=2.1.0-2	-	ppc64:2.2.0-4.1,powerpc:2.2.0-4.1	stand-in-or-rebuild-from-bullseye-src
+libisoburn1t64	1.5.6-1.2+b1	bullseye-related-or-src	libisoburn1=1.5.2-1;src:libisoburn→libisoburn-dev,libisoburn-doc,libisoburn1;src:libisoburn=1.5.2-1 bins=libisoburn-dev,libisoburn-doc,libisoburn1,xorriso	-	ppc64:1.5.8.pl02-2,powerpc:1.5.8.pl02-2	stand-in-or-rebuild-from-bullseye-src
+libisofs6t64	1.5.6.pl01-1.1+b1	bullseye-related-or-src	libisofs6=1.5.2-1;src:libisofs→libisofs-dev,libisofs-doc,libisofs6;src:libisofs=1.5.2-1 bins=libisofs-dev,libisofs-doc,libisofs6	-	ppc64:1.5.8.pl02-1.2,powerpc:1.5.8.pl02-1.2	stand-in-or-rebuild-from-bullseye-src
+libixml11t64	1:1.14.20-1+deb13u1	bullseye-related-or-src	libixml10=1:1.8.4-2	-	-	stand-in-or-rebuild-from-bullseye-src
+libjsoncpp26	1.9.6-3	bullseye-related-or-src	libjsoncpp24=1.9.4-4;src:libjsoncpp→libjsoncpp-dev,libjsoncpp-doc,libjsoncpp24;src:libjsoncpp=1.9.4-4 bins=libjsoncpp-dev,libjsoncpp-doc,libjsoncpp24	-	ppc64:1.9.8-2,powerpc:1.9.8-2	stand-in-or-rebuild-from-bullseye-src
+libjxr0t64	1.2~git20170615.f752187-5.3	bullseye-related-or-src	libjxr0=1.1-6+b1	-	ppc64:1.4.9-1,powerpc:1.4.9-1	stand-in-or-rebuild-from-bullseye-src
+libkf6auth-data	6.13.0-1	bullseye-related-or-src	libkf5auth-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6bluezqt-data	6.13.0-1	bullseye-related-or-src	libkf5bluezqt-data=5.78.0-3	-	ppc64:6.32.0-2,powerpc:6.32.0-2	stand-in-or-rebuild-from-bullseye-src
+libkf6bluezqt6	6.13.0-1	bullseye-related-or-src	libkf5bluezqt6=5.78.0-3	-	ppc64:6.32.0-2,powerpc:6.32.0-2	stand-in-or-rebuild-from-bullseye-src
+libkf6bookmarks-data	6.13.0-1	bullseye-related-or-src	libkf5bookmarks-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6codecs-data	6.13.0-1	bullseye-related-or-src	libkf5codecs-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6completion-data	6.13.0-1	bullseye-related-or-src	libkf5completion-data=5.78.0-3	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6config-bin	6.13.0-2	bullseye-related-or-src	libkf5config-bin=5.78.0-4	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6config-data	6.13.0-2	bullseye-related-or-src	libkf5config-data=5.78.0-4	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6configwidgets-data	6.13.0-1	bullseye-related-or-src	libkf5configwidgets-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6contacts-data	6.13.0-1	bullseye-related-or-src	libkf5contacts-data=5:5.78.0-2	-	ppc64:6.32.0-2,powerpc:6.32.0-2	stand-in-or-rebuild-from-bullseye-src
+libkf6coreaddons-data	6.13.0-1	bullseye-related-or-src	libkf5coreaddons-data=5.78.0-4	-	ppc64:6.32.0-2,powerpc:6.32.0-2	stand-in-or-rebuild-from-bullseye-src
+libkf6dbusaddons-bin	6.13.0-1	bullseye-related-or-src	libkf5dbusaddons-bin=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6dbusaddons-data	6.13.0-1	bullseye-related-or-src	libkf5dbusaddons-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6filemetadata-bin	6.13.0-1	bullseye-related-or-src	libkf5filemetadata-bin=5.78.0-2	-	ppc64:6.32.0-2,powerpc:6.32.0-2	stand-in-or-rebuild-from-bullseye-src
+libkf6filemetadata-data	6.13.0-1	bullseye-related-or-src	libkf5filemetadata-data=5.78.0-2	-	ppc64:6.32.0-2,powerpc:6.32.0-2	stand-in-or-rebuild-from-bullseye-src
+libkf6filemetadata3	6.13.0-1	bullseye-related-or-src	libkf5filemetadata3=5.78.0-2	-	ppc64:6.32.0-2,powerpc:6.32.0-2	stand-in-or-rebuild-from-bullseye-src
+libkf6globalaccel-data	6.13.0-1	bullseye-related-or-src	libkf5globalaccel-data=5.78.0-3	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6i18n-data	6.13.0-1	bullseye-related-or-src	libkf5i18n-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6iconthemes-bin	6.13.0-2	bullseye-related-or-src	libkf5iconthemes-bin=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6iconthemes-data	6.13.0-2	bullseye-related-or-src	libkf5iconthemes-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6itemviews-data	6.13.0-1	bullseye-related-or-src	libkf5itemviews-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6jobwidgets-data	6.13.0-1	bullseye-related-or-src	libkf5jobwidgets-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6kcmutils-data	6.13.0-2	bullseye-related-or-src	libkf5kcmutils-data=5.78.0-3	-	ppc64:6.32.0-2,powerpc:6.32.0-2	stand-in-or-rebuild-from-bullseye-src
+libkf6modemmanagerqt6	6.13.0-1	bullseye-related-or-src	libkf5modemmanagerqt6=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6networkmanagerqt6	6.13.0-1	bullseye-related-or-src	libkf5networkmanagerqt6=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6newstuff-data	6.13.0-1	bullseye-related-or-src	libkf5newstuff-data=5.78.0-4	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6notifications-data	6.13.0-1	bullseye-related-or-src	libkf5notifications-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6notifyconfig-data	6.13.0-1	bullseye-related-or-src	libkf5notifyconfig-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6package-data	6.13.0-1	bullseye-related-or-src	libkf5package-data=5.78.0-3	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6parts-data	6.13.0-1	bullseye-related-or-src	libkf5parts-data=5.78.0-3	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6people-data	6.13.0-1	bullseye-related-or-src	libkf5people-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6purpose-bin	6.13.0-1	bullseye-related-or-src	libkf5purpose-bin=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6service-bin	6.13.0-1	bullseye-related-or-src	libkf5service-bin=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6service-data	6.13.0-1	bullseye-related-or-src	libkf5service-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6textwidgets-data	6.13.0-1	bullseye-related-or-src	libkf5textwidgets-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6wallet-data	6.13.0-1	bullseye-related-or-src	libkf5wallet-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6widgetsaddons-data	6.13.0-1	bullseye-related-or-src	libkf5widgetsaddons-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6windowsystem-data	6.13.0-2	bullseye-related-or-src	libkf5windowsystem-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkf6xmlgui-data	6.13.0-1	bullseye-related-or-src	libkf5xmlgui-data=5.78.0-2	-	ppc64:6.32.0-1,powerpc:6.32.0-1	stand-in-or-rebuild-from-bullseye-src
+libkmlbase1t64	1.3.0-12+b2	bullseye-related-or-src	libkmlbase1=1.3.0-9	-	-	stand-in-or-rebuild-from-bullseye-src
+libkmldom1t64	1.3.0-12+b2	bullseye-related-or-src	libkmldom1=1.3.0-9	-	-	stand-in-or-rebuild-from-bullseye-src
+libkmlengine1t64	1.3.0-12+b2	bullseye-related-or-src	libkmlengine1=1.3.0-9	-	-	stand-in-or-rebuild-from-bullseye-src
+libkpmcore12	24.12.3-2	bullseye-related-or-src	libkpmcore10=20.12.3-2	-	-	stand-in-or-rebuild-from-bullseye-src
+libkscreen-bin	4:6.3.4-1	bullseye-related-or-src	src:libkscreen→libkf5screen-bin,libkf5screen-dev,libkf5screen7;src:libkscreen=4:5.20.5-1 bins=libkf5screen-bin,libkf5screen-dev,libkf5screen7	-	ppc64:4:6.7.4-1+b1,powerpc:4:6.7.4-1+b1	stand-in-or-rebuild-from-bullseye-src
+libkscreen-data	4:6.3.4-1	bullseye-related-or-src	src:libkscreen→libkf5screen-bin,libkf5screen-dev,libkf5screen7;src:libkscreen=4:5.20.5-1 bins=libkf5screen-bin,libkf5screen-dev,libkf5screen7	-	ppc64:4:6.7.4-1,powerpc:4:6.7.4-1	stand-in-or-rebuild-from-bullseye-src
+liblirc-client0t64	0.10.2-0.10	bullseye-related-or-src	liblirc-client0=0.10.1-6.3	-	ppc64:0.10.2-0.11,powerpc:0.10.2-0.11	stand-in-or-rebuild-from-bullseye-src
+liblog4cplus-2.0.5t64	2.0.8-1.1+b2	bullseye-related-or-src	liblog4cplus-2.0.5=2.0.5-3	-	-	stand-in-or-rebuild-from-bullseye-src
+liblouisutdml9t64	2.12.0-7	bullseye-related-or-src	liblouisutdml9=2.9.0-1;src:liblouisutdml→liblouisutdml-bin,liblouisutdml-data,liblouisutdml-dev;src:liblouisutdml=2.9.0-1 bins=liblouisutdml-bin,liblouisutdml-data,liblouisutdml-dev,liblouisutdml-java	liblouisutdml9=2.11.0-1~bpo11+1;src:liblouisutdml	ppc64:2.12.0-8+b2,powerpc:2.12.0-8+b2	stand-in-or-rebuild-from-bullseye-src
+liblxqt-globalkeys-ui2	2.1.0-2	bullseye-related-or-src	liblxqt-globalkeys-ui0=0.16.0-1	-	ppc64:2.5.0-1,powerpc:2.5.0-1	stand-in-or-rebuild-from-bullseye-src
+liblxqt-globalkeys2	2.1.0-2	bullseye-related-or-src	liblxqt-globalkeys0=0.16.0-1	-	ppc64:2.5.0-1,powerpc:2.5.0-1	stand-in-or-rebuild-from-bullseye-src
+liblxqt2	2.1.0-3	bullseye-related-or-src	liblxqt0=0.16.0-1;src:liblxqt→liblxqt-l10n,liblxqt0,liblxqt0-dev;src:liblxqt=0.16.0-1 bins=liblxqt-l10n,liblxqt0,liblxqt0-dev	-	ppc64:2.5.1-1,powerpc:2.5.1-1	stand-in-or-rebuild-from-bullseye-src
+libmagic1t64	1:5.46-5	bullseye-related-or-src	libmagic1=1:5.39-3	-	ppc64:1:5.47-4,powerpc:1:5.47-4	stand-in-or-rebuild-from-bullseye-src
+libmicrohttpd12t64	1.0.1-4	bullseye-related-or-src	libmicrohttpd12=0.9.72-2;src:libmicrohttpd→libmicrohttpd-dev,libmicrohttpd12;src:libmicrohttpd=0.9.72-2 bins=libmicrohttpd-dev,libmicrohttpd12	-	ppc64:1.0.11-1,powerpc:1.0.11-1	stand-in-or-rebuild-from-bullseye-src
+libminiupnpc18	2.2.8-2+b2	bullseye-related-or-src	libminiupnpc17=2.2.1-1	-	-	stand-in-or-rebuild-from-bullseye-src
+libminizip1t64	1:1.3.dfsg+really1.3.1-1+deb13u1	bullseye-related-or-src	libminizip1=1.1-8+b1	-	ppc64:1:1.3.dfsg+really1.3.2-4,powerpc:1:1.3.dfsg+really1.3.2-4	stand-in-or-rebuild-from-bullseye-src
+libmjpegutils-2.1-0t64	1:2.1.0+debian-8.1+b1	bullseye-related-or-src	libmjpegutils-2.1-0=1:2.1.0+debian-6	-	ppc64:1:2.1.0+debian-8.1+b1,powerpc:1:2.1.0+debian-8.1+b1	stand-in-or-rebuild-from-bullseye-src
+libmlt7	7.30.0-1+b2	bullseye-related-or-src	libmlt6=6.24.0-1	libmlt6=6.26.1-1~bpo11+1	ppc64:7.42.0-1+b1,powerpc:7.42.0-1	stand-in-or-rebuild-from-bullseye-src
+libmpeg2encpp-2.1-0t64	1:2.1.0+debian-8.1+b1	bullseye-related-or-src	libmpeg2encpp-2.1-0=1:2.1.0+debian-6	-	ppc64:1:2.1.0+debian-8.1+b1,powerpc:1:2.1.0+debian-8.1+b1	stand-in-or-rebuild-from-bullseye-src
+libmpg123-0t64	1.32.10-1+deb13u1	bullseye-related-or-src	libmpg123-0=1.26.4-1	-	ppc64:1.34.1-1,powerpc:1.34.1-1	stand-in-or-rebuild-from-bullseye-src
+libmplex2-2.1-0t64	1:2.1.0+debian-8.1+b1	bullseye-related-or-src	libmplex2-2.1-0=1:2.1.0+debian-6	-	ppc64:1:2.1.0+debian-8.1+b1,powerpc:1:2.1.0+debian-8.1+b1	stand-in-or-rebuild-from-bullseye-src
+libmspack0t64	0.11-1.1+b1	bullseye-related-or-src	src:libmspack→libmspack-dev,libmspack-doc,libmspack0;libmspack0=0.10.1-2;src:libmspack=0.10.1-2 bins=libmspack-dev,libmspack-doc,libmspack0	-	ppc64:0.12-1,powerpc:0.12-1	stand-in-or-rebuild-from-bullseye-src
+libmtdev1t64	1.1.7-1	bullseye-related-or-src	libmtdev1=1.1.6-1	-	ppc64:1.1.7-1+b2,powerpc:1.1.7-1+b2	stand-in-or-rebuild-from-bullseye-src
+libmtp9t64	1.1.22-1	bullseye-related-or-src	src:libmtp→libmtp-common,libmtp-dev,libmtp-doc;libmtp9=1.1.17-3;src:libmtp=1.1.17-3 bins=libmtp-common,libmtp-dev,libmtp-doc,libmtp-runtime	-	ppc64:1.1.23-1,powerpc:1.1.23-1	stand-in-or-rebuild-from-bullseye-src
+libmujs3	1.3.6-1	bullseye-related-or-src	libmujs1=1.1.0-1	-	ppc64:1.3.11-1,powerpc:1.3.11-1	stand-in-or-rebuild-from-bullseye-src
+libnatpmp1t64	20230423-1.2+b3	bullseye-related-or-src	libnatpmp1=20150609-7.1;src:libnatpmp→libnatpmp-dev,libnatpmp1,natpmp-utils;src:libnatpmp=20150609-7.1 bins=libnatpmp-dev,libnatpmp1,natpmp-utils,natpmpc	-	ppc64:20230423-1.2+b5,powerpc:20230423-1.2+b5	stand-in-or-rebuild-from-bullseye-src
+libneon27t64	0.34.2-1	bullseye-related-or-src	libneon27=0.31.2-1	-	ppc64:0.37.1-1,powerpc:0.37.1-1	stand-in-or-rebuild-from-bullseye-src
+libnetpbm11t64	2:11.10.02-1	bullseye-related-or-src	libnetpbm9=2:10.0-15.4;libnetpbm10=2:10.0-15.4	-	ppc64:2:11.16.07+ds-2,powerpc:2:11.16.07+ds-2	stand-in-or-rebuild-from-bullseye-src
+libnettle8t64	3.10.1-1	bullseye-related-or-src	libnettle8=3.7.3-1	-	ppc64:3.10.2-1,powerpc:3.10.2-1	stand-in-or-rebuild-from-bullseye-src
+libnfs14	5.0.2-1+deb13u1	bullseye-related-or-src	src:libnfs→libnfs-dev,libnfs-utils,libnfs13;libnfs13=4.0.0-1;src:libnfs=4.0.0-1 bins=libnfs-dev,libnfs-utils,libnfs13	-	ppc64:5.0.2-2,powerpc:5.0.2-2	stand-in-or-rebuild-from-bullseye-src
+libnorm1t64	1.5.9+dfsg-3.1+b2	bullseye-related-or-src	libnorm1=1.5.9+dfsg-2	-	ppc64:1.5.9+dfsg-4+b1,powerpc:1.5.9+dfsg-4+b1	stand-in-or-rebuild-from-bullseye-src
+libnova-0.16-0t64	0.16-5.1+b1	bullseye-related-or-src	libnova-0.16-0=0.16-5	-	ppc64:0.16-6+b1,powerpc:0.16-6+b1	stand-in-or-rebuild-from-bullseye-src
+libnpth0t64	1.8-3	bullseye-related-or-src	libnpth0=1.6-3	-	ppc64:1.8-4,powerpc:1.8-4	stand-in-or-rebuild-from-bullseye-src
+liboath0t64	2.6.12-1	bullseye-related-or-src	liboath0=2.6.6-3	-	ppc64:2.6.15-1+b1,powerpc:2.6.15-1+b1	stand-in-or-rebuild-from-bullseye-src
+libobs0t64	30.2.3+dfsg-3	bullseye-related-or-src	libobs0=26.1.2+dfsg1-2	-	ppc64:33.0.3+ds-1,powerpc:33.0.3+ds-1	stand-in-or-rebuild-from-bullseye-src
+libodbc2	2.3.12-2+deb13u1	bullseye-related-or-src	libodbc1=2.3.6-0.1+b1	-	ppc64:2.3.14-2,powerpc:2.3.14-2	stand-in-or-rebuild-from-bullseye-src
+libonnx1t64	1.17.0-3+b1	bullseye-related-or-src	libonnx1=1.7.0+dfsg-3	-	-	stand-in-or-rebuild-from-bullseye-src
+libopenimageio2.5	2.5.18.0+dfsg-1+b1	bullseye-related-or-src	libopenimageio2.2=2.2.10.1+dfsg-1	-	ppc64:2.5.19.1+dfsg-2+b4,powerpc:2.5.19.1+dfsg-2+b4	stand-in-or-rebuild-from-bullseye-src
+libopenmpt0t64	0.7.13-1+b1	bullseye-related-or-src	src:libopenmpt→libopenmpt-dev,libopenmpt-doc,libopenmpt-modplug-dev;libopenmpt0=0.4.11-1;src:libopenmpt=0.4.11-1 bins=libopenmpt-dev,libopenmpt-doc,libopenmpt-modplug-dev,libopenmpt-modplug1	-	ppc64:0.8.10-1,powerpc:0.8.10-1	stand-in-or-rebuild-from-bullseye-src
+libopenshot-audio9t64	0.3.2+dfsg1-2.1+b1	bullseye-related-or-src	libopenshot-audio7=0.2.0+dfsg1-4;src:libopenshot-audio→libopenshot-audio-dev,libopenshot-audio-doc,libopenshot-audio-test-sound;src:libopenshot-audio=0.2.0+dfsg1-4 bins=libopenshot-audio-dev,libopenshot-audio-doc,libopenshot-audio-test-sound,libopenshot-audio7	-	-	stand-in-or-rebuild-from-bullseye-src
+libopenshot25t64	0.3.3+dfsg1-2	bullseye-related-or-src	src:libopenshot→libopenshot-dev,libopenshot-doc,libopenshot19;src:libopenshot=0.2.5+dfsg1-4+b2 bins=libopenshot-dev,libopenshot-doc,libopenshot19,python3-openshot	-	-	stand-in-or-rebuild-from-bullseye-src
+liborc-0.4-0t64	1:0.4.41-1	bullseye-related-or-src	liborc-0.4-0=1:0.4.32-1	-	ppc64:1:0.4.42-4,powerpc:1:0.4.42-4	stand-in-or-rebuild-from-bullseye-src
+libotr5t64	4.1.1-6	bullseye-related-or-src	src:libotr→libotr5,libotr5-bin,libotr5-dev;libotr5=4.1.1-4;src:libotr=4.1.1-4 bins=libotr5,libotr5-bin,libotr5-dev	-	ppc64:4.1.1-7,powerpc:4.1.1-7	stand-in-or-rebuild-from-bullseye-src
+libpaper2	2.2.5-0.3+b2	bullseye-related-or-src	src:libpaper→libpaper-dev,libpaper-utils,libpaper1;libpaper1=1.1.28+b1;src:libpaper=1.1.28+b1 bins=libpaper-dev,libpaper-utils,libpaper1	-	ppc64:2.3.0-0.3,powerpc:2.3.0-0.3	stand-in-or-rebuild-from-bullseye-src
+libparted-fs-resize0t64	3.6-5	bullseye-related-or-src	libparted-fs-resize0=3.4-1	-	ppc64:3.8-3,powerpc:3.8-3	stand-in-or-rebuild-from-bullseye-src
+libparted2t64	3.6-5	bullseye-related-or-src	libparted2=3.4-1	-	ppc64:3.8-3,powerpc:3.8-3	stand-in-or-rebuild-from-bullseye-src
+libpcap0.8t64	1.10.5-2	bullseye-related-or-src	libpcap0.8=1.10.0-2	libpcap0.8=1.10.3-1~bpo11+1	ppc64:1.11.1-1,powerpc:1.11.1-1	stand-in-or-rebuild-from-bullseye-src
+libpgm-5.3-0t64	5.3.128~dfsg-2.1+b1	bullseye-related-or-src	libpgm-5.3-0=5.3.128~dfsg-2	-	ppc64:5.3.128~dfsg-3,powerpc:5.3.128~dfsg-3	stand-in-or-rebuild-from-bullseye-src
+libpipewire-0.3-0t64	1.4.2-1	bullseye-related-or-src	libpipewire-0.3-0=0.3.19-4	libpipewire-0.3-0=0.3.65-2~bpo11+1	ppc64:1.6.12-1+b1,powerpc:1.6.12-1+b1	stand-in-or-rebuild-from-bullseye-src
+libplacebo349	7.349.0-3	bullseye-related-or-src	src:libplacebo→libplacebo-dev,libplacebo72;src:libplacebo=2.72.2-1 bins=libplacebo-dev,libplacebo72	-	-	stand-in-or-rebuild-from-bullseye-src
+libpng16-16t64	1.6.48-1+deb13u6	bullseye-related-or-src	libpng16-16=1.6.37-3	-	ppc64:1.6.59-1,powerpc:1.6.59-1	stand-in-or-rebuild-from-bullseye-src
+libpodofo0.9.8t64	0.9.8+dfsg-3.2	bullseye-related-or-src	libpodofo0.9.7=0.9.7+dfsg-2	-	ppc64:0.9.8+dfsg-3.4,powerpc:0.9.8+dfsg-3.4	stand-in-or-rebuild-from-bullseye-src
+libpolkit-qt6-1-1	0.200.0-4+b1	bullseye-related-or-src	libpolkit-qt5-1-1=0.113.0-1	-	ppc64:0.201.1-1,powerpc:0.201.1-1	stand-in-or-rebuild-from-bullseye-src
+libpoppler-glib8t64	25.03.0-5+deb13u4	bullseye-related-or-src	libpoppler-glib8=20.09.0-3.1	-	ppc64:26.11.0-3,powerpc:26.11.0-3	stand-in-or-rebuild-from-bullseye-src
+libpoppler-qt5-1t64	25.03.0-5+deb13u4	bullseye-related-or-src	libpoppler-qt5-1=20.09.0-3.1	-	ppc64:26.11.0-3,powerpc:26.11.0-3	stand-in-or-rebuild-from-bullseye-src
+libportsmf0t64	0.1~svn20101010-7+b1	bullseye-related-or-src	libportsmf0=0.1~svn20101010-5	-	ppc64:0.1~svn20101010-7+b2,powerpc:0.1~svn20101010-7+b2	stand-in-or-rebuild-from-bullseye-src
+libpostproc58	7:7.1.5-0+deb13u1	bullseye-related-or-src	libpostproc55=7:4.3.2-0+deb11u2	-	-	stand-in-or-rebuild-from-bullseye-src
+libpsl5t64	0.21.2-1.1+b1	bullseye-related-or-src	libpsl5=0.21.0-1.2;src:libpsl→libpsl-dev,libpsl5,psl;src:libpsl=0.21.0-1.2 bins=libpsl-dev,libpsl5,psl,psl-make-dafsa	-	ppc64:0.23.3-1,powerpc:0.23.3-1	stand-in-or-rebuild-from-bullseye-src
+libqalculate23	5.5.2-1+b1	bullseye-related-or-src	src:libqalculate→libqalculate-dev,libqalculate-doc,libqalculate20;libqalculate20=2.8.2-1.1;src:libqalculate=2.8.2-1.1 bins=libqalculate-dev,libqalculate-doc,libqalculate20,libqalculate20-data	libqalculate22=4.2.0-1~bpo11+1;src:libqalculate	ppc64:5.13.2-2,powerpc:5.13.2-2	stand-in-or-rebuild-from-bullseye-src
+libqca-qt6-2	2.3.10-1	bullseye-related-or-src	libqca-qt5-2=2.3.2-2	-	ppc64:2.3.12-1,powerpc:2.3.12-1	stand-in-or-rebuild-from-bullseye-src
+libqm-dsp0t64	1.7.1-9+b1	bullseye-related-or-src	libqm-dsp0=1.7.1-4	-	ppc64:1.7.1-9+b2,powerpc:1.7.1-9+b2	stand-in-or-rebuild-from-bullseye-src
+libqpdf30	12.2.0-1	bullseye-related-or-src	libqpdf28=10.1.0-1	-	ppc64:12.4.3-1,powerpc:12.4.3-1	stand-in-or-rebuild-from-bullseye-src
+libqt5concurrent5t64	5.15.15+dfsg-6+deb13u1	bullseye-related-or-src	libqt5concurrent5=5.15.2+dfsg-9	-	ppc64:5.15.19+dfsg-9,powerpc:5.15.19+dfsg-12	stand-in-or-rebuild-from-bullseye-src
+libqt5dbus5t64	5.15.15+dfsg-6+deb13u1	bullseye-related-or-src	libqt5dbus5=5.15.2+dfsg-9	-	ppc64:5.15.19+dfsg-9,powerpc:5.15.19+dfsg-12	stand-in-or-rebuild-from-bullseye-src
+libqt5gui5t64	5.15.15+dfsg-6+deb13u1	bullseye-related-or-src	libqt5gui5=5.15.2+dfsg-9	-	ppc64:5.15.19+dfsg-9,powerpc:5.15.19+dfsg-12	stand-in-or-rebuild-from-bullseye-src
+libqt5network5t64	5.15.15+dfsg-6+deb13u1	bullseye-related-or-src	libqt5network5=5.15.2+dfsg-9	-	ppc64:5.15.19+dfsg-9,powerpc:5.15.19+dfsg-12	stand-in-or-rebuild-from-bullseye-src
+libqt5opengl5t64	5.15.15+dfsg-6+deb13u1	bullseye-related-or-src	libqt5opengl5=5.15.2+dfsg-9	-	ppc64:5.15.19+dfsg-9,powerpc:5.15.19+dfsg-12	stand-in-or-rebuild-from-bullseye-src
+libqt5printsupport5t64	5.15.15+dfsg-6+deb13u1	bullseye-related-or-src	libqt5printsupport5=5.15.2+dfsg-9	-	ppc64:5.15.19+dfsg-9,powerpc:5.15.19+dfsg-12	stand-in-or-rebuild-from-bullseye-src
+libqt5sql5t64	5.15.15+dfsg-6+deb13u1	bullseye-related-or-src	libqt5sql5=5.15.2+dfsg-9	-	ppc64:5.15.19+dfsg-9,powerpc:5.15.19+dfsg-12	stand-in-or-rebuild-from-bullseye-src
+libqt5test5t64	5.15.15+dfsg-6+deb13u1	bullseye-related-or-src	libqt5test5=5.15.2+dfsg-9	-	ppc64:5.15.19+dfsg-9,powerpc:5.15.19+dfsg-12	stand-in-or-rebuild-from-bullseye-src
+libqt5widgets5t64	5.15.15+dfsg-6+deb13u1	bullseye-related-or-src	libqt5widgets5=5.15.2+dfsg-9	-	ppc64:5.15.19+dfsg-9,powerpc:5.15.19+dfsg-12	stand-in-or-rebuild-from-bullseye-src
+libqt5xml5t64	5.15.15+dfsg-6+deb13u1	bullseye-related-or-src	libqt5xml5=5.15.2+dfsg-9	-	ppc64:5.15.19+dfsg-9,powerpc:5.15.19+dfsg-12	stand-in-or-rebuild-from-bullseye-src
+libquazip5-1t64	0.9.1-5	bullseye-related-or-src	libquazip5-1=0.9.1-1	-	-	stand-in-or-rebuild-from-bullseye-src
+librasqal3t64	0.9.33-2.1+b2	bullseye-related-or-src	librasqal3=0.9.33-0.1	-	ppc64:0.9.33-4,powerpc:0.9.33-4	stand-in-or-rebuild-from-bullseye-src
+libraw23t64	0.21.4-2+deb13u1	bullseye-related-or-src	src:libraw→libraw-bin,libraw-dev,libraw-doc;libraw20=0.20.2-1;src:libraw=0.20.2-1 bins=libraw-bin,libraw-dev,libraw-doc,libraw20	-	-	stand-in-or-rebuild-from-bullseye-src
+librdf0t64	1.0.17-4+b1	bullseye-related-or-src	librdf0=1.0.17-1.1+b1	-	ppc64:1.0.17-10,powerpc:1.0.17-10	stand-in-or-rebuild-from-bullseye-src
+libre2-11	20240702-3+b1	bullseye-related-or-src	libre2-9=20210201+dfsg-1	-	ppc64:20251105-2+b1,powerpc:20251105-2+b1	stand-in-or-rebuild-from-bullseye-src
+libreadline8t64	8.2-6	bullseye-related-or-src	libreadline8=8.1-1	-	ppc64:8.3-5,powerpc:8.3-5	stand-in-or-rebuild-from-bullseye-src
+librtaudio7	6.0.1~ds-2+b1	bullseye-related-or-src	librtaudio6=5.1.0~ds1-1	-	ppc64:6.0.1~ds-2+b2,powerpc:6.0.1~ds-2+b2	stand-in-or-rebuild-from-bullseye-src
+libsemanage2	3.8.1-1	bullseye-related-or-src	src:libsemanage→libsemanage-common,libsemanage1,libsemanage1-dev;libsemanage1=3.1-1+b2;src:libsemanage=3.1-1 bins=libsemanage-common,libsemanage1,libsemanage1-dev,python3-semanage	-	ppc64:3.12-1,powerpc:3.11-1+b2	stand-in-or-rebuild-from-bullseye-src
+libsepol2	3.8.1-1	bullseye-related-or-src	src:libsepol→libsepol1,libsepol1-dev,sepol-utils;libsepol1=3.1-1;src:libsepol=3.1-1 bins=libsepol1,libsepol1-dev,sepol-utils	-	ppc64:3.12-1,powerpc:3.12-1	stand-in-or-rebuild-from-bullseye-src
+libsidplayfp6	2.12.0-1	bullseye-related-or-src	libsidplayfp5=2.0.5-2;src:libsidplayfp→libsidplayfp-dev,libsidplayfp-doc,libsidplayfp5;src:libsidplayfp=2.0.5-2 bins=libsidplayfp-dev,libsidplayfp-doc,libsidplayfp5	-	-	stand-in-or-rebuild-from-bullseye-src
+libsignon-qt6-1	8.61+git20231015.c8ad982-7	bullseye-related-or-src	libsignon-qt5-1=8.60-4	-	ppc64:8.61+git20231015.c8ad982-8+b1,powerpc:8.61+git20231015.c8ad982-8+b1	stand-in-or-rebuild-from-bullseye-src
+libsmbclient0	2:4.22.11+dfsg-0+deb13u1	bullseye-related-or-src	libsmbclient=2:4.13.5+dfsg-2	libsmbclient=2:4.17.8+dfsg-1~bpo11+1	ppc64:2:4.25.4+dfsg-1,powerpc:2:4.25.4+dfsg-1	stand-in-or-rebuild-from-bullseye-src
+libsnmp40t64	5.9.4+dfsg-2+deb13u1	bullseye-related-or-src	libsnmp40=5.9+dfsg-3+b1	-	-	stand-in-or-rebuild-from-bullseye-src
+libsoup2.4-common	2.74.3-10.1	bullseye-related-or-src	src:libsoup2.4→gir1.2-soup-2.4,libsoup-gnome2.4-1,libsoup-gnome2.4-dev;src:libsoup2.4=2.72.0-2 bins=gir1.2-soup-2.4,libsoup-gnome2.4-1,libsoup-gnome2.4-dev,libsoup2.4-1	-	-	stand-in-or-rebuild-from-bullseye-src
+libspandsp2t64	0.0.6+dfsg-2.2	bullseye-related-or-src	libspandsp2=0.0.6+dfsg-2	-	ppc64:0.0.6+dfsg-2.2+b2,powerpc:0.0.6+dfsg-2.2+b2	stand-in-or-rebuild-from-bullseye-src
+libspatialaudio0t64	0.3.0+git20180730+dfsg1-2.1+b1	bullseye-related-or-src	libspatialaudio0=0.3.0+git20180730+dfsg1-2+b1;src:libspatialaudio→libspatialaudio-dev,libspatialaudio0;src:libspatialaudio=0.3.0+git20180730+dfsg1-2+b1 bins=libspatialaudio-dev,libspatialaudio0	-	-	stand-in-or-rebuild-from-bullseye-src
+libspatialite8t64	5.1.0-3+b2	bullseye-related-or-src	libspatialite7=5.0.1-2	-	ppc64:5.1.0-4,powerpc:5.1.0-4	stand-in-or-rebuild-from-bullseye-src
+libsphinxbase3t64	0.8+5prealpha+1-21+b1	bullseye-related-or-src	libsphinxbase3=0.8+5prealpha+1-12	-	-	stand-in-or-rebuild-from-bullseye-src
+libssh2-1t64	1.11.1-1+deb13u2	bullseye-related-or-src	libssh2-1=1.9.0-2;src:libssh2→libssh2-1,libssh2-1-dev;src:libssh2=1.9.0-2 bins=libssh2-1,libssh2-1-dev	-	ppc64:1.11.1-6,powerpc:1.11.1-6	stand-in-or-rebuild-from-bullseye-src
+libstatgrab10t64	0.92.1-1.2	bullseye-related-or-src	src:libstatgrab→libstatgrab-dev,libstatgrab10,saidar;libstatgrab10=0.92-2;src:libstatgrab=0.92-2 bins=libstatgrab-dev,libstatgrab10,saidar,statgrab	-	ppc64:0.92.1-1.2,powerpc:0.92.1-1.2	stand-in-or-rebuild-from-bullseye-src
+libsuitesparseconfig7	1:7.10.1+dfsg-1	bullseye-related-or-src	libsuitesparseconfig5=1:5.8.1+dfsg-2	-	ppc64:1:7.14.1+dfsg-1,powerpc:1:7.14.1+dfsg-1	stand-in-or-rebuild-from-bullseye-src
+libswresample5	7:7.1.5-0+deb13u1	bullseye-related-or-src	libswresample3=7:4.3.2-0+deb11u2	-	-	stand-in-or-rebuild-from-bullseye-src
+libswscale8	7:7.1.5-0+deb13u1	bullseye-related-or-src	libswscale5=7:4.3.2-0+deb11u2	-	-	stand-in-or-rebuild-from-bullseye-src
+libtesseract5	5.5.0-1+b1	bullseye-related-or-src	libtesseract4=4.1.1-2.1	-	ppc64:5.5.4-1,powerpc:5.5.4-1	stand-in-or-rebuild-from-bullseye-src
+libtevent0t64	2:0.16.2+samba4.22.11+dfsg-0+deb13u1	bullseye-related-or-src	libtevent0=0.10.2-1	libtevent0=0.13.0-2~bpo11+1	ppc64:2:0.17.4+samba4.25.4+dfsg-1,powerpc:2:0.17.4+samba4.25.4+dfsg-1	stand-in-or-rebuild-from-bullseye-src
+libtiff6	4.7.0-3+deb13u3	bullseye-related-or-src	libtiff5=4.2.0-1	-	ppc64:4.7.2-1,powerpc:4.7.2-1	stand-in-or-rebuild-from-bullseye-src
+libtinyxml2-11	11.0.0+dfsg-1+b1	bullseye-related-or-src	libtinyxml2-8=8.0.0+dfsg-2	-	ppc64:11.0.0+dfsg-1+b3,powerpc:11.0.0+dfsg-1+b3	stand-in-or-rebuild-from-bullseye-src
+libtirpc3t64	1.3.6+ds-1	bullseye-related-or-src	libtirpc3=1.3.1-1;src:libtirpc→libtirpc-common,libtirpc-dev,libtirpc3;src:libtirpc=1.3.1-1 bins=libtirpc-common,libtirpc-dev,libtirpc3	-	ppc64:1.3.7+ds-1,powerpc:1.3.7+ds-1	stand-in-or-rebuild-from-bullseye-src
+libts0t64	1.22-1.1+b1	bullseye-related-or-src	libts0=1.22-1+b1	-	ppc64:1.22-1.1+b2,powerpc:1.22-1.1+b2	stand-in-or-rebuild-from-bullseye-src
+libtsan2	14.2.0-19	bullseye-related-or-src	libtsan0=10.2.1-6	-	ppc64:17-20261212-2	stand-in-or-rebuild-from-bullseye-src
+libumfpack6	1:7.10.1+dfsg-1	bullseye-related-or-src	libumfpack5=1:5.8.1+dfsg-2	-	ppc64:1:7.14.1+dfsg-1,powerpc:1:7.14.1+dfsg-1	stand-in-or-rebuild-from-bullseye-src
+libunibreak6	6.1-3	bullseye-related-or-src	src:libunibreak→libunibreak-dev,libunibreak-doc,libunibreak1;src:libunibreak=1.1-2.1 bins=libunibreak-dev,libunibreak-doc,libunibreak1	-	-	stand-in-or-rebuild-from-bullseye-src
+libunistring5	1.3-2	bullseye-related-or-src	libunistring2=0.9.10-4;src:libunistring→libunistring-dev,libunistring2;src:libunistring=0.9.10-4 bins=libunistring-dev,libunistring2	-	ppc64:1.4.2-1,powerpc:1.4.2-1	stand-in-or-rebuild-from-bullseye-src
+libuno-cppu3t64	4:25.2.3-2+deb13u9	bullseye-related-or-src	libuno-cppu3=1:7.0.4-4	libuno-cppu3=4:7.4.5-3~bpo11+1	ppc64:4:26.8.3.1-3+b3,powerpc:4:26.8.3.1-3+b3	stand-in-or-rebuild-from-bullseye-src
+libuno-cppuhelpergcc3-3t64	4:25.2.3-2+deb13u9	bullseye-related-or-src	libuno-cppuhelpergcc3-3=1:7.0.4-4	libuno-cppuhelpergcc3-3=4:7.4.5-3~bpo11+1	ppc64:4:26.8.3.1-3+b3,powerpc:4:26.8.3.1-3+b3	stand-in-or-rebuild-from-bullseye-src
+libuno-purpenvhelpergcc3-3t64	4:25.2.3-2+deb13u9	bullseye-related-or-src	libuno-purpenvhelpergcc3-3=1:7.0.4-4	libuno-purpenvhelpergcc3-3=4:7.4.5-3~bpo11+1	ppc64:4:26.8.3.1-3+b3,powerpc:4:26.8.3.1-3+b3	stand-in-or-rebuild-from-bullseye-src
+libuno-sal3t64	4:25.2.3-2+deb13u9	bullseye-related-or-src	libuno-sal3=1:7.0.4-4	libuno-sal3=4:7.4.5-3~bpo11+1	ppc64:4:26.8.3.1-3+b3,powerpc:4:26.8.3.1-3+b3	stand-in-or-rebuild-from-bullseye-src
+libuno-salhelpergcc3-3t64	4:25.2.3-2+deb13u9	bullseye-related-or-src	libuno-salhelpergcc3-3=1:7.0.4-4	libuno-salhelpergcc3-3=4:7.4.5-3~bpo11+1	ppc64:4:26.8.3.1-3+b3,powerpc:4:26.8.3.1-3+b3	stand-in-or-rebuild-from-bullseye-src
+liburcu8t64	0.15.2-2	bullseye-related-or-src	src:liburcu→liburcu-dev,liburcu6;liburcu6=0.12.2-1;src:liburcu=0.12.2-1 bins=liburcu-dev,liburcu6	-	ppc64:0.15.7-1,powerpc:0.15.7-1	stand-in-or-rebuild-from-bullseye-src
+libutf8proc3	2.9.0-1+b2	bullseye-related-or-src	libutf8proc2=2.5.0-1	-	ppc64:2.11.3-2,powerpc:2.11.3-2	stand-in-or-rebuild-from-bullseye-src
+libuv1t64	1.50.0-2	bullseye-related-or-src	libuv1=1.40.0-2;src:libuv1→libuv1,libuv1-dev;src:libuv1=1.40.0-2 bins=libuv1,libuv1-dev	-	ppc64:1.53.0-1,powerpc:1.53.0-1	stand-in-or-rebuild-from-bullseye-src
+libv4l-0t64	1.30.1-1	bullseye-related-or-src	libv4l-0=1.20.0-2	-	ppc64:1.32.0-5,powerpc:1.32.0-5	stand-in-or-rebuild-from-bullseye-src
+libv4l2rds0t64	1.30.1-1	bullseye-related-or-src	libv4l2rds0=1.20.0-2	-	ppc64:1.32.0-5,powerpc:1.32.0-5	stand-in-or-rebuild-from-bullseye-src
+libv4lconvert0t64	1.30.1-1	bullseye-related-or-src	libv4lconvert0=1.20.0-2	-	ppc64:1.32.0-5,powerpc:1.32.0-5	stand-in-or-rebuild-from-bullseye-src
+libvpx9	1.15.0-2.1+deb13u1	bullseye-related-or-src	libvpx6=1.9.0-1;src:libvpx→libvpx-dev,libvpx-doc,libvpx6;src:libvpx=1.9.0-1 bins=libvpx-dev,libvpx-doc,libvpx6,vpx-tools	-	-	stand-in-or-rebuild-from-bullseye-src
+libwacom9	2.14.0-1	bullseye-related-or-src	src:libwacom→libwacom-bin,libwacom-common,libwacom-dev;src:libwacom=1.8-2 bins=libwacom-bin,libwacom-common,libwacom-dev,libwacom2	-	ppc64:2.20.0-1,powerpc:2.20.0-1	stand-in-or-rebuild-from-bullseye-src
+libwayland-client++1	1.0.0-6+b2	bullseye-related-or-src	libwayland-client++0=0.2.8-1	-	ppc64:1.0.1-3,powerpc:1.0.1-3	stand-in-or-rebuild-from-bullseye-src
+libwayland-cursor++1	1.0.0-6+b2	bullseye-related-or-src	libwayland-cursor++0=0.2.8-1	-	ppc64:1.0.1-3,powerpc:1.0.1-3	stand-in-or-rebuild-from-bullseye-src
+libwayland-egl++1	1.0.0-6+b2	bullseye-related-or-src	libwayland-egl++0=0.2.8-1	-	ppc64:1.0.1-3,powerpc:1.0.1-3	stand-in-or-rebuild-from-bullseye-src
+libwebp7	1.5.0-0.1	bullseye-related-or-src	libwebp6=0.6.1-2.1;src:libwebp→libwebp-dev,libwebp6,libwebpdemux2;src:libwebp=0.6.1-2.1 bins=libwebp-dev,libwebp6,libwebpdemux2,libwebpmux3	-	ppc64:1.6.0-0.1,powerpc:1.6.0-0.1	stand-in-or-rebuild-from-bullseye-src
+libwebsockets19t64	4.3.5-1+deb13u3	bullseye-related-or-src	libwebsockets16=4.0.20-2;src:libwebsockets→libwebsockets-dev,libwebsockets-test-server,libwebsockets-test-server-common;src:libwebsockets=4.0.20-2 bins=libwebsockets-dev,libwebsockets-test-server,libwebsockets-test-server-common,libwebsockets16	-	ppc64:4.3.5-8,powerpc:4.3.5-8	stand-in-or-rebuild-from-bullseye-src
+libxerces-c3.2t64	3.2.4+debian-1.3+b2	bullseye-related-or-src	libxerces-c3.2=3.2.3+debian-3	-	ppc64:3.2.4+debian-1.4,powerpc:3.2.4+debian-1.4	stand-in-or-rebuild-from-bullseye-src
+libxmlb2	0.3.22-1	bullseye-related-or-src	libxmlb1=0.1.15-2;src:libxmlb→gir1.2-xmlb-1.0,libxmlb-dev,libxmlb-tests;src:libxmlb=0.1.15-2 bins=gir1.2-xmlb-1.0,libxmlb-dev,libxmlb-tests,libxmlb1	-	ppc64:0.3.30-1,powerpc:0.3.30-1	stand-in-or-rebuild-from-bullseye-src
+libxmlsec1t64	1.2.41-1+b1	bullseye-related-or-src	libxmlsec1=1.2.31-1	-	-	stand-in-or-rebuild-from-bullseye-src
+libxt6t64	1:1.2.1-1.2+b2	bullseye-related-or-src	libxt6=1:1.2.0-1;src:libxt→libxt-dev,libxt-doc,libxt6;src:libxt=1:1.2.0-1 bins=libxt-dev,libxt-doc,libxt6	-	ppc64:1:1.3.1-1,powerpc:1:1.3.1-1	stand-in-or-rebuild-from-bullseye-src
+libyaml-cpp0.8	0.8.0+dfsg-7	bullseye-related-or-src	libyaml-cpp0.6=0.6.3-9	-	-	stand-in-or-rebuild-from-bullseye-src
+libzbar0t64	0.23.93-8	bullseye-related-or-src	libzbar0=0.23.90-1	-	ppc64:0.23.95-4,powerpc:0.23.95-4	stand-in-or-rebuild-from-bullseye-src
+libzen0t64	0.4.41-2.1+b1	bullseye-related-or-src	src:libzen→libzen-dev,libzen-doc,libzen0v5;src:libzen=0.4.38-1 bins=libzen-dev,libzen-doc,libzen0v5	-	ppc64:0.4.41-4+b1,powerpc:0.4.41-4+b1	stand-in-or-rebuild-from-bullseye-src
+libzip5	1.11.3-2	bullseye-related-or-src	libzip4=1.7.3-1;src:libzip→libzip-dev,libzip4,zipcmp;src:libzip=1.7.3-1 bins=libzip-dev,libzip4,zipcmp,zipmerge	-	ppc64:1.12.1-1,powerpc:1.12.1-1	stand-in-or-rebuild-from-bullseye-src
+libzvbi0t64	0.2.44-1	bullseye-related-or-src	libzvbi0=0.2.35-18	-	ppc64:0.2.46-1,powerpc:0.2.46-1	stand-in-or-rebuild-from-bullseye-src
+mesa-utils-bin	9.0.0-2+b2	bullseye-related-or-src	mesa-utils=8.4.0-1+b1	-	ppc64:9.0.0-2+b3,powerpc:9.0.0-2+b3	stand-in-or-rebuild-from-bullseye-src
+pass-otp	1.2.0-10	bullseye-related-or-src	src:pass-otp=1.2.0-2 bins=pass-extension-otp	-	ppc64:1.2.0-10,powerpc:1.2.0-10	stand-in-or-rebuild-from-bullseye-src
+python3-pyqt6	6.9.0-2	bullseye-related-or-src	python3-pyqt5=5.15.2+dfsg-3	-	ppc64:6.12.1+dfsg-2,powerpc:6.12.1+dfsg-2	stand-in-or-rebuild-from-bullseye-src
+python3-pyqt6.sip	13.10.0-1+b1	bullseye-related-or-src	python3-pyqt5.sip=12.8.1-1+b2	python3-pyqt5.sip=12.10.1-1~bpo11+1	ppc64:13.13.1-1,powerpc:13.13.1-1	stand-in-or-rebuild-from-bullseye-src
+qtermwidget-data	2.1.0-1	bullseye-related-or-src	src:qtermwidget→libqtermwidget5-0,libqtermwidget5-0-dev,qtermwidget5-data;src:qtermwidget=0.16.1-1 bins=libqtermwidget5-0,libqtermwidget5-0-dev,qtermwidget5-data	-	ppc64:2.5.0-1,powerpc:2.5.0-1	stand-in-or-rebuild-from-bullseye-src
+unixodbc-common	2.3.12-2+deb13u1	bullseye-related-or-src	unixodbc=2.3.6-0.1+b1;src:unixodbc→libodbc1,odbcinst,odbcinst1debian2;src:unixodbc=2.3.6-0.1+b1 bins=libodbc1,odbcinst,odbcinst1debian2,unixodbc	-	ppc64:2.3.14-2,powerpc:2.3.14-2	stand-in-or-rebuild-from-bullseye-src
+wine32	10.0~repack-6	bullseye-related-or-src	wine=5.0.3-3;src:wine→fonts-wine,libwine,libwine-dev;src:wine=5.0.3-3 bins=fonts-wine,libwine,libwine-dev,wine	wine=7.0~repack-10~bpo11+1;src:wine	powerpc:3.0.4-1	stand-in-or-rebuild-from-bullseye-src
+firmware-ast	20140808-10	no-bullseye-path	-	-	-	skip-or-snipe-own
+firmware-cirrus	20250410-2	no-bullseye-path	-	-	-	skip-or-snipe-own
+firmware-intel-graphics	20250410-2	no-bullseye-path	-	-	-	skip-or-snipe-own
+firmware-intel-misc	20250410-2	no-bullseye-path	-	-	-	skip-or-snipe-own
+firmware-marvell-prestera	20250410-2	no-bullseye-path	-	-	-	skip-or-snipe-own
+firmware-mediatek	20250410-2	no-bullseye-path	-	-	-	skip-or-snipe-own
+firmware-nvidia-graphics	20250410-2	no-bullseye-path	-	-	-	skip-or-snipe-own
+firmware-nvidia-tesla-535-gsp	535.274.02-1~deb13u1	no-bullseye-path	-	-	-	skip-or-snipe-own
+kde-style-breeze-qt5	4:6.3.5-1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libabsl20240722	20240722.0-4	no-bullseye-path	-	-	-	skip-or-snipe-own
+libarmadillo14	1:14.2.3+dfsg-1+b1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libboost-filesystem1.83.0	1.83.0-4.2	no-bullseye-path	-	-	-	skip-or-snipe-own
+libboost-iostreams1.83.0	1.83.0-4.2	no-bullseye-path	-	-	-	skip-or-snipe-own
+libboost-locale1.83.0	1.83.0-4.2	no-bullseye-path	-	-	-	skip-or-snipe-own
+libboost-thread1.83.0	1.83.0-4.2	no-bullseye-path	-	-	-	skip-or-snipe-own
+libdisplay-info2	0.2.0-2	no-bullseye-path	-	-	-	skip-or-snipe-own
+libdnnl3.6	3.7.2+ds-2	no-bullseye-path	-	-	-	skip-or-snipe-own
+libembree4-4	4.3.3+dfsg-1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libfishcamp1t64	1.2+20220607003151-3	no-bullseye-path	-	-	-	skip-or-snipe-own
+libfm-qt6-15	2.1.0-1+b1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libgdal36	3.10.3+dfsg-1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libgeos3.13.1	3.13.1-1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libgnome-games-support-2-4	2.0.1-1+b1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libgprofng0	2.44-3	no-bullseye-path	-	-	-	skip-or-snipe-own
+libhwasan0	14.2.0-19	no-bullseye-path	-	-	-	skip-or-snipe-own
+libicu76	76.1-4	no-bullseye-path	-	-	-	skip-or-snipe-own
+libimath-3-1-29t64	3.1.12-1+b3	no-bullseye-path	-	-	-	skip-or-snipe-own
+libjim0.83	0.83-2	no-bullseye-path	-	-	-	skip-or-snipe-own
+liblerc4	4.0.0+ds-5	no-bullseye-path	-	-	-	skip-or-snipe-own
+libllvm19	1:19.1.7-3+b1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libntfs-3g89t64	1:2022.10.3-5+deb13u3	no-bullseye-path	-	-	-	skip-or-snipe-own
+libonnxruntime1.21	1.21.0+dfsg-1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libopencolorio2.1t64	2.1.3+dfsg-1.2	no-bullseye-path	-	-	-	skip-or-snipe-own
+libopenexr-3-1-30	3.1.13-2	no-bullseye-path	-	-	-	skip-or-snipe-own
+libopenvdb10.0t64	10.0.1-2.3+b1	no-bullseye-path	-	-	-	skip-or-snipe-own
+liborcus-0.18-0	0.19.2-6+b1	no-bullseye-path	-	-	-	skip-or-snipe-own
+liborcus-parser-0.18-0	0.19.2-6+b1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libperl5.40	5.40.1-6+deb13u1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libplasma6	6.3.5-1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libplasmaactivities6	6.3.4-1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libplasmaquick6	6.3.5-1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libplist-2.0-4	2.6.0-2+b1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libpoppler-cpp2	25.03.0-5+deb13u4	no-bullseye-path	-	-	-	skip-or-snipe-own
+libpoppler147	25.03.0-5+deb13u4	no-bullseye-path	-	-	-	skip-or-snipe-own
+libproc2-0	2:4.0.4-9	no-bullseye-path	-	-	-	skip-or-snipe-own
+libpython3.13	3.13.5-2+deb13u5	no-bullseye-path	-	-	-	skip-or-snipe-own
+libpython3.13-dev	3.13.5-2+deb13u5	no-bullseye-path	-	-	-	skip-or-snipe-own
+libpython3.13-minimal	3.13.5-2+deb13u5	no-bullseye-path	-	-	-	skip-or-snipe-own
+libpython3.13-stdlib	3.13.5-2+deb13u5	no-bullseye-path	-	-	-	skip-or-snipe-own
+libqmobipocket6-2	4:25.04.0-1	no-bullseye-path	-	-	-	skip-or-snipe-own
+librav1e0.7	0.7.1-9+b2	no-bullseye-path	-	-	-	skip-or-snipe-own
+libreiserfscore0t64	1:3.6.27-9	no-bullseye-path	-	-	-	skip-or-snipe-own
+libsbig4t64	4.9.9-7	no-bullseye-path	-	-	-	skip-or-snipe-own
+libsframe1	2.44-3	no-bullseye-path	-	-	-	skip-or-snipe-own
+libsoup-2.4-1	2.74.3-10.1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libspdlog1.15	1:1.15.2+ds-2	no-bullseye-path	-	-	-	skip-or-snipe-own
+libsvtav1enc2	2.3.0+dfsg-1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libtheoradec1	1.2.0~alpha1+dfsg-6	no-bullseye-path	-	-	-	skip-or-snipe-own
+libtheoraenc1	1.2.0~alpha1+dfsg-6	no-bullseye-path	-	-	-	skip-or-snipe-own
+libupnp17t64	1:1.14.20-1+deb13u1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libvpl2	1:2.14.0-1+b1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libx264-164	2:0.164.3108+git31e19f9-2+b1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libx265-215	4.1-2	no-bullseye-path	-	-	-	skip-or-snipe-own
+libxmlsec1t64-nss	1.2.41-1+b1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libxnnpack0.20241108	0.0~git20241108.4ea82e5-2	no-bullseye-path	-	-	-	skip-or-snipe-own
+libze1	1.20.6-1	no-bullseye-path	-	-	-	skip-or-snipe-own
+libzxing3	2.3.0-4	no-bullseye-path	-	-	-	skip-or-snipe-own
+python3.13	3.13.5-2+deb13u5	no-bullseye-path	-	-	-	skip-or-snipe-own
+python3.13-dev	3.13.5-2+deb13u5	no-bullseye-path	-	-	-	skip-or-snipe-own
+python3.13-minimal	3.13.5-2+deb13u5	no-bullseye-path	-	-	-	skip-or-snipe-own
+python3.13-tk	3.13.5-2+deb13u5	no-bullseye-path	-	-	-	skip-or-snipe-own
+python3.13-venv	3.13.5-2+deb13u5	no-bullseye-path	-	-	-	skip-or-snipe-own
+snipe-browser	140.0.7339.127-1	no-bullseye-path	-	-	-	skip-or-snipe-own
+snipeoffice	1.0.0	no-bullseye-path	-	-	-	skip-or-snipe-own
+snipeos-branding	0.2.2	no-bullseye-path	-	-	-	skip-or-snipe-own
+snipeos13d-desktop	0.2.5	no-bullseye-path	-	-	-	skip-or-snipe-own
+steam-installer	1:1.0.0.83~ds-3	no-bullseye-path	-	-	-	skip-or-snipe-own
+steam-libs	1:1.0.0.83~ds-3	no-bullseye-path	-	-	-	skip-or-snipe-own
+steam-libs-i386	1:1.0.0.83~ds-3	no-bullseye-path	-	-	-	skip-or-snipe-own
+trelby	2.4.14	no-bullseye-path	-	-	-	skip-or-snipe-own
+at-spi2-common	2.56.2-1+deb13u2	ports-be-only	-	-	ppc64:2.62.2-1,powerpc:2.62.2-1	fetch-ports-standin-or-compile
+breeze-wallpaper	4:6.3.5-1	ports-be-only	-	-	ppc64:4:6.7.4-1,powerpc:4:6.7.4-1	fetch-ports-standin-or-compile
+coinor-libcbc3.1	2.10.12+ds-1	ports-be-only	-	-	ppc64:2.10.13+ds-1,powerpc:2.10.13+ds-1	fetch-ports-standin-or-compile
+coinor-libcoinmp0	1.8.4+dfsg-2	ports-be-only	-	-	ppc64:1.8.4+dfsg-2+b2,powerpc:1.8.4+dfsg-2+b2	fetch-ports-standin-or-compile
+cron-daemon-common	3.0pl1-197	ports-be-only	-	-	ppc64:3.0pl1-214,powerpc:3.0pl1-214	fetch-ports-standin-or-compile
+dhcpcd-base	1:10.1.0-11+deb13u4	ports-be-only	-	-	ppc64:1:10.5.3-2,powerpc:1:10.5.3-2	fetch-ports-standin-or-compile
+dracut-install	106-6	ports-be-only	-	-	ppc64:113-7,powerpc:113-7	fetch-ports-standin-or-compile
+fastfetch	2.40.4+dfsg-1	ports-be-only	-	-	ppc64:2.71.0+dfsg-1,powerpc:2.71.0+dfsg-1	fetch-ports-standin-or-compile
+firmware-carl9170	1.9.9-450-gad1c721+dfsg-0.1	ports-be-only	-	-	ppc64:1.9.9-690-gc6e7ab0-0.3,powerpc:1.9.9-690-gc6e7ab0-0.3	fetch-ports-standin-or-compile
+gdal-plugins	3.10.3+dfsg-1	ports-be-only	-	-	ppc64:3.13.4+dfsg-1,powerpc:3.13.4+dfsg-1	fetch-ports-standin-or-compile
+gir1.2-gimp-3.0	3.0.4-3+deb13u11	ports-be-only	-	-	ppc64:3.2.8-1	fetch-ports-standin-or-compile
+imagemagick-7-common	8:7.1.1.43+dfsg1-1+deb13u14	ports-be-only	-	-	ppc64:8:7.1.2.36+dfsg1-2,powerpc:8:7.1.2.36+dfsg1-2	fetch-ports-standin-or-compile
+imagemagick-7.q16	8:7.1.1.43+dfsg1-1+deb13u14	ports-be-only	-	-	ppc64:8:7.1.2.36+dfsg1-2,powerpc:8:7.1.2.36+dfsg1-2	fetch-ports-standin-or-compile
+indi-dsi	0.4+20221223123028-2	ports-be-only	-	-	ppc64:0.4+20221223123028-3,powerpc:0.4+20221223123028-3	fetch-ports-standin-or-compile
+kdeconnect-libs	25.04.2-1+deb13u1	ports-be-only	-	-	ppc64:26.08.3-1,powerpc:26.08.3-1	fetch-ports-standin-or-compile
+kf6-breeze-icon-theme	6.13.0-3	ports-be-only	-	-	ppc64:4:6.32.0-1,powerpc:4:6.32.0-1	fetch-ports-standin-or-compile
+kirigami-addons-data	1.7.0-1	ports-be-only	-	-	ppc64:1.16.2-1,powerpc:1.16.2-1	fetch-ports-standin-or-compile
+kpackagetool6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+kwallet6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+kwayland5-data	4:5.116.0-1	ports-be-only	-	-	ppc64:4:5.116.0-1,powerpc:4:5.116.0-1	fetch-ports-standin-or-compile
+layer-shell-qt	6.3.4-1	ports-be-only	-	-	ppc64:6.7.4-1+b1,powerpc:6.7.4-1+b1	fetch-ports-standin-or-compile
+lib2geom1.4.0	1.4-4	ports-be-only	-	-	ppc64:1.4-5,powerpc:1.4-5	fetch-ports-standin-or-compile
+libadwaita-1-0	1.7.6-1~deb13u1	ports-be-only	-	-	ppc64:1.10.0-2,powerpc:1.7.0-1	fetch-ports-standin-or-compile
+libappimage1.0abi1t64	1.0.4-5-4	ports-be-only	-	-	ppc64:1.0.4-5-7+b2,powerpc:1.0.4-5-7+b2	fetch-ports-standin-or-compile
+libapt-pkg7.0	3.0.4	ports-be-only	-	-	ppc64:3.3.9,powerpc:3.3.9	fetch-ports-standin-or-compile
+libavtp0	0.2.0-2	ports-be-only	-	-	ppc64:0.2.0-2+b2,powerpc:0.2.0-2+b2	fetch-ports-standin-or-compile
+libblockdev-nvme3	3.3.0-2.1	ports-be-only	-	-	ppc64:3.6.0-2,powerpc:3.6.0-2	fetch-ports-standin-or-compile
+libbox2d2	2.4.1-3+b3	ports-be-only	-	-	ppc64:2.4.1-4,powerpc:2.4.1-4	fetch-ports-standin-or-compile
+libcbor0.10	0.10.2-2	ports-be-only	-	-	ppc64:0.10.2-2.2,powerpc:0.10.2-2.2	fetch-ports-standin-or-compile
+libclucene-contribs1t64	2.3.3.4+dfsg-1.2+b1	ports-be-only	-	-	ppc64:2.3.3.4+dfsg-2,powerpc:2.3.3.4+dfsg-2	fetch-ports-standin-or-compile
+libclucene-core1t64	2.3.3.4+dfsg-1.2+b1	ports-be-only	-	-	ppc64:2.3.3.4+dfsg-2,powerpc:2.3.3.4+dfsg-2	fetch-ports-standin-or-compile
+libcmis-0.6-6t64	0.6.2-2.1+b1	ports-be-only	-	-	ppc64:0.6.3-1+b1,powerpc:0.6.3-1+b1	fetch-ports-standin-or-compile
+libcodec2-1.2	1.2.0-3	ports-be-only	-	-	ppc64:1.2.0-5,powerpc:1.2.0-5	fetch-ports-standin-or-compile
+libcoin80t64	4.0.3+ds-2	ports-be-only	-	-	ppc64:4.0.10+ds-1,powerpc:4.0.10+ds-1	fetch-ports-standin-or-compile
+libcurl3t64-gnutls	8.14.1-2+deb13u7	ports-be-only	-	-	ppc64:8.24.0-1,powerpc:8.21.0~rc3-1	fetch-ports-standin-or-compile
+libdbusmenu-lxqt0	0.2.0-1	ports-be-only	-	-	ppc64:0.5.0-2,powerpc:0.5.0-2	fetch-ports-standin-or-compile
+libdecor-0-plugin-1-gtk	0.2.2-2	ports-be-only	-	-	ppc64:0.2.5-1+b1,powerpc:0.2.5-1+b1	fetch-ports-standin-or-compile
+libexiv2-data	0.28.5+dfsg-1	ports-be-only	-	-	ppc64:0.28.9+dfsg-1,powerpc:0.28.9+dfsg-1	fetch-ports-standin-or-compile
+libflac++11	1.5.0+ds-2	ports-be-only	-	-	ppc64:1.5.0+ds-5+b1,powerpc:1.5.0+ds-5+b1	fetch-ports-standin-or-compile
+libflac14	1.5.0+ds-2	ports-be-only	-	-	ppc64:1.5.0+ds-5+b1,powerpc:1.5.0+ds-5+b1	fetch-ports-standin-or-compile
+libgcc-14-dev	14.2.0-19	ports-be-only	-	-	ppc64:14.4.0-6,powerpc:14.4.0-6	fetch-ports-standin-or-compile
+libgck-2-2	4.4.0.1-3	ports-be-only	-	-	ppc64:4.4.1-3,powerpc:4.4.1-3	fetch-ports-standin-or-compile
+libgcr-4-4	4.4.0.1-3	ports-be-only	-	-	ppc64:4.4.1-3,powerpc:4.4.1-3	fetch-ports-standin-or-compile
+libgeos-c1t64	3.13.1-1	ports-be-only	-	-	ppc64:3.15.1-1,powerpc:3.15.1-1	fetch-ports-standin-or-compile
+libgimp-3.0-0	3.0.4-3+deb13u11	ports-be-only	-	-	ppc64:3.2.8-1	fetch-ports-standin-or-compile
+libglibmm-2.4-1t64	2.66.8-1	ports-be-only	-	-	ppc64:2.66.10-1,powerpc:2.66.10-1	fetch-ports-standin-or-compile
+libgs-common	10.05.1~dfsg-1+deb13u3	ports-be-only	-	-	ppc64:10.08.1~dfsg-1,powerpc:10.08.1~dfsg-1	fetch-ports-standin-or-compile
+libgs10-common	10.05.1~dfsg-1+deb13u3	ports-be-only	-	-	ppc64:10.08.1~dfsg-1,powerpc:10.08.1~dfsg-1	fetch-ports-standin-or-compile
+libgssdp-1.6-0	1.6.4-1~deb13u1	ports-be-only	-	-	ppc64:1.6.6-1,powerpc:1.6.4-5	fetch-ports-standin-or-compile
+libgtk-4-1	4.18.6+ds-2	ports-be-only	-	-	ppc64:4.24.1+ds-1,powerpc:4.18.2+ds-1	fetch-ports-standin-or-compile
+libgtk-4-bin	4.18.6+ds-2	ports-be-only	-	-	ppc64:4.24.1+ds-1,powerpc:4.18.2+ds-1	fetch-ports-standin-or-compile
+libgtk-4-common	4.18.6+ds-2	ports-be-only	-	-	ppc64:4.24.1+ds-1,powerpc:4.24.1+ds-1	fetch-ports-standin-or-compile
+libgtk-4-media-gstreamer	4.18.6+ds-2	ports-be-only	-	-	powerpc:4.18.2+ds-1	fetch-ports-standin-or-compile
+libgtkmm-3.0-1t64	3.24.10-1	ports-be-only	-	-	ppc64:3.24.11-2,powerpc:3.24.11-2	fetch-ports-standin-or-compile
+libgupnp-1.6-0	1.6.8-2	ports-be-only	-	-	ppc64:1.6.10-1,powerpc:1.6.9-4+b1	fetch-ports-standin-or-compile
+libgupnp-igd-1.6-0	1.6.0-4+b1	ports-be-only	-	-	ppc64:1.6.0-5+b1,powerpc:1.6.0-5+b1	fetch-ports-standin-or-compile
+libguvcview-2.2	2.2.1-1	ports-be-only	-	-	ppc64:2.2.2-1+b3,powerpc:2.2.2-1+b3	fetch-ports-standin-or-compile
+libharfbuzz-subset0	10.2.0-1+deb13u1	ports-be-only	-	-	ppc64:14.4.0+ds-1,powerpc:14.4.0+ds-1	fetch-ports-standin-or-compile
+libhdf5-310	1.14.5+repack-3	ports-be-only	-	-	ppc64:1.14.6+repack-2+b1,powerpc:1.14.6+repack-2+b1	fetch-ports-standin-or-compile
+libhdf5-hl-310	1.14.5+repack-3	ports-be-only	-	-	ppc64:1.14.6+repack-2+b1,powerpc:1.14.6+repack-2+b1	fetch-ports-standin-or-compile
+libheif-plugin-aomenc	1.23.6-2~deb13u1	ports-be-only	-	-	ppc64:1.23.7-2+b1,powerpc:1.23.7-2+b1	fetch-ports-standin-or-compile
+libheif-plugin-dav1d	1.23.6-2~deb13u1	ports-be-only	-	-	ppc64:1.23.7-2+b1,powerpc:1.23.7-2+b1	fetch-ports-standin-or-compile
+libheif-plugin-libde265	1.23.6-2~deb13u1	ports-be-only	-	-	ppc64:1.23.7-2+b1,powerpc:1.23.7-2+b1	fetch-ports-standin-or-compile
+libheif-plugin-x265	1.23.6-2~deb13u1	ports-be-only	-	-	ppc64:1.23.7-2+b1,powerpc:1.23.7-2+b1	fetch-ports-standin-or-compile
+libhwy1t64	1.2.0-2+b2	ports-be-only	-	-	ppc64:1.3.0-5.2,powerpc:1.3.0-5.2	fetch-ports-standin-or-compile
+libimobiledevice-1.0-6	1.3.0+git20250228-2	ports-be-only	-	-	ppc64:1.4.0+git20261208-1,powerpc:1.4.0+git20261208-1	fetch-ports-standin-or-compile
+libimobiledevice-glue-1.0-0	1.3.1-1	ports-be-only	-	-	ppc64:1.3.3-3,powerpc:1.3.3-3	fetch-ports-standin-or-compile
+libio-compress-brotli-perl	0.004001-2+b3	ports-be-only	-	-	ppc64:0.019000-1+b2,powerpc:0.019000-1+b2	fetch-ports-standin-or-compile
+libjavascriptcoregtk-4.1-0	2.54.0-1~deb13u3	ports-be-only	-	-	ppc64:2.52.6-1,powerpc:2.52.6-1	fetch-ports-standin-or-compile
+libjxl0.11	0.11.2-0.1~deb13u3	ports-be-only	-	-	ppc64:0.11.2-5	fetch-ports-standin-or-compile
+libkaccounts6-2	4:25.04.0-1	ports-be-only	-	-	ppc64:4:26.08.2-1,powerpc:4:26.08.2-1	fetch-ports-standin-or-compile
+libkdecorations3-6	4:6.3.4-1	ports-be-only	-	-	ppc64:4:6.7.4-1,powerpc:4:6.7.4-1	fetch-ports-standin-or-compile
+libkdecorations3private2	4:6.3.4-1	ports-be-only	-	-	ppc64:4:6.7.4-1,powerpc:4:6.7.4-1	fetch-ports-standin-or-compile
+libkf5archive-data	5.116.0-1	ports-be-only	-	-	ppc64:5.116.0-1,powerpc:5.116.0-1	fetch-ports-standin-or-compile
+libkf5guiaddons-data	5.116.0-2	ports-be-only	-	-	ppc64:5.116.0-2,powerpc:5.116.0-2	fetch-ports-standin-or-compile
+libkf6archive-data	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6archive6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6attica6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6authcore6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6bookmarks6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6bookmarkswidgets6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6breezeicons6	6.13.0-3	ports-be-only	-	-	ppc64:4:6.32.0-1,powerpc:4:6.32.0-1	fetch-ports-standin-or-compile
+libkf6codecs6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6colorscheme-data	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6colorscheme6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6completion6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6configcore6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6configgui6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6configqml6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6configwidgets6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6contacts6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+libkf6coreaddons6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+libkf6crash6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6dbusaddons6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6doctools6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6globalaccel6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6guiaddons-bin	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6guiaddons-data	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6guiaddons6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6i18n6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6i18nlocaledata6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6i18nqml6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6iconthemes6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6iconwidgets6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6idletime6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+libkf6itemmodels6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6itemviews6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6jobwidgets6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6kcmutils-bin	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+libkf6kcmutils6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+libkf6kcmutilscore6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+libkf6kcmutilsquick6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+libkf6kiocore6	6.13.0-6	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6kiofilewidgets6	6.13.0-6	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6kiogui6	6.13.0-6	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6kiowidgets6	6.13.0-6	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6newstuffcore6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6newstuffwidgets6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6notifications6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6notifyconfig6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6package6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6parts6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6people6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6peoplebackend6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6prison6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6prisonscanner6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6pulseaudioqt5	1.7.0-1	ports-be-only	-	-	ppc64:1.9.0-1,powerpc:1.9.0-1	fetch-ports-standin-or-compile
+libkf6purpose-data	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6purpose6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6purposewidgets6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6qqc2desktopstyle-data	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+libkf6runner6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6screen8	4:6.3.4-1	ports-be-only	-	-	ppc64:4:6.7.4-1+b1,powerpc:4:6.7.4-1+b1	fetch-ports-standin-or-compile
+libkf6screendpms8	4:6.3.4-1	ports-be-only	-	-	ppc64:4:6.7.4-1+b1,powerpc:4:6.7.4-1+b1	fetch-ports-standin-or-compile
+libkf6service6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6solid-data	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+libkf6solid6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-2+b1,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+libkf6sonnet-data	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+libkf6sonnetcore6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+libkf6sonnetui6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+libkf6statusnotifieritem-data	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6statusnotifieritem6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6style6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6svg6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6syndication6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6textwidgets6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6wallet6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6walletbackend6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6widgetsaddons6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6windowsystem6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkf6xmlgui6	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkirigami-data	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkirigami6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkirigamidelegates6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkirigamidialogs6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkirigamilayouts6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkirigamiplatform6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkirigamiprimitives6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libkirigamiprivate6	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+libksane-data	25.04.0-2	ports-be-only	-	-	ppc64:26.04.0-1,powerpc:26.04.0-1	fetch-ports-standin-or-compile
+libksanecore6-1	25.04.0-1	ports-be-only	-	-	ppc64:26.04.0-1,powerpc:26.04.0-1	fetch-ports-standin-or-compile
+libksanewidgets6-6	25.04.0-2	ports-be-only	-	-	ppc64:26.04.0-1,powerpc:26.04.0-1	fetch-ports-standin-or-compile
+libkseexpr-data	4.0.4.0-7	ports-be-only	-	-	ppc64:4.0.4.0-8,powerpc:4.0.4.0-8	fetch-ports-standin-or-compile
+libkseexpr4	4.0.4.0-7	ports-be-only	-	-	ppc64:4.0.4.0-8+b1,powerpc:4.0.4.0-8+b1	fetch-ports-standin-or-compile
+libkseexprui4	4.0.4.0-7	ports-be-only	-	-	ppc64:4.0.4.0-8+b1,powerpc:4.0.4.0-8+b1	fetch-ports-standin-or-compile
+liblastlog2-2	2.41.5-0+deb13u1	ports-be-only	-	-	ppc64:2.42.4-1,powerpc:2.42.4-1	fetch-ports-standin-or-compile
+liblayershellqtinterface6	6.3.4-1	ports-be-only	-	-	ppc64:6.7.4-1+b1,powerpc:6.7.4-1+b1	fetch-ports-standin-or-compile
+liblc3-1	1.1.3+dfsg-1	ports-be-only	-	-	ppc64:1.1.3+dfsg-1+b2,powerpc:1.1.3+dfsg-1+b2	fetch-ports-standin-or-compile
+libldap2	2.6.10+dfsg-1	ports-be-only	-	-	ppc64:2.6.14+dfsg-2,powerpc:2.6.14+dfsg-2	fetch-ports-standin-or-compile
+libleptonica6	1.84.1-4	ports-be-only	-	-	ppc64:1.86.0-1+b1,powerpc:1.86.0-1+b1	fetch-ports-standin-or-compile
+liblsof0	4.99.4+dfsg-2	ports-be-only	-	-	ppc64:4.99.7+dfsg-1,powerpc:4.99.7+dfsg-1	fetch-ports-standin-or-compile
+liblxqt-backlight-helper	2.1.0-3	ports-be-only	-	-	ppc64:2.5.1-1,powerpc:2.5.1-1	fetch-ports-standin-or-compile
+libmagick++-7.q16-5	8:7.1.1.43+dfsg1-1+deb13u14	ports-be-only	-	-	ppc64:8:7.1.2.36+dfsg1-2,powerpc:8:7.1.2.36+dfsg1-2	fetch-ports-standin-or-compile
+libmagickcore-7.q16-10	8:7.1.1.43+dfsg1-1+deb13u14	ports-be-only	-	-	ppc64:8:7.1.2.36+dfsg1-2,powerpc:8:7.1.2.36+dfsg1-2	fetch-ports-standin-or-compile
+libmagickcore-7.q16-10-extra	8:7.1.1.43+dfsg1-1+deb13u14	ports-be-only	-	-	ppc64:8:7.1.2.36+dfsg1-2,powerpc:8:7.1.2.36+dfsg1-2	fetch-ports-standin-or-compile
+libmagickwand-7.q16-10	8:7.1.1.43+dfsg1-1+deb13u14	ports-be-only	-	-	ppc64:8:7.1.2.36+dfsg1-2,powerpc:8:7.1.2.36+dfsg1-2	fetch-ports-standin-or-compile
+libmbedcrypto16	3.6.6-0.1~deb13u1	ports-be-only	-	-	ppc64:3.6.7-3,powerpc:3.6.2-3	fetch-ports-standin-or-compile
+libmbedtls21	3.6.6-0.1~deb13u1	ports-be-only	-	-	ppc64:3.6.7-3,powerpc:3.6.2-3	fetch-ports-standin-or-compile
+libmbedx509-7	3.6.6-0.1~deb13u1	ports-be-only	-	-	ppc64:3.6.7-3,powerpc:3.6.2-3	fetch-ports-standin-or-compile
+libmlt++7	7.30.0-1+b2	ports-be-only	-	-	ppc64:7.42.0-1+b1,powerpc:7.42.0-1	fetch-ports-standin-or-compile
+libmsgraph-1-1	0.3.3-3	ports-be-only	-	-	ppc64:0.3.5-1,powerpc:0.3.5-1	fetch-ports-standin-or-compile
+libnetcdf22	1:4.9.3-1	ports-be-only	-	-	ppc64:1:4.10.1-1,powerpc:1:4.10.1-1	fetch-ports-standin-or-compile
+libnghttp3-9	1.8.0-1	ports-be-only	-	-	ppc64:1.17.0-1,powerpc:1.17.0-1	fetch-ports-standin-or-compile
+libngtcp2-16	1.11.0-1+deb13u1	ports-be-only	-	-	ppc64:1.24.0-1,powerpc:1.24.0-1	fetch-ports-standin-or-compile
+libngtcp2-crypto-gnutls8	1.11.0-1+deb13u1	ports-be-only	-	-	ppc64:1.24.0-1,powerpc:1.24.0-1	fetch-ports-standin-or-compile
+libnvme1t64	1.13-2	ports-be-only	-	-	ppc64:1.16.2-1+b1,powerpc:1.16.2-1+b1	fetch-ports-standin-or-compile
+libodbccr2	2.3.12-2+deb13u1	ports-be-only	-	-	ppc64:2.3.14-2,powerpc:2.3.14-2	fetch-ports-standin-or-compile
+libodbcinst2	2.3.12-2+deb13u1	ports-be-only	-	-	ppc64:2.3.14-2,powerpc:2.3.14-2	fetch-ports-standin-or-compile
+libopencv-calib3d410	4.10.0+dfsg-5	ports-be-only	-	-	ppc64:4.10.0+dfsg-9+b4,powerpc:4.10.0+dfsg-9+b4	fetch-ports-standin-or-compile
+libopencv-contrib410	4.10.0+dfsg-5	ports-be-only	-	-	ppc64:4.10.0+dfsg-9+b4,powerpc:4.10.0+dfsg-9+b4	fetch-ports-standin-or-compile
+libopencv-core410	4.10.0+dfsg-5	ports-be-only	-	-	ppc64:4.10.0+dfsg-9+b4,powerpc:4.10.0+dfsg-9+b4	fetch-ports-standin-or-compile
+libopencv-dnn410	4.10.0+dfsg-5	ports-be-only	-	-	ppc64:4.10.0+dfsg-9+b4,powerpc:4.10.0+dfsg-9+b4	fetch-ports-standin-or-compile
+libopencv-features2d410	4.10.0+dfsg-5	ports-be-only	-	-	ppc64:4.10.0+dfsg-9+b4,powerpc:4.10.0+dfsg-9+b4	fetch-ports-standin-or-compile
+libopencv-flann410	4.10.0+dfsg-5	ports-be-only	-	-	ppc64:4.10.0+dfsg-9+b4,powerpc:4.10.0+dfsg-9+b4	fetch-ports-standin-or-compile
+libopencv-highgui410	4.10.0+dfsg-5	ports-be-only	-	-	ppc64:4.10.0+dfsg-9+b4,powerpc:4.10.0+dfsg-9+b4	fetch-ports-standin-or-compile
+libopencv-imgcodecs410	4.10.0+dfsg-5	ports-be-only	-	-	ppc64:4.10.0+dfsg-9+b4,powerpc:4.10.0+dfsg-9+b4	fetch-ports-standin-or-compile
+libopencv-imgproc410	4.10.0+dfsg-5	ports-be-only	-	-	ppc64:4.10.0+dfsg-9+b4,powerpc:4.10.0+dfsg-9+b4	fetch-ports-standin-or-compile
+libopencv-ml410	4.10.0+dfsg-5	ports-be-only	-	-	ppc64:4.10.0+dfsg-9+b4,powerpc:4.10.0+dfsg-9+b4	fetch-ports-standin-or-compile
+libopencv-objdetect410	4.10.0+dfsg-5	ports-be-only	-	-	ppc64:4.10.0+dfsg-9+b4,powerpc:4.10.0+dfsg-9+b4	fetch-ports-standin-or-compile
+libopencv-video410	4.10.0+dfsg-5	ports-be-only	-	-	ppc64:4.10.0+dfsg-9+b4,powerpc:4.10.0+dfsg-9+b4	fetch-ports-standin-or-compile
+libopencv-videoio410	4.10.0+dfsg-5	ports-be-only	-	-	ppc64:4.10.0+dfsg-9+b4,powerpc:4.10.0+dfsg-9+b4	fetch-ports-standin-or-compile
+libopenh264-8	2.6.0+dfsg-2	ports-be-only	-	-	ppc64:2.6.0+dfsg-2+b2,powerpc:2.6.0+dfsg-2+b2	fetch-ports-standin-or-compile
+libosdcpu3.6.0	3.6.0-3	ports-be-only	-	-	ppc64:3.6.0-3+b2,powerpc:3.6.0-3+b2	fetch-ports-standin-or-compile
+libosdgpu3.6.0	3.6.0-3	ports-be-only	-	-	ppc64:3.6.0-3+b2,powerpc:3.6.0-3+b2	fetch-ports-standin-or-compile
+libpoppler-qt6-3t64	25.03.0-5+deb13u4	ports-be-only	-	-	ppc64:26.11.0-3,powerpc:26.11.0-3	fetch-ports-standin-or-compile
+libproj25	9.6.0-1	ports-be-only	-	-	ppc64:9.9.1-1,powerpc:9.9.1-1	fetch-ports-standin-or-compile
+libprotobuf-lite32t64	3.21.12-11+deb13u1	ports-be-only	-	-	ppc64:3.21.12-17,powerpc:3.21.12-17	fetch-ports-standin-or-compile
+libprotobuf32t64	3.21.12-11+deb13u1	ports-be-only	-	-	ppc64:3.21.12-17,powerpc:3.21.12-17	fetch-ports-standin-or-compile
+libpystring0	1.1.4-2	ports-be-only	-	-	ppc64:1.2.0-3,powerpc:1.2.0-3	fetch-ports-standin-or-compile
+libqca-qt6-plugins	2.3.10-1	ports-be-only	-	-	ppc64:2.3.12-1,powerpc:2.3.12-1	fetch-ports-standin-or-compile
+libqt5core5t64	5.15.15+dfsg-6+deb13u1	ports-be-only	-	-	ppc64:5.15.19+dfsg-9,powerpc:5.15.19+dfsg-12	fetch-ports-standin-or-compile
+libqt6labsplatform6	6.8.2+dfsg-7	ports-be-only	-	-	ppc64:6.11.2+dfsg-5,powerpc:6.11.2+dfsg-5	fetch-ports-standin-or-compile
+libqt6qmlmeta6	6.8.2+dfsg-7	ports-be-only	-	-	ppc64:6.11.2+dfsg-5,powerpc:6.11.2+dfsg-5	fetch-ports-standin-or-compile
+libqt6webchannelquick6	6.8.2-2	ports-be-only	-	-	ppc64:6.11.2-2,powerpc:6.11.2-2	fetch-ports-standin-or-compile
+libqt6xdg4	4.1.0-1+b1	ports-be-only	-	-	ppc64:4.5.0-2,powerpc:4.5.0-2	fetch-ports-standin-or-compile
+libqt6xdgiconloader4	4.1.0-1+b1	ports-be-only	-	-	ppc64:4.5.0-2,powerpc:4.5.0-2	fetch-ports-standin-or-compile
+libqtermwidget6-2	2.1.0-1	ports-be-only	-	-	ppc64:2.5.0-1,powerpc:2.5.0-1	fetch-ports-standin-or-compile
+libreoffice-uiconfig-calc	4:25.2.3-2+deb13u9	ports-be-only	-	-	ppc64:4:26.8.3.1-3,powerpc:4:26.8.3.1-3	fetch-ports-standin-or-compile
+libreoffice-uiconfig-common	4:25.2.3-2+deb13u9	ports-be-only	-	-	ppc64:4:26.8.3.1-3,powerpc:4:26.8.3.1-3	fetch-ports-standin-or-compile
+libreoffice-uiconfig-draw	4:25.2.3-2+deb13u9	ports-be-only	-	-	ppc64:4:26.8.3.1-3,powerpc:4:26.8.3.1-3	fetch-ports-standin-or-compile
+libreoffice-uiconfig-impress	4:25.2.3-2+deb13u9	ports-be-only	-	-	ppc64:4:26.8.3.1-3,powerpc:4:26.8.3.1-3	fetch-ports-standin-or-compile
+libreoffice-uiconfig-math	4:25.2.3-2+deb13u9	ports-be-only	-	-	ppc64:4:26.8.3.1-3,powerpc:4:26.8.3.1-3	fetch-ports-standin-or-compile
+libreoffice-uiconfig-writer	4:25.2.3-2+deb13u9	ports-be-only	-	-	ppc64:4:26.8.3.1-3,powerpc:4:26.8.3.1-3	fetch-ports-standin-or-compile
+librist4	0.2.11+dfsg-1	ports-be-only	-	-	ppc64:0.2.21+dfsg-1,powerpc:0.2.21+dfsg-1	fetch-ports-standin-or-compile
+librnp0	0.17.1-1+b1	ports-be-only	-	-	ppc64:0.18.1-2+b1,powerpc:0.18.1-2+b1	fetch-ports-standin-or-compile
+libsexpp0	0.8.7-4+b1	ports-be-only	-	-	ppc64:0.8.7-4+b2,powerpc:0.8.7-4+b2	fetch-ports-standin-or-compile
+libshaderc1	2025.2-1	ports-be-only	-	-	ppc64:2026.5-1,powerpc:2026.5-1	fetch-ports-standin-or-compile
+libsharpyuv0	1.5.0-0.1	ports-be-only	-	-	ppc64:1.6.0-0.1,powerpc:1.6.0-0.1	fetch-ports-standin-or-compile
+libsoup-3.0-0	3.6.5-3	ports-be-only	-	-	ppc64:3.8.2-2,powerpc:3.8.2-2	fetch-ports-standin-or-compile
+libsoup-3.0-common	3.6.5-3	ports-be-only	-	-	ppc64:3.8.2-2,powerpc:3.8.2-2	fetch-ports-standin-or-compile
+libspeechd-module0	0.12.0-5	ports-be-only	-	-	ppc64:0.12.1-6,powerpc:0.12.1-6	fetch-ports-standin-or-compile
+libsrt1.5-gnutls	1.5.4-1+deb13u1	ports-be-only	-	-	ppc64:1.5.7-1,powerpc:1.5.7-1	fetch-ports-standin-or-compile
+libsrt1.5-openssl	1.5.4-1+deb13u1	ports-be-only	-	-	ppc64:1.5.7-1,powerpc:1.5.7-1	fetch-ports-standin-or-compile
+libssl3t64	3.5.7-1~deb13u3	ports-be-only	-	-	ppc64:3.6.5-2,powerpc:3.6.5-2	fetch-ports-standin-or-compile
+libstdc++-14-dev	14.2.0-19	ports-be-only	-	-	ppc64:14.4.0-6,powerpc:14.4.0-6	fetch-ports-standin-or-compile
+libsysstat-qt6-1	1.1.0-1	ports-be-only	-	-	ppc64:1.2.0-1,powerpc:1.2.0-1	fetch-ports-standin-or-compile
+libtag2	2.0.2-2	ports-be-only	-	-	ppc64:2.3.2-4,powerpc:2.3.2-4	fetch-ports-standin-or-compile
+libtbb12	2022.1.0-1+deb13u1	ports-be-only	-	-	ppc64:2023.1.0-3,powerpc:2022.3.0-2	fetch-ports-standin-or-compile
+libtbbbind-2-5	2022.1.0-1+deb13u1	ports-be-only	-	-	ppc64:2023.1.0-3,powerpc:2022.3.0-2	fetch-ports-standin-or-compile
+libtbbmalloc2	2022.1.0-1+deb13u1	ports-be-only	-	-	ppc64:2023.1.0-3,powerpc:2022.3.0-2	fetch-ports-standin-or-compile
+libusbmuxd-2.0-7	2.1.0-1+b1	ports-be-only	-	-	ppc64:2.1.1-2,powerpc:2.1.1-2	fetch-ports-standin-or-compile
+libvamp-hostsdk3t64	2.10.0-5	ports-be-only	-	-	ppc64:2.10.0-5+b2,powerpc:2.10.0-5+b2	fetch-ports-standin-or-compile
+libvamp-sdk2t64	2.10.0-5	ports-be-only	-	-	ppc64:2.10.0-5+b2,powerpc:2.10.0-5+b2	fetch-ports-standin-or-compile
+libwebkit2gtk-4.1-0	2.54.0-1~deb13u3	ports-be-only	-	-	ppc64:2.52.6-1,powerpc:2.52.6-1	fetch-ports-standin-or-compile
+libwebrtc-audio-processing-1-3	1.3-3+b1	ports-be-only	-	-	ppc64:1.3-3+b3,powerpc:1.3-3+b3	fetch-ports-standin-or-compile
+libwmf-0.2-7	0.2.13-1.1+b3	ports-be-only	-	-	ppc64:0.2.17-1,powerpc:0.2.17-1	fetch-ports-standin-or-compile
+libwmflite-0.2-7	0.2.13-1.1+b3	ports-be-only	-	-	ppc64:0.2.17-1,powerpc:0.2.17-1	fetch-ports-standin-or-compile
+libwxbase3.2-1t64	3.2.8+dfsg-2	ports-be-only	-	-	ppc64:3.2.12+dfsg-1,powerpc:3.2.12+dfsg-1	fetch-ports-standin-or-compile
+libwxgtk-gl3.2-1t64	3.2.8+dfsg-2	ports-be-only	-	-	ppc64:3.2.12+dfsg-1,powerpc:3.2.12+dfsg-1	fetch-ports-standin-or-compile
+libwxgtk3.2-1t64	3.2.8+dfsg-2	ports-be-only	-	-	ppc64:3.2.12+dfsg-1,powerpc:3.2.12+dfsg-1	fetch-ports-standin-or-compile
+libxcvt0	0.1.3-1	ports-be-only	-	-	ppc64:0.1.3-1+b2,powerpc:0.1.3-1+b2	fetch-ports-standin-or-compile
+libxdgutilsbasedir1.0.1	1.0.1-3.1+b2	ports-be-only	-	-	ppc64:1.0.1-3.2+b1,powerpc:1.0.1-3.2+b1	fetch-ports-standin-or-compile
+libxdgutilsdesktopentry1.0.1	1.0.1-3.1+b2	ports-be-only	-	-	ppc64:1.0.1-3.2+b1,powerpc:1.0.1-3.2+b1	fetch-ports-standin-or-compile
+libyyjson0	0.10.0+ds-1+b1	ports-be-only	-	-	ppc64:0.12.0+ds-2,powerpc:0.12.0+ds-2	fetch-ports-standin-or-compile
+libzimg2	3.0.5+ds1-1+b2	ports-be-only	-	-	ppc64:3.0.6+ds1-2,powerpc:3.0.6+ds1-2	fetch-ports-standin-or-compile
+libzix-0-0	0.6.2-1	ports-be-only	-	-	ppc64:0.8.2-1,powerpc:0.8.2-1	fetch-ports-standin-or-compile
+linux-sysctl-defaults	4.12.1	ports-be-only	-	-	ppc64:4.17,powerpc:4.17	fetch-ports-standin-or-compile
+login.defs	1:4.17.4-2	ports-be-only	-	-	ppc64:1:4.20.5-1,powerpc:1:4.20.5-1	fetch-ports-standin-or-compile
+luit	2.0.20240910-1	ports-be-only	-	-	ppc64:2.0.20260907-1,powerpc:2.0.20260907-1	fetch-ports-standin-or-compile
+lxqt-menu-data	2.1.0-1	ports-be-only	-	-	ppc64:2.5.0-3,powerpc:2.5.0-3	fetch-ports-standin-or-compile
+mesa-libgallium	25.0.7-2+deb13u1	ports-be-only	-	-	ppc64:26.3.2-2,powerpc:26.3.2-2	fetch-ports-standin-or-compile
+network-manager-l10n	1.52.1-1	ports-be-only	-	-	ppc64:1.58.1-1,powerpc:1.58.1-1	fetch-ports-standin-or-compile
+openssl-provider-legacy	3.5.7-1~deb13u3	ports-be-only	-	-	ppc64:3.6.5-2,powerpc:3.6.5-2	fetch-ports-standin-or-compile
+perl-modules-5.40	5.40.1-6+deb13u1	ports-be-only	-	-	ppc64:5.40.1-8,powerpc:5.40.1-8	fetch-ports-standin-or-compile
+pkexec	126-2	ports-be-only	-	-	ppc64:128-1,powerpc:128-1	fetch-ports-standin-or-compile
+plasma-activities-bin	6.3.4-1	ports-be-only	-	-	ppc64:6.7.4-1,powerpc:6.7.4-1	fetch-ports-standin-or-compile
+plasma-desktoptheme	6.3.5-1	ports-be-only	-	-	ppc64:6.7.4-2,powerpc:6.7.4-2	fetch-ports-standin-or-compile
+pnp.ids	0.394-1	ports-be-only	-	-	ppc64:0.413-1,powerpc:0.413-1	fetch-ports-standin-or-compile
+polkitd	126-2	ports-be-only	-	-	ppc64:128-1,powerpc:128-1	fetch-ports-standin-or-compile
+python3-autocommand	2.2.2-3	ports-be-only	-	-	ppc64:2.2.2-4,powerpc:2.2.2-4	fetch-ports-standin-or-compile
+python3-charset-normalizer	3.4.2-1	ports-be-only	-	-	ppc64:3.4.7-2+b3,powerpc:3.4.7-2+b3	fetch-ports-standin-or-compile
+python3-jaraco.context	6.0.1-1+deb13u1	ports-be-only	-	-	ppc64:6.0.1-2,powerpc:6.0.1-2	fetch-ports-standin-or-compile
+python3-pip-whl	25.1.1+dfsg-1	ports-be-only	-	-	ppc64:26.3+dfsg-1,powerpc:26.3+dfsg-1	fetch-ports-standin-or-compile
+python3-rlpycairo	0.3.0-3	ports-be-only	-	-	ppc64:0.3.0-4,powerpc:0.3.0-4	fetch-ports-standin-or-compile
+qalculate-qt	5.5.1-1	ports-be-only	-	-	ppc64:5.13.0-1,powerpc:5.13.0-1	fetch-ports-standin-or-compile
+qml6-module-org-kde-bluezqt	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+qml6-module-org-kde-config	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+qml6-module-org-kde-coreaddons	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+qml6-module-org-kde-desktop	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+qml6-module-org-kde-kcmutils	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+qml6-module-org-kde-kdeconnect	25.04.2-1+deb13u1	ports-be-only	-	-	ppc64:26.08.3-1,powerpc:26.08.3-1	fetch-ports-standin-or-compile
+qml6-module-org-kde-kirigami	6.13.0-2	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+qml6-module-org-kde-kirigamiaddons-components	1.7.0-1	ports-be-only	-	-	ppc64:1.16.2-1,powerpc:1.16.2-1	fetch-ports-standin-or-compile
+qml6-module-org-kde-kirigamiaddons-datetime	1.7.0-1	ports-be-only	-	-	ppc64:1.16.2-1,powerpc:1.16.2-1	fetch-ports-standin-or-compile
+qml6-module-org-kde-kirigamiaddons-delegates	1.7.0-1	ports-be-only	-	-	ppc64:1.16.2-1,powerpc:1.16.2-1	fetch-ports-standin-or-compile
+qml6-module-org-kde-kirigamiaddons-formcard	1.7.0-1	ports-be-only	-	-	ppc64:1.16.2-1,powerpc:1.16.2-1	fetch-ports-standin-or-compile
+qml6-module-org-kde-kirigamiaddons-treeview	1.7.0-1	ports-be-only	-	-	ppc64:1.16.2-1,powerpc:1.16.2-1	fetch-ports-standin-or-compile
+qml6-module-org-kde-kitemmodels	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+qml6-module-org-kde-kquickcontrolsaddons	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+qml6-module-org-kde-ksvg	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+qml6-module-org-kde-newstuff	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+qml6-module-org-kde-people	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+qml6-module-org-kde-prison	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+qml6-module-org-kde-purpose	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-1,powerpc:6.32.0-1	fetch-ports-standin-or-compile
+qml6-module-org-kde-sonnet	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+qml6-module-sso-onlineaccounts	0.7+git20231028.05e79eb-6	ports-be-only	-	-	ppc64:0.7.1+git20231028.05e79eb-2,powerpc:0.7.1+git20231028.05e79eb-2	fetch-ports-standin-or-compile
+qt-style-kvantum	1.1.4-3	ports-be-only	-	-	ppc64:1.1.8-1,powerpc:1.1.8-1	fetch-ports-standin-or-compile
+qt-style-kvantum-l10n	1.1.4-3	ports-be-only	-	-	ppc64:1.1.8-1,powerpc:1.1.8-1	fetch-ports-standin-or-compile
+qt-style-kvantum-themes	1.1.4-3	ports-be-only	-	-	ppc64:1.1.8-1,powerpc:1.1.8-1	fetch-ports-standin-or-compile
+qt6-svg-plugins	6.8.2-3	ports-be-only	-	-	ppc64:6.11.2-2,powerpc:6.11.2-2	fetch-ports-standin-or-compile
+qtxdg-tools	4.1.0-1	ports-be-only	-	-	ppc64:4.5.0-1,powerpc:4.5.0-1	fetch-ports-standin-or-compile
+redshift-qt	0.6-4	ports-be-only	-	-	ppc64:0.6-4,powerpc:0.6-4	fetch-ports-standin-or-compile
+rpcsvc-proto	1.4.3-1	ports-be-only	-	-	ppc64:1.4.4-1,powerpc:1.4.4-1	fetch-ports-standin-or-compile
+sonnet6-plugins	6.13.0-1	ports-be-only	-	-	ppc64:6.32.0-2,powerpc:6.32.0-2	fetch-ports-standin-or-compile
+xcvt	0.1.3-1	ports-be-only	-	-	ppc64:0.1.3-1+b2,powerpc:0.1.3-1+b2	fetch-ports-standin-or-compile
+xdg-desktop-portal-lxqt	1.1.0-2+b1	ports-be-only	-	-	ppc64:1.5.0-1,powerpc:1.5.0-1	fetch-ports-standin-or-compile
+libigdgmm12	22.7.2+ds1-1	skip-intel-only	-	-	-	skip
+cpp-14-x86-64-linux-gnu	14.2.0-19	x86-only	cpp-9=9.3.0-22;cpp-10=10.2.1-6	-	-	skip-use-powerpc-standin
+cpp-x86-64-linux-gnu	4:14.2.0-1	x86-only	-	-	-	skip-use-powerpc-standin
+g++-14-x86-64-linux-gnu	14.2.0-19	x86-only	g++-9=9.3.0-22;g++-10=10.2.1-6	-	-	skip-use-powerpc-standin
+gcc-14-x86-64-linux-gnu	14.2.0-19	x86-only	gcc-9=9.3.0-22;src:gcc-9→cpp-9,g++-9,g++-9-multilib;gcc-10=10.2.1-6	-	-	skip-use-powerpc-standin
+grub-efi-amd64-unsigned	2.12-9+deb13u2	x86-only	-	-	-	skip-use-powerpc-standin
+linux-image-6.12.116+deb13-amd64	6.12.116-1	x86-only	-	-	-	skip-use-powerpc-standin
