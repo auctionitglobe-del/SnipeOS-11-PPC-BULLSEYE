@@ -1,17 +1,21 @@
-# FINAL-GAP (after Ports BE stand-in round)
+# FINAL-GAP (after related / earliest round)
 
-Closed this round: **306** packages fetched from current Debian Ports (ppc64/powerpc/all) as post-day-1 stand-ins.
-Remaining gap: **392**
+## This round
+- **Bullseye alternatives (day-1 BE):** 703 unique debs fetched (`related-round-alts-fetch-status.tsv`)
+- **Earliest correct-name BE:** 292 packages (`related-round-earliest-fetch-status.tsv`)
+- Closed from gap (alt and/or earliest): **295**
+- Remaining gap: **97**
 
 ## Remaining by reason
-- `never-in-bullseye-or-bpo`: 385
+- `never-in-bullseye-or-bpo`: 90
 - `be-compile-gap`: 6
 - `skip-intel-only`: 1
 
-## Status files
-- `ports-be-round-wanted.tsv` — 306 wanted
-- `ports-be-round-fetch-status.tsv` — fetch results (306/306)
-- `FINAL-GAP-bullseye-options.tsv` — prior classification (unchanged archive)
-- `FINAL-GAP.tsv` — remaining after this round
+## Earliest-BE misses
+- `g++-x86-64-linux-gnu`: no-earliest-be (no-be-in-snapshot)
+- `gcc-x86-64-linux-gnu`: no-earliest-be (no-be-in-snapshot)
+- `libefiboot1t64`: no-earliest-be (no-be-in-snapshot)
+- `libefivar1t64`: no-earliest-be (no-be-in-snapshot)
+- `libsphinxbase3t64`: no-earliest-be (no-be-in-snapshot)
 
-Note: these Ports stand-ins are **newer than bullseye day-1**; not exact parity.
+Note: intentional doubleups — bullseye-era SONAME/Qt5/KF5 alts **and** earliest BE build of the newer package name.
