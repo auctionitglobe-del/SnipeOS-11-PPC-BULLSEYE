@@ -26,7 +26,6 @@ libgeos3.13.1	3.13.1-1	never-in-bullseye-or-bpo	no amd64/all entry in bullseye d
 libgnome-games-support-2-4	2.0.1-1+b1	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libgprofng0	2.44-3	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libhwasan0	14.2.0-19	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
-libicu76	76.1-4	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libigdgmm12	22.7.2+ds1-1	skip-intel-only	no Power GPU need
 libimath-3-1-29t64	3.1.12-1+b3	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 libjim0.83	0.83-2	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index

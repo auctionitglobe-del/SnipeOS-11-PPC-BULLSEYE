@@ -7,12 +7,14 @@
 - **libsvtav1enc2** — WE-COMPILED ppc64
 - **libx265-215** — WE-COMPILED ppc64 (CMake 4 compat)
 - **libupnp17t64** — WE-COMPILED ppc64 (pupnp; dropped libupnp-doc)
+- **libicu76** — WE-COMPILED ppc64 (icu 76.1-4)
 - **4× x86-64 cross packages** — skipped (not Power native)
 
 ## Next
-- icu76 / perl5.40 / onednn — sources staged
+- perl5.40 / onednn — sources staged
+- first-seen backports for stand-in pairs
 
 ## Snipe-branded
-See `docs/SNIPE-BRANDED-GAP.md` — **17** packages.
+See `docs/SNIPE-BRANDED-GAP.md`.
 
-FINAL-GAP remaining: **86**
+FINAL-GAP remaining: **85**

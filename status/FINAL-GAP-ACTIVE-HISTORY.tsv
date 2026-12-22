@@ -1,0 +1,78 @@
+package	trixie_ver	source	first_binary_ver	first_seen	first_seen_archive	bullseye_equivalent	equiv_method	gap_reason	notes
+firmware-ast	20140808-10	firmware-ast	20140808-1	2021-04-01	debian	firmware-misc-nonfree / linux-firmware era blobs — check firmware-linux-nonfree=20210315-3	curated	never-in-bullseye-or-bpo	
+firmware-cirrus	20250410-2	firmware-nonfree	20230625-3~exp2	2024-06-18	debian	firmware-linux-nonfree=20210315-3 (blob set differed; no dedicated cirrus pkg in bullseye)	curated	never-in-bullseye-or-bpo	
+firmware-intel-graphics	20250410-2	firmware-nonfree	20230625-3~exp2	2024-06-18	debian	firmware-misc-nonfree=20210315-3	curated	never-in-bullseye-or-bpo	
+firmware-intel-misc	20250410-2	firmware-nonfree	20230625-3~exp2	2024-06-18	debian	firmware-misc-nonfree=20210315-3	curated	never-in-bullseye-or-bpo	
+firmware-marvell-prestera	20250410-2	firmware-nonfree	20230625-3~exp2	2024-06-18	debian	firmware-misc-nonfree=20210315-3	curated	never-in-bullseye-or-bpo	
+firmware-mediatek	20250410-2	firmware-nonfree	20230625-3~exp2	2024-06-18	debian	firmware-misc-nonfree=20210315-3	curated	never-in-bullseye-or-bpo	
+firmware-nvidia-graphics	20250410-2	firmware-nonfree	20230625-3~exp2	2024-06-18	debian	firmware-nvidia-gsp / firmware-misc-nonfree — nvidia firmware packaging changed	curated	never-in-bullseye-or-bpo	
+firmware-nvidia-tesla-535-gsp	535.274.02-1~deb13u1	nvidia-graphics-drivers-tesla-535	535.216.01-1	2025-01-31	debian	none — Tesla GSP firmware is post-bullseye leaf	curated	never-in-bullseye-or-bpo	
+grub-efi-amd64-unsigned	2.12-9+deb13u2	grub2	2.12-3	2024-04-25	debian	grub-efi-amd64=2.04-20 (amd64-only boot; not meaningful on Power)	curated	never-in-bullseye-or-bpo	
+kde-style-breeze-qt5	4:6.3.5-1	breeze	4:6.2.5-1	2025-01-07	debian	kde-style-breeze=4:5.20.5-4 (src:breeze) — Qt5 breeze style	curated	never-in-bullseye-or-bpo	
+libabsl20240722	20240722.0-4	abseil	20240722.0-1	2024-09-04	debian	none — standalone abseil LTS package post-bullseye	curated	never-in-bullseye-or-bpo	
+libarmadillo14	1:14.2.3+dfsg-1+b1	armadillo	1:14.0.1+dfsg-1	2024-07-09	debian	libarmadillo10=1:10.1.2+dfsg-5 (src:armadillo)	curated	never-in-bullseye-or-bpo	
+libboost-filesystem1.83.0	1.83.0-4.2	boost1.83	1.83.0-1~exp1	2023-10-19	debian	libboost-filesystem1.74.0=1.74.0-9 (src:boost1.74)	curated	never-in-bullseye-or-bpo	
+libboost-iostreams1.83.0	1.83.0-4.2	boost1.83	1.83.0-1~exp1	2023-10-19	debian	libboost-iostreams1.74.0=1.74.0-9 (src:boost1.74)	curated	never-in-bullseye-or-bpo	
+libboost-locale1.83.0	1.83.0-4.2	boost1.83	1.83.0-1~exp1	2023-10-19	debian	libboost-locale1.74.0=1.74.0-9 (src:boost1.74)	curated	never-in-bullseye-or-bpo	
+libboost-thread1.83.0	1.83.0-4.2	boost1.83	1.83.0-1~exp1	2023-10-19	debian	libboost-thread1.74.0=1.74.0-9 (src:boost1.74)	curated	never-in-bullseye-or-bpo	
+libdcmtk19	3.6.9-5+deb13u3	dcmtk	3.6.9-1	2025-01-30	debian	libdcmtk15=3.6.5-1 (src:dcmtk)	curated	never-in-bullseye-or-bpo	
+libdisplay-info2	0.2.0-2	libdisplay-info	0.2.0-1	2024-07-19	debian	none — libdisplay-info post-bullseye	curated	never-in-bullseye-or-bpo	
+libdnnl3.6	3.7.2+ds-2	onednn	3.7~pc+ds-1~exp3	2025-01-25	debian	none — oneDNN/dnnl not in bullseye as libdnnl	curated	never-in-bullseye-or-bpo	
+libembree4-4	4.3.3+dfsg-1	embree	4.1.0+dfsg-1	2023-07-04	debian	libembree3-3=3.12.1+dfsg-1 (src:embree)	curated	never-in-bullseye-or-bpo	
+libfishcamp1t64	1.2+20220607003151-3	libfishcamp	1.2+20220607003151-2	2024-06-05	debian	none	curated	never-in-bullseye-or-bpo	
+libfm-qt6-15	2.1.0-1+b1	libfm-qt	2.1.0-1~exp1	2024-12-04	debian	libfm-qt8=0.16.0-3 / libfm-qt5 (Qt5 libfm-qt)	curated	never-in-bullseye-or-bpo	
+libgdal36	3.10.3+dfsg-1	gdal	3.10.0~beta1+dfsg-1~exp1	2024-10-15	debian	libgdal28=3.2.2+dfsg-2 (src:gdal)	curated	never-in-bullseye-or-bpo	
+libgeos3.13.1	3.13.1-1	geos	3.13.1-1~exp1	2025-03-05	debian	libgeos-3.9.0=3.9.0-1 (src:geos)	curated	never-in-bullseye-or-bpo	
+libgnome-games-support-2-4	2.0.1-1+b1	libgnome-games-support	2.0.0-1	2023-11-22	debian	libgnome-games-support-1-3=1.8.0-1	curated	never-in-bullseye-or-bpo	
+libgprofng0	2.44-3	binutils	2.38.50.20220503-1	2022-05-04	debian	none in bullseye — gprofng arrived with binutils 2.40+	curated	never-in-bullseye-or-bpo	
+libhwasan0	14.2.0-19	gcc-11	11-20201208-1	2020-12-14	debian	none useful on Power — HWASAN is AArch64/x86 sanitizer runtime	curated	never-in-bullseye-or-bpo	
+libigdgmm12	22.7.2+ds1-1	intel-gmmlib	22.0.0+ds1-1	2021-12-23	debian	none useful on Power — Intel graphics memory manager	curated	skip-intel-only	
+libimath-3-1-29t64	3.1.12-1+b3	imath	3.1.9-3.1~exp1	2024-02-18	debian	none as Imath — bullseye OpenEXR used IlmBase (libilmbase25)	curated	never-in-bullseye-or-bpo	
+libjim0.83	0.83-2	jimtcl	0.83-1	2024-09-27	debian	libjim0.79=0.79+dfsg0-2 (src:jimtcl)	curated	never-in-bullseye-or-bpo	
+libllvm19	1:19.1.7-3+b1	llvm-toolchain-snapshot	1:19~++20240125092523+41fe98a6e7e5-1~exp1	2024-01-26	debian	libllvm11=1:11.0.1-2 (src:llvm-toolchain-11)	curated	never-in-bullseye-or-bpo	
+libntfs-3g89t64	1:2022.10.3-5+deb13u3	ntfs-3g	1:2022.10.3-1.1~exp1	2024-02-06	debian	libntfs-3g88=1:2017.3.23AR.3-4 (src:ntfs-3g)	curated	never-in-bullseye-or-bpo	
+libonnxruntime1.21	1.21.0+dfsg-1	onnxruntime	1.21.0+dfsg-1~exp1	2025-03-11	debian	none in bullseye	curated	never-in-bullseye-or-bpo	
+libopencolorio2.1t64	2.1.3+dfsg-1.2	opencolorio	2.1.3+dfsg-1.1~exp1	2024-02-04	debian	libopencolorio1v5=1.1.1~dfsg0-7 (src:opencolorio)	curated	never-in-bullseye-or-bpo	
+libopenexr-3-1-30	3.1.13-2	openexr	3.1.3-1	2021-12-02	debian	libopenexr25=2.5.4-2 (src:openexr)	curated	never-in-bullseye-or-bpo	
+libopenvdb10.0t64	10.0.1-2.3+b1	openvdb	10.0.1-2.1~exp1	2024-02-06	debian	libopenvdb7.1=7.1.0-2 (src:openvdb)	curated	never-in-bullseye-or-bpo	
+liborcus-0.18-0	0.19.2-6+b1	liborcus	0.18.0-1	2023-01-27	debian	liborcus-0.16-0=0.16.1-3 (src:liborcus)	curated	never-in-bullseye-or-bpo	
+liborcus-parser-0.18-0	0.19.2-6+b1	liborcus	0.18.0-1	2023-01-27	debian	liborcus-parser-0.16-0=0.16.1-3 (src:liborcus)	curated	never-in-bullseye-or-bpo	
+libperl5.40	5.40.1-6+deb13u1	perl	5.40.0~rc1-1	2024-06-04	debian	libperl5.32=5.32.1-4 (src:perl)	curated	never-in-bullseye-or-bpo	
+libplasma6	6.3.5-1	libplasma	6.1.0-1	2024-07-12	debian	libkf5plasma5=5.78.0-3 (KF5 Plasma) — Plasma 6 is post-bullseye	curated	never-in-bullseye-or-bpo	
+libplasmaactivities6	6.3.4-1	plasma-activities	6.0.90-1	2024-06-28	debian	none Plasma6 — KF5 activities: libkf5activities5=5.78.0-2	curated	never-in-bullseye-or-bpo	
+libplasmaquick6	6.3.5-1	libplasma	6.1.0-1	2024-07-12	debian	libkf5plasmaquick5=5.78.0-3	curated	never-in-bullseye-or-bpo	
+libplist-2.0-4	2.6.0-2+b1	libplist	2.3.0-1~exp1	2023-07-26	debian	libplist3=2.2.0-6 (src:libplist)	curated	never-in-bullseye-or-bpo	
+libpoppler-cpp2	25.03.0-5+deb13u4	poppler	25.01.0-1	2025-01-16	debian	libpoppler-cpp0v5=20.09.0-3.1 (src:poppler)	curated	never-in-bullseye-or-bpo	
+libpoppler147	25.03.0-5+deb13u4	poppler	25.03.0-1	2025-03-05	debian	libpoppler102=20.09.0-3.1 (src:poppler)	curated	never-in-bullseye-or-bpo	
+libproc2-0	2:4.0.4-9	procps	2:4.0.1~rc3-1	2022-10-17	debian	libprocps8=2:3.3.17-5 (src:procps)	curated	never-in-bullseye-or-bpo	
+libpython3.13	3.13.5-2+deb13u5	python3.13	3.13.0~a6-1	2024-05-06	debian	libpython3.9=3.9.2-1 (src:python3.9)	curated	never-in-bullseye-or-bpo	
+libpython3.13-dev	3.13.5-2+deb13u5	python3.13	3.13.0~a6-1	2024-05-06	debian	libpython3.9-dev=3.9.2-1 (src:python3.9)	curated	never-in-bullseye-or-bpo	
+libpython3.13-minimal	3.13.5-2+deb13u5	python3.13	3.13.0~a6-1	2024-05-06	debian	libpython3.9-minimal=3.9.2-1 (src:python3.9)	curated	never-in-bullseye-or-bpo	
+libpython3.13-stdlib	3.13.5-2+deb13u5	python3.13	3.13.0~a6-1	2024-05-06	debian	libpython3.9-stdlib=3.9.2-1 (src:python3.9)	curated	never-in-bullseye-or-bpo	
+libqmobipocket6-2	4:25.04.0-1	kdegraphics-mobipocket	4:24.02.2-1	2024-05-03	debian	libqmobipocket2=4:20.12.0-1	curated	never-in-bullseye-or-bpo	
+libqt6bodymovin6	6.8.2-2	qt6-lottie	6.2.1-1	2021-11-19	debian	none — Qt6 Lottie/Bodymovin; bullseye was Qt5 era	curated	be-compile-gap	
+librav1e0.7	0.7.1-9+b2	rust-rav1e	0.7.1-3	2024-07-15	debian	none — rav1e not packaged in bullseye	curated	never-in-bullseye-or-bpo	
+libreiserfscore0t64	1:3.6.27-9	reiserfsprogs	1:3.6.27-7.1~exp1	2024-02-04	debian	libreiserfscore0=1:3.6.27-4 (src:reiserfsprogs)	curated	never-in-bullseye-or-bpo	
+libsbig4t64	4.9.9-7	libsbig	4.9.9-4.1~exp1	2024-02-03	debian	none	curated	never-in-bullseye-or-bpo	
+libsframe1	2.44-3	binutils	2.40.50.20230630-1	2023-07-02	debian	none in bullseye — SFrame support arrived with binutils 2.40+ (bookworm)	curated	never-in-bullseye-or-bpo	
+libsoup-2.4-1	2.74.3-10.1	libsoup2.4	2.74.3-3.1~exp3	2024-02-25	debian	libsoup2.4-1=2.72.0-2 (src:libsoup2.4)	curated	never-in-bullseye-or-bpo	
+libspdlog1.15	1:1.15.2+ds-2	spdlog	1:1.15.0+ds-1~exp1	2025-01-05	debian	libspdlog1=1:1.8.1+ds-2.1 (src:spdlog)	curated	never-in-bullseye-or-bpo	
+libtheoradec1	1.2.0~alpha1+dfsg-6	libtheora	1.2.0~alpha1+dfsg-1	2024-12-30	debian	libtheora0=1.1.1+dfsg.1-15 (src:libtheora) — dec/enc split is newer packaging	curated	never-in-bullseye-or-bpo	
+libtheoraenc1	1.2.0~alpha1+dfsg-6	libtheora	1.2.0~alpha1+dfsg-1	2024-12-30	debian	libtheora0=1.1.1+dfsg.1-15 (src:libtheora)	curated	never-in-bullseye-or-bpo	
+libvpl2	1:2.14.0-1+b1	onevpl	2022.0.4-1	2022-02-19	debian	none useful on Power — Intel oneVPL	curated	never-in-bullseye-or-bpo	
+libx264-164	2:0.164.3108+git31e19f9-2+b1	x264	2:0.164.3095+gitbaee400-1	2022-06-12	debian	libx264-160=2:0.160.3011+gitcde9a93-2.1 (src:x264)	curated	never-in-bullseye-or-bpo	
+libxmlsec1t64-nss	1.2.41-1+b1	xmlsec1	1.2.39-1	2024-02-03	debian	libxmlsec1-nss=1.2.31-1 (src:xmlsec1)	curated	never-in-bullseye-or-bpo	
+libxnnpack0.20241108	0.0~git20241108.4ea82e5-2	xnnpack	0.0~git20241108.4ea82e5-1~exp1	2025-01-25	debian	none in bullseye	curated	never-in-bullseye-or-bpo	
+libze1	1.20.6-1	level-zero	1.8.8-1	2023-01-08	debian	none useful on Power — Intel Level Zero	curated	never-in-bullseye-or-bpo	
+libzxing3	2.3.0-4	zxing-cpp	2.1.0-1	2023-10-23	debian	libzxingcore1=1.1.1-2 (src:zxing-cpp) — package rename/soname	curated	never-in-bullseye-or-bpo	
+linux-image-6.12.116+deb13-amd64	6.12.116-1	linux-signed-amd64	6.12.116-1	2026-11-08	debian-security	linux-image-5.10.0-*-powerpc/ppc64 family — use Power kernel, not amd64 image	curated	never-in-bullseye-or-bpo	
+python3.13	3.13.5-2+deb13u5	python3.13	3.13.0~a6-1	2024-05-06	debian	python3.9=3.9.2-1 (src:python3.9)	curated	never-in-bullseye-or-bpo	
+python3.13-dev	3.13.5-2+deb13u5	python3.13	3.13.0~a6-1	2024-05-06	debian	python3.9-dev=3.9.2-1 (src:python3.9)	curated	never-in-bullseye-or-bpo	
+python3.13-minimal	3.13.5-2+deb13u5	python3.13	3.13.0~a6-1	2024-05-06	debian	python3.9-minimal=3.9.2-1 (src:python3.9)	curated	never-in-bullseye-or-bpo	
+python3.13-tk	3.13.5-2+deb13u5	python3.13	3.13.0~rc1-2	2024-08-21	debian	python3.9-tk=3.9.2-1 (src:python3.9)	curated	never-in-bullseye-or-bpo	
+python3.13-venv	3.13.5-2+deb13u5	python3.13	3.13.0~a6-1	2024-05-06	debian	python3.9-venv=3.9.2-1 (src:python3.9)	curated	never-in-bullseye-or-bpo	
+qml6-module-qtquick-nativestyle	6.8.2+dfsg-7	qt6-declarative	6.2.1+dfsg-1	2021-11-19	debian	none — Qt6-only module	curated	be-compile-gap	
+steam-installer	1:1.0.0.83~ds-3	steam-installer	1:1.0.0.75+ds-1	2023-01-20	debian	steam=1.0.0.68-1 (contrib) — installer split is newer	curated	never-in-bullseye-or-bpo	
+steam-libs	1:1.0.0.83~ds-3	steam-installer	1:1.0.0.75+ds-1	2023-01-20	debian	steam=1.0.0.68-1	curated	never-in-bullseye-or-bpo	
+steam-libs-i386	1:1.0.0.83~ds-3	steam-installer	1:1.0.0.75+ds-1	2023-01-20	debian	steam=1.0.0.68-1 (multiarch i386)	curated	never-in-bullseye-or-bpo	
+trelby	2.4.14	-	-	-	-	none in bullseye	curated	never-in-bullseye-or-bpo	snapshot-miss:HTTPError
