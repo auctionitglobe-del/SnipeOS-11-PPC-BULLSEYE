@@ -1,0 +1,20 @@
+Source: snipeos-branding
+Section: misc
+Priority: optional
+Maintainer: SnipeOS Maintainers <snipeos@localhost>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.5.1
+Homepage: https://github.com/steve12345585/SnipeOS
+Rules-Requires-Root: no
+
+Package: snipeos-branding
+Architecture: all
+Depends: ${misc:Depends},
+         plymouth,
+         plymouth-label,
+         plymouth-themes,
+         sddm
+Description: SnipeOS branding and theme assets
+ Wallpapers, icons, Plymouth/SDDM/Calamares/GRUB themes, LXQt wallpaper
+ defaults, and os-release / lsb-release overrides that rebrand the system
+ as SnipeOS 11 PPC BE (Debian Bullseye, powerpc/ppc64).

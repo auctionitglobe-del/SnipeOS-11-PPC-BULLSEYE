@@ -1,0 +1,36 @@
+#!/bin/bash
+# Enable OEM installation mode in Calamares (SnipeOS).
+set -e
+
+export BROWSER=/usr/bin/snipeos-open-url
+export PATH="/usr/local/bin:${PATH}"
+
+msg="$(cat <<EOL
+You are about to install the OS in OEM mode. This will prepare the system for
+distribution to an end user, providing them with an account setup wizard. If
+you do not need this capability, please cancel and use the normal install
+method.
+
+Are you sure you want to continue?
+EOL
+)"
+
+if kdialog --warningyesno "${msg}"; then
+  # Prefer SnipeOS branding assets when present
+  if [ -f /etc/calamares/branding/snipeos/welcome.png ]; then
+    true
+  elif [ -f /etc/calamares/branding/lubuntu/welcome-oem.png ]; then
+    cp /etc/calamares/branding/lubuntu/welcome-oem.png /etc/calamares/branding/lubuntu/welcome.png
+  fi
+
+  sed -i '/- calamares$/d' /etc/calamares/modules/packages.conf 2>/dev/null || true
+  sed -i "/- welcome$/a \ \ - oemid" /etc/calamares/settings.conf 2>/dev/null || true
+  sed -i "/- packages$/a \ \ - shellprocess@oemprep" /etc/calamares/settings.conf 2>/dev/null || true
+
+  if [ -f /etc/calamares/modules/users.conf.oem ]; then
+    cp /etc/calamares/modules/users.conf.oem /etc/calamares/modules/users.conf
+  fi
+
+  touch /etc/calamares/OEM_MODE_ACTIVATED
+  exec calamares -D8
+fi

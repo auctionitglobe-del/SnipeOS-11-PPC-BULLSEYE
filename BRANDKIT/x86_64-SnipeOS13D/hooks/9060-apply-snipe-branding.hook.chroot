@@ -1,0 +1,823 @@
+#!/bin/bash
+# Force SnipeOS look on Debian LXQt (wallpaper, menu logo, os-release, GRUB).
+set -e
+export DEBIAN_FRONTEND=noninteractive
+
+WALL=/usr/share/backgrounds/snipeos/snipeos-default-3840x2160.jpg
+LOGO=/usr/share/pixmaps/snipeos-logo.png
+PANEL=/etc/xdg/lxqt/panel.conf
+
+echo "==> applying SnipeOS 13D branding overlays"
+
+# Branding .deb historically installed logos as *directories* (dh_install bug).
+# Flatten so panel ownIcon=/usr/share/pixmaps/snipeos-logo.png is a real PNG.
+flatten_png() {
+  _path="$1"
+  if [ -d "$_path" ]; then
+    _inner=$(find "$_path" -maxdepth 1 -type f -name '*.png' | head -n 1 || true)
+    if [ -n "$_inner" ] && [ -f "$_inner" ]; then
+      _tmp="${_path}.flat.png"
+      cp -f "$_inner" "$_tmp"
+      rm -rf "$_path"
+      mv "$_tmp" "$_path"
+      echo "    flattened $_path"
+    fi
+  fi
+}
+flatten_png /usr/share/pixmaps/snipeos-logo.png
+flatten_png /usr/share/pixmaps/distributor-logo.png
+for d in /usr/share/icons/hicolor/*/apps/snipeos-logo.png \
+         /usr/share/icons/hicolor/*/apps/distributor-logo.png \
+         /usr/share/icons/hicolor/*/places/start-here.png; do
+  flatten_png "$d"
+done
+
+# Guaranteed menu icon: includes.chroot ships a real PNG; re-assert after branding .deb.
+if [ ! -f "$LOGO" ]; then
+  for candidate in \
+    /usr/share/icons/hicolor/256x256/apps/snipeos-logo.png \
+    /usr/share/icons/hicolor/128x128/apps/snipeos-logo.png \
+    /usr/share/pixmaps/distributor-logo.png
+  do
+    if [ -f "$candidate" ]; then
+      mkdir -p /usr/share/pixmaps
+      cp -f "$candidate" "$LOGO"
+      echo "    restored $LOGO from $candidate"
+      break
+    fi
+  done
+fi
+
+# --- os-release / lsb (display name is "SnipeOS 13D"; path codename stays 13d) ---
+cat >/usr/lib/os-release <<'EOF'
+PRETTY_NAME="SnipeOS 13D"
+NAME="SnipeOS"
+VERSION_ID="13"
+VERSION="13D (trixie)"
+VERSION_CODENAME=trixie
+ID=snipeos
+ID_LIKE="debian"
+HOME_URL="https://snipebrowser.com/os"
+SUPPORT_URL="https://snipebrowser.com/os"
+BUG_REPORT_URL="https://snipebrowser.com/os"
+LOGO=snipeos-logo
+EOF
+ln -sfn ../usr/lib/os-release /etc/os-release
+
+cat >/etc/lsb-release <<'EOF'
+DISTRIB_ID=SnipeOS
+DISTRIB_RELEASE=13
+DISTRIB_CODENAME=trixie
+DISTRIB_DESCRIPTION="SnipeOS 13D"
+EOF
+
+# Calamares: strip CRLF first (Windows Dropbox). "branding: snipeos\r" fails to
+# load the theme and Calamares falls back to stock Debian branding + hostname.
+find /etc/calamares -type f \( -name '*.conf' -o -name '*.desc' -o -name '*.qml' \) \
+  -exec sed -i 's/\r$//' {} + 2>/dev/null || true
+
+# branding.desc ships 26.04 from the shared branding package — retarget 13D.
+if [ -f /etc/calamares/branding/snipeos/branding.desc ]; then
+  sed -i \
+    -e 's/version:             26.04/version:             13D/' \
+    -e 's/shortVersion:        26.04/shortVersion:        13D/' \
+    -e 's/versionedName:       SnipeOS 26.04/versionedName:       SnipeOS 13D/' \
+    -e 's/shortVersionedName:  SnipeOS 26.04/shortVersionedName:  SnipeOS 13D/' \
+    -e 's/versionedName:       SnipeOS-13d/versionedName:       SnipeOS 13D/' \
+    -e 's/shortVersionedName:  SnipeOS-13d/shortVersionedName:  SnipeOS 13D/' \
+    -e 's/version:             13d/version:             13D/' \
+    -e 's/shortVersion:        13d/shortVersion:        13D/' \
+    -e 's|productUrl:.*|productUrl:          https://snipebrowser.com/os|' \
+    -e 's|supportUrl:.*|supportUrl:          https://snipebrowser.com/os|' \
+    -e 's|knownIssuesUrl:.*|knownIssuesUrl:      https://snipebrowser.com/os|' \
+    -e 's|releaseNotesUrl:.*|releaseNotesUrl:     https://snipebrowser.com/os|' \
+    /etc/calamares/branding/snipeos/branding.desc
+fi
+# Prefer our settings (branding: snipeos) over stock debian
+if [ -f /etc/calamares/settings.conf ]; then
+  sed -i 's/\r$//' /etc/calamares/settings.conf
+  sed -i 's/^branding:.*/branding: snipeos/' /etc/calamares/settings.conf || true
+fi
+if [ ! -f /etc/calamares/branding/snipeos/logo.png ]; then
+  echo "error: Calamares snipeos branding logo.png missing" >&2
+  exit 1
+fi
+# Hide stock Debian Calamares theme so a bad branding key cannot show the swirl.
+if [ -d /etc/calamares/branding/debian ]; then
+  rm -rf /etc/calamares/branding/debian.disabled 2>/dev/null || true
+  mv /etc/calamares/branding/debian /etc/calamares/branding/debian.disabled 2>/dev/null || true
+fi
+
+# Default install hostname (Calamares 3.3 nested hostname: map).
+cat >/etc/calamares/modules/users.conf <<'USERS_EOF'
+---
+userGroup:       users
+defaultGroups:
+    - cdrom
+    - floppy
+    - sudo
+    - audio
+    - dip
+    - video
+    - plugdev
+    - netdev
+    - lpadmin
+    - scanner
+    - bluetooth
+autologinGroup:  autologin
+sudoersGroup:    sudo
+setRootPassword: false
+
+hostname:
+    location: EtcFile
+    writeHostsFile: true
+    template: "snipeos"
+
+passwordRequirements:
+    nonempty: true
+    minLength: -1
+    maxLength: -1
+    libpwquality:
+        - minlen=0
+        - minclass=0
+USERS_EOF
+# Live /etc/hostname for anything that mirrors the running host into the users page.
+printf '%s\n' snipeos >/etc/hostname
+
+# Plymouth + SDDM in the *image* (not only Calamares finalize) — kills Debian swirl / stock greeter.
+THEME=/usr/share/plymouth/themes/snipeos-logo/snipeos-logo.plymouth
+TWOSTEP=/usr/lib/x86_64-linux-gnu/plymouth/two-step.so
+if [ ! -f "$TWOSTEP" ]; then
+  echo "error: $TWOSTEP missing — install plymouth-themes (snipeos-logo needs two-step)" >&2
+  exit 1
+fi
+if [ -f "$THEME" ]; then
+  # Prefer Snipe over desktop-base Debian themes (softwaves/ceratopsian/…).
+  update-alternatives --install \
+    /usr/share/plymouth/themes/default.plymouth \
+    default.plymouth \
+    "$THEME" \
+    200 || true
+  update-alternatives --set default.plymouth "$THEME" || true
+  mkdir -p /etc/plymouth
+  cat >/etc/plymouth/plymouthd.conf <<'EOF'
+[Daemon]
+Theme=snipeos-logo
+ShowDelay=0
+DeviceTimeout=8
+EOF
+  if [ -x /usr/sbin/plymouth-set-default-theme ]; then
+    plymouth-set-default-theme snipeos-logo 2>/dev/null || true
+  fi
+  # Stock plymouth initramfs hook copies Debian spinner/watermark ("debian 13")
+  # over our theme. Brand rootfs paths + zz-snipeos-plymouth hook force Snipe.
+  chmod +x /usr/sbin/snipeos-plymouth-brand \
+           /usr/share/initramfs-tools/hooks/zz-snipeos-plymouth 2>/dev/null || true
+  /usr/sbin/snipeos-plymouth-brand || true
+  # Drop competing Debian theme alternatives (softwaves / ceratopsian / debian-theme)
+  if command -v update-alternatives >/dev/null 2>&1; then
+    for alt in \
+      /usr/share/plymouth/themes/debian-theme/debian-theme.plymouth \
+      /usr/share/desktop-base/*/plymouth/plymouth.plymouth \
+      /usr/share/plymouth/themes/joy/joy.plymouth \
+      /usr/share/plymouth/themes/softwaves/softwaves.plymouth \
+      /usr/share/plymouth/themes/homeworld/homeworld.plymouth \
+      /usr/share/plymouth/themes/ceratopsian/ceratopsian.plymouth
+    do
+      [ -e "$alt" ] || continue
+      update-alternatives --remove default.plymouth "$alt" 2>/dev/null || true
+    done
+    update-alternatives --set default.plymouth "$THEME" 2>/dev/null || true
+  fi
+  # Bake into live initramfs (zz-snipeos-plymouth runs last and restores wordmark).
+  if [ -x /usr/sbin/update-initramfs ]; then
+    update-initramfs -u || true
+  fi
+fi
+mkdir -p /etc/sddm.conf.d
+cat >/etc/sddm.conf.d/snipeos.conf <<'EOF'
+[Theme]
+Current=snipeos
+EOF
+
+# --- GRUB (installed system) ---
+# Ensure /etc/default/grub exists even if a metapackage order glitch omitted it;
+# Calamares bootloader-config sed's this file (Build 17 failed without it).
+if [ ! -f /etc/default/grub ]; then
+  cat >/etc/default/grub <<'EOF'
+# If you change this file, run 'update-grub' afterwards to update
+# /boot/grub/grub.cfg.
+GRUB_DEFAULT=0
+GRUB_TIMEOUT=5
+GRUB_DISTRIBUTOR="SnipeOS"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+GRUB_CMDLINE_LINUX=""
+EOF
+fi
+mkdir -p /etc/default/grub.d
+cat >/etc/default/grub.d/50_snipeos.cfg <<'EOF'
+GRUB_DISTRIBUTOR="SnipeOS"
+GRUB_BACKGROUND="/usr/share/images/snipeos/grub-background.jpg"
+EOF
+# Bundle GRUB .debs for offline Calamares (grub-pc vs grub-efi conflict in squashfs;
+# ISO has no apt pool of .debs even with debian-installer=live).
+DEBDIR=/usr/lib/snipeos/grub-debs
+mkdir -p "$DEBDIR"
+echo "==> downloading GRUB debs into $DEBDIR"
+(
+  cd "$DEBDIR"
+  # apt-get download does not install; both families can coexist as files.
+  apt-get update -qq || true
+  for p in \
+    grub-common grub2-common \
+    grub-pc grub-pc-bin \
+    grub-efi grub-efi-amd64 grub-efi-amd64-bin \
+    grub-efi-amd64-signed \
+    shim-signed shim-signed-common shim-helpers-amd64-signed \
+    mokutil efibootmgr os-prober
+  do
+    apt-get download "$p" 2>/dev/null || echo "    warn: download missed $p"
+  done
+  ls -la "$DEBDIR"/*.deb 2>/dev/null | head -60 || true
+)
+if ! ls "$DEBDIR"/grub-pc_*.deb >/dev/null 2>&1; then
+  echo "error: grub-pc_*.deb not downloaded — Calamares BIOS install will fail" >&2
+  exit 1
+fi
+if ! ls "$DEBDIR"/grub-efi-amd64_*.deb >/dev/null 2>&1 && ! ls "$DEBDIR"/grub-efi_*.deb >/dev/null 2>&1; then
+  echo "error: grub-efi*_*.deb not downloaded — Calamares UEFI install will fail" >&2
+  exit 1
+fi
+if ! ls "$DEBDIR"/shim-signed_*.deb >/dev/null 2>&1; then
+  echo "error: shim-signed_*.deb not downloaded — Secure Boot UEFI install will fail" >&2
+  exit 1
+fi
+if ! ls "$DEBDIR"/grub-efi-amd64-signed_*.deb >/dev/null 2>&1; then
+  echo "error: grub-efi-amd64-signed_*.deb not downloaded — Secure Boot UEFI install will fail" >&2
+  exit 1
+fi
+
+# Persist signed EFI binaries outside package paths — live-build purges
+# shim-signed during "preparing Grub based EFI support", which emptied
+# /usr/lib/shim and broke binary hook 9051 (Build 26 fail).
+EFISIGNED=/usr/lib/snipeos/efi-signed
+mkdir -p "$EFISIGNED"
+echo "==> extracting signed EFI into $EFISIGNED"
+extract_deb() {
+  deb="$1"
+  dest="$2"
+  tmp=$(mktemp -d)
+  dpkg-deb -x "$deb" "$tmp"
+  mkdir -p "$dest"
+  # Copy known signed images if present
+  find "$tmp" -type f \( \
+      -name 'shimx64.efi.signed' -o -name 'shimx64.efi' -o \
+      -name 'grubx64.efi.signed' -o -name 'gcdx64.efi.signed' -o \
+      -name 'mmx64.efi.signed' -o -name 'fbx64.efi.signed' -o \
+      -name 'BOOTX64.EFI' \
+    \) -exec cp -av {} "$dest/" \;
+  rm -rf "$tmp"
+}
+# POSIX sh (live-build runs hooks with /bin/sh — no bash shopt).
+for deb in \
+  $(ls "$DEBDIR"/shim-signed_*.deb \
+        "$DEBDIR"/shim-helpers-amd64-signed_*.deb \
+        "$DEBDIR"/grub-efi-amd64-signed_*.deb 2>/dev/null); do
+  extract_deb "$deb" "$EFISIGNED"
+done
+ls -la "$EFISIGNED" || true
+if [ ! -f "$EFISIGNED/grubx64.efi.signed" ] && [ ! -f "$EFISIGNED/gcdx64.efi.signed" ]; then
+  echo "error: no signed grub EFI image extracted to $EFISIGNED" >&2
+  exit 1
+fi
+if [ ! -f "$EFISIGNED/shimx64.efi.signed" ] && [ ! -f "$EFISIGNED/shimx64.efi" ]; then
+  echo "error: no signed shim extracted to $EFISIGNED" >&2
+  exit 1
+fi
+
+# Our helper (includes.chroot) must win over calamares-settings-debian.
+if [ -f /usr/share/calamares/helpers/calamares-bootloader-config ]; then
+  sed -i 's/\r$//' /usr/share/calamares/helpers/calamares-bootloader-config || true
+  chmod +x /usr/share/calamares/helpers/calamares-bootloader-config
+fi
+if ! grep -q 'snipeos/grub-debs' /usr/share/calamares/helpers/calamares-bootloader-config 2>/dev/null; then
+  echo "error: calamares-bootloader-config is not the SnipeOS offline helper" >&2
+  exit 1
+fi
+
+# --- Wallpaper ---
+if [ -f "$WALL" ]; then
+  mkdir -p /etc/xdg/pcmanfm-qt/lxqt /etc/skel/.config/pcmanfm-qt/lxqt /usr/share/lxqt
+  for dest in \
+    /etc/xdg/pcmanfm-qt/lxqt/settings.conf \
+    /etc/skel/.config/pcmanfm-qt/lxqt/settings.conf
+  do
+    cat >"$dest" <<EOF
+[Behavior]
+QuickExec=true
+
+[Desktop]
+DesktopShortcuts=Home,Trash,Computer,Network
+WallpaperMode=zoom
+Wallpaper=$WALL
+LastWallpaper=$WALL
+PerScreenWallpaper=false
+EOF
+  done
+  if command -v update-alternatives >/dev/null 2>&1; then
+    update-alternatives --install /usr/share/images/desktop-base/desktop-background \
+      desktop-background "$WALL" 100 || true
+    update-alternatives --set desktop-background "$WALL" 2>/dev/null || true
+  fi
+fi
+
+# --- LXQt Theme + widget style (Fusion + Light panel/menu chrome) ---
+LXQT_CONF=/etc/xdg/lxqt/lxqt.conf
+if [ -f "$LXQT_CONF" ]; then
+  mkdir -p /etc/skel/.config/lxqt /etc/xdg/xdg-SnipeOS/lxqt
+  cp -f "$LXQT_CONF" /etc/skel/.config/lxqt/lxqt.conf
+  cp -f "$LXQT_CONF" /etc/xdg/xdg-SnipeOS/lxqt/lxqt.conf
+fi
+
+# --- Panel: includes.chroot ships /etc/xdg/lxqt/panel.conf; mirror everywhere ---
+if [ -f "$PANEL" ] && [ -f "$LOGO" ]; then
+  mkdir -p /etc/skel/.config/lxqt /usr/share/lxqt /etc/xdg/xdg-SnipeOS/lxqt
+  cp -f "$PANEL" /etc/skel/.config/lxqt/panel.conf
+  cp -f "$PANEL" /usr/share/lxqt/panel.conf
+  cp -f "$PANEL" /etc/xdg/xdg-SnipeOS/lxqt/panel.conf
+  # Steam launcher name varies
+  if [ ! -f /usr/share/applications/steam.desktop ] \
+     && [ -f /usr/share/applications/steam-installer.desktop ]; then
+    sed -i 's|steam\.desktop|steam-installer.desktop|g' \
+      "$PANEL" /etc/skel/.config/lxqt/panel.conf /usr/share/lxqt/panel.conf || true
+  fi
+fi
+
+chmod +x /usr/bin/snipeos-apply-panel 2>/dev/null || true
+
+# --- Installer desktop ---
+# Hide stock Debian install launchers; we ship Install SnipeOS.
+# Overlay + neuter the stock files (skel/Desktop copies ignore XDG overrides).
+mkdir -p /usr/local/share/applications
+for f in debian-installer-launcher.desktop install-debian.desktop \
+         calamares-install-debian.desktop; do
+  if [ -f "/usr/share/applications/$f" ]; then
+    printf '%s\n' '[Desktop Entry]' 'Hidden=true' 'NoDisplay=true' \
+      >"/usr/local/share/applications/$f"
+    printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=Install Debian' \
+      'Hidden=true' 'NoDisplay=true' 'Exec=/bin/false' 'TryExec=/bin/false' \
+      >"/usr/share/applications/$f"
+  fi
+done
+
+# Strip CRLF from wrappers (Windows Dropbox edits) then mark executable.
+for w in /usr/bin/snipeos-install /usr/bin/snipeos-apply-panel \
+         /usr/bin/snipeos-disable-screensaver \
+         /usr/sbin/snipeos-calamares-finalize /usr/sbin/snipeos-plymouth-brand \
+         /usr/share/initramfs-tools/hooks/zz-snipeos-plymouth; do
+  [ -f "$w" ] || continue
+  sed -i 's/\r$//' "$w" 2>/dev/null || true
+  chmod +x "$w" 2>/dev/null || true
+done
+
+# Never put Install on /etc/skel — Calamares users would inherit it after install.
+# Live session only: live-config drops the icon on the live user's Desktop.
+rm -f /etc/skel/Desktop/Install\ SnipeOS.desktop \
+      /etc/skel/Desktop/*[Ii]nstall*[Ss]nipe* \
+      /etc/skel/Desktop/*[Ii]nstall*[Dd]ebian* \
+      /etc/skel/Desktop/install-debian.desktop \
+      /etc/skel/Desktop/calamares-install-debian.desktop 2>/dev/null || true
+
+if [ -x /usr/bin/calamares ] || command -v calamares >/dev/null 2>&1; then
+  # Exec must be a real wrapper — .desktop files do not expand $DISPLAY,
+  # so "pkexec env DISPLAY=$DISPLAY …" launches a headless/broken Calamares.
+  if [ ! -x /usr/bin/snipeos-install ]; then
+    echo "error: /usr/bin/snipeos-install missing after CRLF strip" >&2
+    exit 1
+  fi
+  # Guard: shebang must be LF or live desktop shows "No such file or directory"
+  if grep -q $'\r' /usr/bin/snipeos-install 2>/dev/null; then
+    echo "error: /usr/bin/snipeos-install still has CRLF" >&2
+    exit 1
+  fi
+  cat >/usr/share/applications/install-snipeos.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install SnipeOS
+GenericName=Install SnipeOS
+Comment=Install SnipeOS 13D on this computer
+Exec=snipeos-install
+TryExec=snipeos-install
+Icon=snipeos-logo
+Terminal=false
+Categories=System;Settings;
+Keywords=installer;calamares;system;snipeos;
+StartupWMClass=calamares
+StartupNotify=true
+EOF
+fi
+
+# Live: no screensaver / DPMS blank (locks up slow machines during long installs).
+mkdir -p /etc/xdg/lxqt /etc/skel/.config/lxqt /etc/xdg/autostart \
+  /etc/X11/xorg.conf.d
+cat >/etc/X11/xorg.conf.d/10-snipeos-no-blank.conf <<'EOF'
+Section "ServerFlags"
+    Option "BlankTime" "0"
+    Option "StandbyTime" "0"
+    Option "SuspendTime" "0"
+    Option "OffTime" "0"
+EndSection
+EOF
+cat >/etc/xdg/lxqt/lxqt-powermanagement.conf <<'EOF'
+[General]
+enableBatteryWatcher=true
+enableLidWatcher=true
+enableIdlenessWatcher=false
+
+[idleness]
+idlenessTime=1440
+onIdleBacklight=-1
+EOF
+cp -f /etc/xdg/lxqt/lxqt-powermanagement.conf \
+  /etc/skel/.config/lxqt/lxqt-powermanagement.conf
+# Hide stock screensaver autostarts if packages pull them in
+mkdir -p /usr/local/share/applications /etc/xdg/autostart
+for f in xscreensaver.desktop xscreensaver-gnome.desktop \
+         light-locker.desktop xfce4-screensaver.desktop \
+         gnome-screensaver.desktop xss-lock.desktop; do
+  printf '%s\n' '[Desktop Entry]' 'Hidden=true' 'NoDisplay=true' 'X-GNOME-Autostart-enabled=false' \
+    >"/etc/xdg/autostart/$f"
+done
+# Keep re-asserting xset during long installs (one-shot autostart is not enough)
+cat >/etc/xdg/autostart/snipeos-disable-screensaver.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=SnipeOS disable screensaver
+Comment=Keep the session awake during live install
+Exec=/usr/bin/snipeos-disable-screensaver --loop
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+X-LXQt-Need-Tray=false
+EOF
+
+# --- live-config: panel + Install icon + no screensaver for live user only ---
+mkdir -p /lib/live/config
+cat >/lib/live/config/1200-snipeos-desktop <<'EOF'
+#!/bin/sh
+
+## live-config — SnipeOS panel / wallpaper / Install icon for live use
+
+Snipeos_desktop ()
+{
+  want_install=0
+  if grep -qw snipeos.install /proc/cmdline 2>/dev/null; then
+    want_install=1
+  fi
+
+  for uhome in /home/*; do
+    [ -d "$uhome" ] || continue
+    user=$(basename "$uhome")
+    case "$user" in lost+found) continue ;; esac
+    HOME="$uhome" /usr/bin/snipeos-apply-panel || true
+    mkdir -p "$uhome/Desktop" "$uhome/.config/lxqt" "$uhome/.config/autostart"
+    # Drop stock Debian install icons if calamares-settings planted them.
+    rm -f "$uhome/Desktop/Install Debian.desktop" \
+          "$uhome/Desktop/install-debian.desktop" \
+          "$uhome/Desktop/calamares-install-debian.desktop" \
+          "$uhome/Desktop/"*[Ii]nstall*[Dd]ebian* 2>/dev/null || true
+    if [ -f /usr/share/applications/install-snipeos.desktop ] \
+       && [ -x /usr/bin/snipeos-install ]; then
+      cp -f /usr/share/applications/install-snipeos.desktop \
+        "$uhome/Desktop/Install SnipeOS.desktop"
+      chmod a+x "$uhome/Desktop/Install SnipeOS.desktop"
+    fi
+    # Boot menu "Install SnipeOS" passes snipeos.install → open Calamares after login.
+    if [ "$want_install" -eq 1 ] && [ -x /usr/bin/snipeos-install ]; then
+      cat >"$uhome/.config/autostart/snipeos-install-once.desktop" <<'AS'
+[Desktop Entry]
+Type=Application
+Name=Install SnipeOS
+Exec=snipeos-install
+TryExec=snipeos-install
+X-GNOME-Autostart-enabled=true
+NoDisplay=true
+AS
+    fi
+    if [ -f /etc/xdg/lxqt/lxqt-powermanagement.conf ]; then
+      cp -f /etc/xdg/lxqt/lxqt-powermanagement.conf \
+        "$uhome/.config/lxqt/lxqt-powermanagement.conf"
+    fi
+    icon="$uhome/Desktop/Install SnipeOS.desktop"
+    if [ -f "$icon" ] && command -v gio >/dev/null 2>&1; then
+      sudo -u "$user" gio set --type=string "$icon" metadata::trusted true 2>/dev/null || true
+    fi
+    chown -R "${user}:${user}" "$uhome/.config" "$uhome/Desktop" 2>/dev/null || true
+  done
+}
+
+Snipeos_desktop
+EOF
+chmod +x /lib/live/config/1200-snipeos-desktop
+rm -f /lib/live/config/9999-snipeos-desktop 2>/dev/null || true
+
+# Default browse — Snipe Browser only (Dropbox OAuth / xdg-open)
+if [ -x /usr/bin/snipe-browser ]; then
+  update-alternatives --install /usr/bin/x-www-browser x-www-browser /usr/bin/snipe-browser 200 || true
+  update-alternatives --set x-www-browser /usr/bin/snipe-browser 2>/dev/null || true
+  update-alternatives --install /usr/bin/gnome-www-browser gnome-www-browser /usr/bin/snipe-browser 200 || true
+  update-alternatives --set gnome-www-browser /usr/bin/snipe-browser 2>/dev/null || true
+  update-alternatives --remove x-www-browser /usr/bin/firefox 2>/dev/null || true
+  update-alternatives --remove x-www-browser /usr/bin/firefox-esr 2>/dev/null || true
+fi
+# Chromium fork still self-checks "am I the OS default?" via xdg-settings and
+# shows "Snipe is not your default browser" even when mimeapps are correct.
+# Same managed policy as SnipeOS32 / apply-branding scripts — disable that UI.
+# Binary reads /etc/chromium/policies (confirmed on snipe binary strings).
+POLICY_JSON='{"DefaultBrowserSettingEnabled": false}'
+for policydir in \
+  /etc/chromium/policies/managed \
+  /etc/snipe-browser/policies/managed \
+  /etc/snipe/policies/managed \
+  /etc/chromium-browser/policies/managed \
+  /etc/opt/chrome/policies/managed \
+  /etc/opt/chromium/policies/managed
+do
+  mkdir -p "$policydir"
+  printf '%s\n' "$POLICY_JSON" >"$policydir/snipeos-default-browser.json"
+done
+# Wrapper: never prompt / first-run chrome UX during Dropbox OAuth tabs.
+if [ -x /opt/snipe-browser/snipe ]; then
+  cat >/usr/bin/snipe-browser <<'EOF'
+#!/bin/bash
+exec /opt/snipe-browser/snipe --no-first-run --no-default-browser-check "$@"
+EOF
+  chmod 0755 /usr/bin/snipe-browser
+fi
+# Purge Firefox if an apt/snap install sneaked in; neuter leftover .desktops
+export DEBIAN_FRONTEND=noninteractive
+apt-get -y purge firefox firefox-esr firefox-locale-en 2>/dev/null || true
+command -v snap >/dev/null 2>&1 && snap remove firefox 2>/dev/null || true
+mkdir -p /etc/profile.d
+cat >/etc/profile.d/snipeos-browser.sh <<'EOF'
+if [ -x /usr/bin/snipe-browser ]; then
+  export BROWSER=/usr/bin/snipe-browser
+elif [ -x /usr/bin/snipe ]; then
+  export BROWSER=/usr/bin/snipe
+fi
+EOF
+chmod 0644 /etc/profile.d/snipeos-browser.sh
+# Seed xdg default for skel (live/new users). Session tools may rewrite later.
+if command -v xdg-mime >/dev/null 2>&1; then
+  XDG_CONFIG_HOME=/etc/skel/.config xdg-mime default snipe-browser.desktop \
+    x-scheme-handler/http x-scheme-handler/https text/html 2>/dev/null || true
+fi
+# Strip everyday MIME claims from Craft .desktop files (same idea as Chromebook).
+shopt -s nullglob 2>/dev/null || true
+for f in /usr/share/applications/*craft*.desktop \
+         /usr/share/applications/ai.storyteller.*.desktop; do
+  [ -f "$f" ] || continue
+  grep -q '^MimeType=' "$f" 2>/dev/null || continue
+  line=$(grep '^MimeType=' "$f" | head -1)
+  types=${line#MimeType=}
+  filtered=""
+  OLDIFS=$IFS
+  IFS=';'
+  for t in $types; do
+    [ -z "$t" ] && continue
+    case "$t" in
+      application/pdf|application/x-pdf|application/msword|application/vnd.ms-*|application/vnd.openxmlformats-*|application/rtf|text/rtf|text/csv|application/csv) continue ;;
+      image/jpeg|image/jpg|image/png|image/gif|image/bmp|image/webp|image/tiff|image/svg+xml) continue ;;
+      video/*|audio/mpeg|audio/mp4|audio/x-wav|audio/flac|audio/ogg) continue ;;
+    esac
+    filtered="${filtered}${t};"
+  done
+  IFS=$OLDIFS
+  tmp=$(mktemp)
+  awk -v mt="MimeType=${filtered}" '/^MimeType=/ { print mt; next } { print }' "$f" >"$tmp" && mv -f "$tmp" "$f"
+  # Empty MimeType= breaks some LXQt Fancy Menu / menu-cache parsers.
+  sed -i '/^MimeType=$/d' "$f" 2>/dev/null || true
+done
+
+# Vendor reverse-DNS IDs (ai.storyteller.*) are flaky in LXQt Fancy Menu — hide them
+# and emit simple filmcraft.desktop / wordcraft.desktop / … (same fix as Chromebook 0.1.4).
+rm -f /etc/xdg/menus/applications-merged/snipe-artcraft.menu \
+      /usr/share/desktop-directories/snipe-artcraft.directory 2>/dev/null || true
+write_craft() {
+  local id="$1" name="$2" gen="$3" execb="$4" icon="$5" cats="$6"
+  local icon_val="$icon" ipath
+  for sz in 128 64 48 256; do
+    ipath="/usr/share/icons/hicolor/${sz}x${sz}/apps/${icon}.png"
+    [[ -f "$ipath" ]] && { icon_val=$ipath; break; }
+  done
+  cat >"/usr/share/applications/${id}.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=${name}
+GenericName=${gen}
+Comment=${name}
+Exec=${execb} %F
+TryExec=${execb}
+Icon=${icon_val}
+Terminal=false
+StartupNotify=true
+Categories=${cats}
+EOF
+  chmod 0644 "/usr/share/applications/${id}.desktop"
+}
+for desk in /usr/share/applications/ai.storyteller.*.desktop; do
+  [[ -f "$desk" ]] || continue
+  sed -i '/^NoDisplay=/d;/^Hidden=/d;/^Categories=/{s/;X-ArtCraft;/;/;s/X-ArtCraft;//}' "$desk" || true
+  printf '\nNoDisplay=true\nHidden=true\n' >>"$desk"
+  sed -i '/^MimeType=$/d' "$desk" || true
+done
+write_craft artcraft-launcher "ArtCraft Launcher" "App Launcher" artcraft-launcher \
+  ai.storyteller.artcraft-launcher "Utility;"
+write_craft wordcraft "WordCraft" "Word Processor" wordcraft \
+  ai.storyteller.wordcraft "Office;WordProcessor;"
+write_craft gridcraft "GridCraft" "Spreadsheet" gridcraft \
+  ai.storyteller.gridcraft "Office;Spreadsheet;"
+write_craft deckcraft "DeckCraft" "Presentation" deckcraft \
+  ai.storyteller.deckcraft "Office;Presentation;"
+write_craft pdfcraft "PdfCraft" "PDF Editor" pdfcraft \
+  ai.storyteller.pdfcraft "Office;Viewer;"
+write_craft photocraft "PhotoCraft" "Image Editor" photocraft \
+  ai.storyteller.photocraft "Graphics;2DGraphics;RasterGraphics;Photography;"
+write_craft vectorcraft "VectorCraft" "Vector Graphics Editor" vectorcraft \
+  ai.storyteller.vectorcraft "Graphics;2DGraphics;VectorGraphics;"
+write_craft designcraft "DesignCraft" "Page Layout" designcraft \
+  ai.storyteller.designcraft "Graphics;Publishing;"
+write_craft lightcraft "LightCraft" "Photo Library" lightcraft \
+  ai.storyteller.lightcraft "Graphics;2DGraphics;RasterGraphics;Photography;"
+write_craft cadcraft "CADCraft" "Computer-Aided Design" cadcraft \
+  ai.storyteller.cadcraft "Graphics;Engineering;VectorGraphics;"
+write_craft filmcraft "FilmCraft" "Video Editor" filmcraft \
+  ai.storyteller.filmcraft "AudioVideo;Video;AudioVideoEditing;"
+write_craft effectcraft "EffectCraft" "Motion Graphics" effectcraft \
+  ai.storyteller.effectcraft "AudioVideo;Video;Graphics;2DGraphics;"
+write_craft soundcraft "SoundCraft" "Digital Audio Workstation" soundcraft \
+  ai.storyteller.soundcraft "AudioVideo;Audio;Midi;Mixer;Sequencer;Recorder;"
+# Prefer simple launchers in panel favorites / quicklaunch
+if [[ -f /etc/xdg/lxqt/panel.conf ]]; then
+  sed -i \
+    -e 's|/usr/share/applications/ai\.storyteller\.artcraft-launcher\.desktop|/usr/share/applications/artcraft-launcher.desktop|g' \
+    -e 's|/usr/share/applications/ai\.storyteller\.photocraft\.desktop|/usr/share/applications/photocraft.desktop|g' \
+    -e 's|/usr/share/applications/ai\.storyteller\.vectorcraft\.desktop|/usr/share/applications/vectorcraft.desktop|g' \
+    -e 's|/usr/share/applications/ai\.storyteller\.filmcraft\.desktop|/usr/share/applications/filmcraft.desktop|g' \
+    -e 's|/usr/share/applications/ai\.storyteller\.lightcraft\.desktop|/usr/share/applications/lightcraft.desktop|g' \
+    -e 's|/usr/share/applications/ai\.storyteller\.pdfcraft\.desktop|/usr/share/applications/pdfcraft.desktop|g' \
+    -e 's|/usr/share/applications/ai\.storyteller\.effectcraft\.desktop|/usr/share/applications/effectcraft.desktop|g' \
+    -e 's|/usr/share/applications/ai\.storyteller\.designcraft\.desktop|/usr/share/applications/designcraft.desktop|g' \
+    /etc/xdg/lxqt/panel.conf || true
+  mkdir -p /etc/skel/.config/lxqt
+  cp -f /etc/xdg/lxqt/panel.conf /etc/skel/.config/lxqt/panel.conf
+fi
+update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+
+# Defaults: Office → Snipe Office; PDF → browser; images → lximage-qt; video → VLC
+mkdir -p /etc/xdg /etc/skel/.config
+cat >/etc/xdg/mimeapps.list <<'EOF'
+[Default Applications]
+text/html=snipe-browser.desktop
+x-scheme-handler/http=snipe-browser.desktop
+x-scheme-handler/https=snipe-browser.desktop
+x-scheme-handler/about=snipe-browser.desktop
+x-scheme-handler/unknown=snipe-browser.desktop
+application/xhtml+xml=snipe-browser.desktop
+# PDF → browser (not GIMP / not pdfcraft)
+application/pdf=snipe-browser.desktop
+application/x-pdf=snipe-browser.desktop
+# Plain text → FeatherPad (not WordCraft / not Krita)
+text/plain=featherpad.desktop
+text/markdown=featherpad.desktop
+# Office → Snipe Office (not Craft / not Krita)
+application/vnd.oasis.opendocument.text=snipe-writer.desktop
+application/msword=snipe-writer.desktop
+application/vnd.ms-word=snipe-writer.desktop
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=snipe-writer.desktop
+application/vnd.openxmlformats-officedocument.wordprocessingml.template=snipe-writer.desktop
+application/rtf=snipe-writer.desktop
+text/rtf=snipe-writer.desktop
+application/vnd.oasis.opendocument.spreadsheet=snipe-calc.desktop
+application/vnd.ms-excel=snipe-calc.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=snipe-calc.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.template=snipe-calc.desktop
+text/csv=snipe-calc.desktop
+text/x-csv=snipe-calc.desktop
+application/csv=snipe-calc.desktop
+application/vnd.oasis.opendocument.presentation=snipe-impress.desktop
+application/vnd.ms-powerpoint=snipe-impress.desktop
+application/vnd.openxmlformats-officedocument.presentationml.presentation=snipe-impress.desktop
+application/vnd.openxmlformats-officedocument.presentationml.slideshow=snipe-impress.desktop
+application/vnd.oasis.opendocument.graphics=snipe-draw.desktop
+# Images → LXQt viewer (not GIMP / not photocraft)
+image/jpeg=lximage-qt.desktop
+image/jpg=lximage-qt.desktop
+image/png=lximage-qt.desktop
+image/gif=lximage-qt.desktop
+image/bmp=lximage-qt.desktop
+image/webp=lximage-qt.desktop
+image/tiff=lximage-qt.desktop
+# Video / audio → VLC
+video/mp4=vlc.desktop
+video/mp4v-es=vlc.desktop
+video/x-m4v=vlc.desktop
+video/x-matroska=vlc.desktop
+video/webm=vlc.desktop
+video/x-msvideo=vlc.desktop
+video/quicktime=vlc.desktop
+audio/mpeg=vlc.desktop
+audio/x-wav=vlc.desktop
+audio/flac=vlc.desktop
+application/postscript=qpdfview.desktop
+image/vnd.djvu=qpdfview.desktop
+image/vnd.djvu+multipage=qpdfview.desktop
+
+[Added Associations]
+application/pdf=snipe-browser.desktop;
+image/jpeg=lximage-qt.desktop;
+video/mp4=vlc.desktop;
+text/plain=featherpad.desktop;
+application/msword=snipe-writer.desktop;
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=snipe-writer.desktop;
+text/csv=snipe-calc.desktop;
+application/csv=snipe-calc.desktop;
+
+[Removed Associations]
+application/pdf=gimp.desktop;org.gimp.GIMP.desktop;
+image/jpeg=gimp.desktop;org.gimp.GIMP.desktop;
+image/png=gimp.desktop;org.gimp.GIMP.desktop;
+text/plain=krita.desktop;org.kde.krita.desktop;
+text/csv=krita_csv.desktop;krita.desktop;org.kde.krita.desktop;
+text/x-csv=krita_csv.desktop;krita.desktop;org.kde.krita.desktop;
+application/csv=krita_csv.desktop;krita.desktop;org.kde.krita.desktop;
+application/msword=krita.desktop;org.kde.krita.desktop;
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=krita.desktop;org.kde.krita.desktop;
+application/vnd.oasis.opendocument.text=krita.desktop;org.kde.krita.desktop;
+EOF
+cp -f /etc/xdg/mimeapps.list /etc/skel/.config/mimeapps.list
+
+# Debian ships krita_csv.desktop solely to steal text/csv — kill it.
+mkdir -p /usr/local/share/applications
+for f in krita_csv.desktop; do
+  if [ -f "/usr/share/applications/$f" ] || [ -f "/usr/local/share/applications/$f" ]; then
+    printf '%s\n' '[Desktop Entry]' 'Hidden=true' 'NoDisplay=true' 'MimeType=' \
+      >"/usr/local/share/applications/$f"
+  fi
+  # Also neuter the packaged copy so mime cache cannot prefer it
+  if [ -f "/usr/share/applications/$f" ]; then
+    sed -i '/^MimeType=/d' "/usr/share/applications/$f" 2>/dev/null || true
+    grep -q '^NoDisplay=true' "/usr/share/applications/$f" 2>/dev/null || \
+      printf '\nNoDisplay=true\nHidden=true\n' >>"/usr/share/applications/$f"
+  fi
+done
+update-desktop-database /usr/share/applications /usr/local/share/applications >/dev/null 2>&1 || true
+
+# Hide / neuter Firefox / Falkon (Browser is Snipe — Dropbox must not open FF)
+mkdir -p /usr/local/share/applications /var/lib/snapd/desktop/applications
+for f in firefox.desktop firefox-esr.desktop org.mozilla.firefox.desktop \
+         firefox_firefox.desktop org.kde.falkon.desktop falkon.desktop; do
+  printf '%s\n' \
+    '[Desktop Entry]' 'Type=Application' 'Name=Firefox Web Browser' \
+    'NoDisplay=true' 'Hidden=true' 'Exec=true' 'Icon=firefox' \
+    >"/usr/local/share/applications/$f"
+  if [ -f "/usr/share/applications/$f" ]; then
+    printf '%s\n' \
+      '[Desktop Entry]' 'Type=Application' 'Name=Firefox Web Browser' \
+      'NoDisplay=true' 'Hidden=true' 'Exec=true' 'Icon=firefox' \
+      >"/usr/share/applications/$f" || true
+  fi
+done
+printf '%s\n' \
+  '[Desktop Entry]' 'Type=Application' 'Name=Firefox Web Browser' \
+  'NoDisplay=true' 'Hidden=true' 'Exec=true' 'Icon=firefox' \
+  >/var/lib/snapd/desktop/applications/firefox_firefox.desktop
+update-desktop-database /usr/share/applications /usr/local/share/applications >/dev/null 2>&1 || true
+
+# Hide Kodi standalone *sessions* from SDDM (keep Kodi as a Sound & Video app).
+# Mid-beta bug: greeter defaulted to Kodi fullscreen instead of the desktop.
+mkdir -p /usr/share/xsessions /usr/share/wayland-sessions /etc/sddm.conf.d
+for sess in \
+  /usr/share/xsessions/kodi.desktop \
+  /usr/share/xsessions/kodi-xsession.desktop \
+  /usr/share/wayland-sessions/kodi.desktop \
+  /usr/share/wayland-sessions/kodi-gbm.desktop
+do
+  cat >"$sess" <<'KODI_EOF'
+[Desktop Entry]
+Name=Kodi
+Comment=Hidden — launch Kodi from the applications menu, not as a login session
+Exec=/bin/false
+TryExec=/bin/false
+Type=Application
+Hidden=true
+NoDisplay=true
+KODI_EOF
+done
+cat >/etc/sddm.conf.d/snipeos-default-session.conf <<'SDDM_EOF'
+[Users]
+RememberLastSession=false
+SDDM_EOF
+
+echo "==> branding overlay done"

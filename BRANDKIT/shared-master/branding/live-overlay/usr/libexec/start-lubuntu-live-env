@@ -1,0 +1,46 @@
+#!/bin/bash
+# SnipeOS live session entry — skip the Lubuntu Try/Install prompt and go
+# straight to the LXQt live desktop. OEM mode still launches Calamares.
+set -e
+
+export XDG_CONFIG_DIRS="/etc/xdg/xdg-lubuntu-live-environment:/etc/xdg/xdg-Lubuntu:${XDG_CONFIG_DIRS:-}"
+export XDG_DATA_DIRS="/usr/share/Lubuntu:${XDG_DATA_DIRS:-}"
+export XDG_SESSION_CLASS="user"
+export XDG_SESSION_DESKTOP="Lubuntu"
+export DESKTOP_SESSION="Lubuntu"
+export QT_STYLE_OVERRIDE="kvantum"
+export QT_QPA_PLATFORMTHEME="lxqt"
+
+# Patch Papirus at runtime on the live overlayfs upper — never ship sparse
+# Papirus dirs inside the tip squashfs (that hides thousands of SVG icons).
+if [ -d /usr/share/icons/Papirus ]; then
+  for sz in 16 22 24 32 48 64; do
+    svg="/usr/share/snipeos/icons/snipeos-logo-${sz}.svg"
+    [ -f "${svg}" ] || continue
+    for sub in places apps; do
+      d="/usr/share/icons/Papirus/${sz}x${sz}/${sub}"
+      [ -d "${d}" ] || continue
+      cp -f "${svg}" "${d}/start-here.svg" 2>/dev/null || true
+      cp -f "${svg}" "${d}/start-here-lubuntu.svg" 2>/dev/null || true
+      cp -f "${svg}" "${d}/distributor-logo.svg" 2>/dev/null || true
+    done
+  done
+  if [ -f /usr/share/snipeos/icons/lxqt-about-transparent.svg ]; then
+    for sz in 16 22 24 32 48 64; do
+      d="/usr/share/icons/Papirus/${sz}x${sz}/apps"
+      [ -d "${d}" ] || continue
+      cp -f /usr/share/snipeos/icons/lxqt-about-transparent.svg \
+        "${d}/lxqt-about.svg" 2>/dev/null || true
+    done
+  fi
+fi
+
+if grep -Eq 'oem-config/enable=true' /proc/cmdline 2>/dev/null; then
+  openbox &
+  picom &
+  sudo -E /usr/bin/calamares-launch-oem || true
+  killall picom 2>/dev/null || true
+  killall openbox 2>/dev/null || true
+fi
+
+exec startlxqt

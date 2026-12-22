@@ -1,0 +1,69 @@
+debian/os-release usr/share/snipeos/
+debian/lsb-release usr/share/snipeos/
+
+# Wallpapers (staged — node .svgtools/export-wallpapers.mjs)
+../../branding/wallpaper/snipeos-default-3840x2160.jpg usr/share/backgrounds/snipeos/
+../../branding/wallpaper/snipeos-default-2560x1440.jpg usr/share/backgrounds/snipeos/
+../../branding/wallpaper/snipeos-default-1920x1080.jpg usr/share/backgrounds/snipeos/
+../../branding/wallpaper/snipeos-default-1366x768.jpg usr/share/backgrounds/snipeos/
+../../branding/wallpaper/snipeos-lock-3840x2160.jpg usr/share/backgrounds/snipeos/
+../../branding/wallpaper/snipeos-lock-1920x1080.jpg usr/share/backgrounds/snipeos/
+
+# LXQt / PCManFM-Qt default wallpaper hint
+../../branding/lxqt/pcmanfm-qt-lxqt-settings.conf etc/xdg/xdg-SnipeOS/pcmanfm-qt/lxqt/settings.conf
+
+# DaVinci Resolve helper (deps seed + Blackmagic download link — not Resolve itself)
+../../branding/live-overlay/usr/bin/snipeos-davinci-helper usr/bin/
+../../branding/live-overlay/usr/share/applications/snipeos-davinci-resolve.desktop usr/share/applications/
+../../branding/live-overlay/usr/share/applications/snipeos-davinci-resolve.desktop etc/skel/Desktop/
+
+# Icons → hicolor (from branding/icons ladders)
+# Install into size dirs (trailing /). Renames happen in debian/rules —
+# dest names ending in .png made dh_install create directories on some builds.
+../../branding/icons/snipeos-logo-16.png usr/share/icons/hicolor/16x16/apps/
+../../branding/icons/distributor-logo-16.png usr/share/icons/hicolor/16x16/apps/
+../../branding/icons/start-here-16.png usr/share/icons/hicolor/16x16/places/
+../../branding/icons/snipeos-logo-22.png usr/share/icons/hicolor/22x22/apps/
+../../branding/icons/distributor-logo-22.png usr/share/icons/hicolor/22x22/apps/
+../../branding/icons/start-here-22.png usr/share/icons/hicolor/22x22/places/
+../../branding/icons/snipeos-logo-24.png usr/share/icons/hicolor/24x24/apps/
+../../branding/icons/distributor-logo-24.png usr/share/icons/hicolor/24x24/apps/
+../../branding/icons/start-here-24.png usr/share/icons/hicolor/24x24/places/
+../../branding/icons/snipeos-logo-32.png usr/share/icons/hicolor/32x32/apps/
+../../branding/icons/distributor-logo-32.png usr/share/icons/hicolor/32x32/apps/
+../../branding/icons/start-here-32.png usr/share/icons/hicolor/32x32/places/
+../../branding/icons/snipeos-logo-48.png usr/share/icons/hicolor/48x48/apps/
+../../branding/icons/distributor-logo-48.png usr/share/icons/hicolor/48x48/apps/
+../../branding/icons/start-here-48.png usr/share/icons/hicolor/48x48/places/
+../../branding/icons/snipeos-logo-64.png usr/share/icons/hicolor/64x64/apps/
+../../branding/icons/distributor-logo-64.png usr/share/icons/hicolor/64x64/apps/
+../../branding/icons/start-here-64.png usr/share/icons/hicolor/64x64/places/
+../../branding/icons/snipeos-logo-128.png usr/share/icons/hicolor/128x128/apps/
+../../branding/icons/distributor-logo-128.png usr/share/icons/hicolor/128x128/apps/
+../../branding/icons/start-here-128.png usr/share/icons/hicolor/128x128/places/
+../../branding/icons/snipeos-logo-256.png usr/share/icons/hicolor/256x256/apps/
+../../branding/icons/distributor-logo-256.png usr/share/icons/hicolor/256x256/apps/
+../../branding/icons/start-here-256.png usr/share/icons/hicolor/256x256/places/
+../../branding/icons/snipeos-logo-512.png usr/share/icons/hicolor/512x512/apps/
+../../branding/icons/distributor-logo-512.png usr/share/icons/hicolor/512x512/apps/
+../../branding/icons/start-here-512.png usr/share/icons/hicolor/512x512/places/
+../../branding/icons/snipeos-logo-256.png usr/share/pixmaps/
+../../branding/icons/distributor-logo-256.png usr/share/pixmaps/
+
+# Plymouth theme (assembled — node .svgtools/assemble-plymouth-theme.mjs)
+../../branding/plymouth/snipeos-logo/snipeos-logo.plymouth usr/share/plymouth/themes/snipeos-logo/
+../../branding/plymouth/snipeos-logo/bgrt/bgrt.plymouth usr/share/plymouth/themes/snipeos-logo/bgrt/
+../../branding/plymouth/snipeos-logo/spinner/* usr/share/plymouth/themes/snipeos-logo/spinner/
+
+# SDDM theme (assembled — node .svgtools/assemble-sddm-theme.mjs)
+../../branding/sddm/snipeos/* usr/share/sddm/themes/snipeos/
+../../branding/sddm/snipeos.conf etc/sddm.conf.d/
+
+# Calamares branding + slideshow (assembled — node .svgtools/assemble-calamares-slides.mjs)
+../../branding/calamares/snipeos/* etc/calamares/branding/snipeos/
+
+# GRUB menu background (staged — node .svgtools/stage-branding.mjs)
+../../branding/grub/grub-background.jpg usr/share/images/snipeos/
+../../branding/grub/grub-background-1024x768.jpg usr/share/images/snipeos/
+../../branding/grub/grub-logo.png usr/share/images/snipeos/
+../../branding/grub/50_snipeos.cfg etc/default/grub.d/

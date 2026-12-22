@@ -1,0 +1,9 @@
+// SnipeOS32 fastfetch system default — build33
+{
+  "logo": { "type": "file", "source": "/usr/share/snipeos/fastfetch-logo.txt" },
+  "modules": [
+    { "type": "os", "format": "{pretty-name} — built {build-id}" },
+    "kernel", "host", "uptime", "packages", "shell", "de", "wm",
+    "cpu", "gpu", "memory", "disk"
+  ]
+}

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=SnipeOS
+Comment=SnipeOS desktop session
+Exec=/usr/bin/startlxqt
+TryExec=/usr/bin/startlxqt
+Type=Application
+# Keep DesktopNames=LXQt so pcmanfm-qt --profile=lxqt + /etc/xdg/pcmanfm-qt/lxqt
+# are used. (Remaster left a broken directory at xdg-SnipeOS/.../settings.conf.)
+DesktopNames=LXQt

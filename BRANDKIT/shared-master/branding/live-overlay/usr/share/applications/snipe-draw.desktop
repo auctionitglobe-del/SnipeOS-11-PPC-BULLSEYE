@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Snipe Draw
+GenericName=Drawing
+Comment=Create and edit drawings
+Exec=/usr/bin/snipeoffice --draw %U
+Icon=/opt/SnipeOffice/program/soffice.png
+Terminal=false
+StartupNotify=true
+Categories=Office;Graphics;VectorGraphics;
+MimeType=application/vnd.oasis.opendocument.graphics;application/vnd.oasis.opendocument.graphics-template;application/vnd.oasis.opendocument.graphics-flat-xml;application/vnd.visio;application/vnd.visio.xml;application/x-coreldraw;image/x-emf;image/x-wmf;application/x-msmetafile;image/x-eps;
+StartupWMClass=libreoffice-draw
+Keywords=Draw;odg;

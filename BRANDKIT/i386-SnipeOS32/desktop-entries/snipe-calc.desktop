@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Snipe Calc
+GenericName=Spreadsheet
+Comment=Create and edit spreadsheets
+Exec=/usr/bin/snipeoffice --calc %U
+Icon=/opt/SnipeOffice/program/soffice.png
+Terminal=false
+StartupNotify=true
+Categories=Office;Spreadsheet;
+MimeType=application/vnd.oasis.opendocument.spreadsheet;application/vnd.oasis.opendocument.spreadsheet-template;application/vnd.oasis.opendocument.spreadsheet-flat-xml;application/vnd.sun.xml.calc;application/vnd.ms-excel;application/vnd.ms-excel.sheet.macroEnabled.12;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.openxmlformats-officedocument.spreadsheetml.template;text/csv;application/csv;text/tab-separated-values;application/vnd.lotus-1-2-3;application/x-dbf;application/dbase;application/x-sylk;
+StartupWMClass=libreoffice-calc
+Keywords=Spreadsheet;Calc;ods;xls;xlsx;

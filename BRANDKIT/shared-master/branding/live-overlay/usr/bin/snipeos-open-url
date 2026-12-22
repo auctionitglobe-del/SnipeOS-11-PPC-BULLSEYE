@@ -1,0 +1,44 @@
+#!/bin/sh
+# Open a URL/file as the graphical live user (Calamares runs as root).
+set -e
+
+LIVE_USER="$(logname 2>/dev/null || true)"
+if [ -z "${LIVE_USER}" ] || [ "${LIVE_USER}" = root ]; then
+  LIVE_USER="$(awk -F: '$3>=1000 && $1!="nobody"{print $1; exit}' /etc/passwd 2>/dev/null || true)"
+fi
+LIVE_USER="${LIVE_USER:-snipeos}"
+LIVE_UID="$(id -u "${LIVE_USER}" 2>/dev/null || echo 1000)"
+LIVE_HOME="$(getent passwd "${LIVE_USER}" | cut -d: -f6)"
+LIVE_HOME="${LIVE_HOME:-/home/${LIVE_USER}}"
+
+run_as_user() {
+  exec sudo -H -u "${LIVE_USER}" env \
+    DISPLAY="${DISPLAY:-:0}" \
+    XAUTHORITY="${XAUTHORITY:-${LIVE_HOME}/.Xauthority}" \
+    DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=/run/user/${LIVE_UID}/bus}" \
+    XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/${LIVE_UID}}" \
+    "$@"
+}
+
+if [ "$(id -u)" -eq 0 ]; then
+  case "${1:-}" in
+    http://*|https://*|HTTP://*|HTTPS://*)
+      if [ -x /usr/bin/snipe-browser ]; then
+        run_as_user /usr/bin/snipe-browser "$@"
+      fi
+      ;;
+  esac
+  if [ -x /usr/bin/xdg-open ]; then
+    run_as_user /usr/bin/xdg-open "$@"
+  fi
+  exit 1
+fi
+
+case "${1:-}" in
+  http://*|https://*|HTTP://*|HTTPS://*)
+    if [ -x /usr/bin/snipe-browser ]; then
+      exec /usr/bin/snipe-browser "$@"
+    fi
+    ;;
+esac
+exec /usr/bin/xdg-open "$@"

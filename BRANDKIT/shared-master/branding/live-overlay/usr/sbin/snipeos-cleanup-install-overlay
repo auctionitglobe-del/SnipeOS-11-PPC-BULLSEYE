@@ -1,0 +1,15 @@
+#!/bin/bash
+# Tear down the temporary install overlay created by snipeos-prep-install-overlay.
+set -euo pipefail
+BASE=/run/snipeos-install
+MERGED="${BASE}/merged"
+
+umount "${MERGED}" 2>/dev/null || true
+if [[ -d "${BASE}/loop" ]]; then
+  for d in "${BASE}/loop"/*; do
+    [[ -d "${d}" ]] || continue
+    umount "${d}" 2>/dev/null || true
+  done
+fi
+rm -rf "${BASE}"
+echo "snipeos-cleanup-install-overlay: done"

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Install SnipeOS 26.04
+GenericName=Install SnipeOS
+Comment=Calamares — Install SnipeOS
+Exec=sudo -E /usr/bin/calamares-launch-normal
+TryExec=/usr/bin/calamares
+Icon=/usr/share/pixmaps/snipeos-logo.png
+Terminal=false
+StartupNotify=true
+Categories=Qt;System;Settings;X-LXQt;
+Keywords=installer;calamares;system;snipeos;
+StartupWMClass=calamares

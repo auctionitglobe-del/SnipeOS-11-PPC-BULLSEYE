@@ -37,11 +37,14 @@ SnipeOS-PPC-BE-Bullseye/
 │   ├── ppc64/<category>/
 │   ├── powerpc/<category>/
 │   └── all/<category>/
-└── BUILD/                  # reproduce WE-COMPILED packages
-    ├── 01-graphics-stack/
-    ├── 02-key-packages/
-    └── deps/
+├── BUILD/                  # reproduce WE-COMPILED packages
+│   ├── 01-graphics-stack/
+│   ├── 02-key-packages/
+│   └── deps/
+└── BRANDKIT/               # SnipeBrandKit + ppc64/powerpc SnipeOS 11 trees
 ```
+
+Branding: [`BRANDKIT/`](BRANDKIT/README.md). Same art as the other SnipeOS products; `snipeos-branding` identity strings are SnipeOS 11 PPC BE / bullseye. Rebuild with `BRANDKIT/BUILD-snipeos-branding-ppc.sh`.
 
 ---
 

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Lubuntu
+Comment=Hidden — use SnipeOS session
+Exec=/usr/bin/startlxqt
+Type=Application
+DesktopNames=LXQt
+Hidden=true
+NoDisplay=true

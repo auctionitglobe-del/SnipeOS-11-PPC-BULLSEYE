@@ -1,0 +1,139 @@
+#!/bin/bash
+# Apply SnipeOS 11 PPC BE look on Debian LXQt (wallpaper, menu logo, identity).
+# Same art as the shared branding package. Power boot is grub-ieee1275 /
+# petitboot / yaboot — this hook does not touch isolinux or grub-efi-amd64.
+set -e
+export DEBIAN_FRONTEND=noninteractive
+
+WALL=/usr/share/backgrounds/snipeos/snipeos-default-3840x2160.jpg
+LOGO=/usr/share/pixmaps/snipeos-logo.png
+PANEL=/etc/xdg/lxqt/panel.conf
+
+echo "==> applying SnipeOS 11 PPC BE branding overlays"
+
+flatten_png() {
+  _path="$1"
+  if [ -d "$_path" ]; then
+    _inner=$(find "$_path" -maxdepth 1 -type f -name '*.png' | head -n 1 || true)
+    if [ -n "$_inner" ] && [ -f "$_inner" ]; then
+      _tmp="${_path}.flat.png"
+      cp -f "$_inner" "$_tmp"
+      rm -rf "$_path"
+      mv "$_tmp" "$_path"
+      echo "    flattened $_path"
+    fi
+  fi
+}
+flatten_png /usr/share/pixmaps/snipeos-logo.png
+flatten_png /usr/share/pixmaps/distributor-logo.png
+for d in /usr/share/icons/hicolor/*/apps/snipeos-logo.png \
+         /usr/share/icons/hicolor/*/apps/distributor-logo.png \
+         /usr/share/icons/hicolor/*/places/start-here.png; do
+  flatten_png "$d"
+done
+
+if [ ! -f "$LOGO" ]; then
+  for candidate in \
+    /usr/share/icons/hicolor/256x256/apps/snipeos-logo.png \
+    /usr/share/icons/hicolor/128x128/apps/snipeos-logo.png \
+    /usr/share/pixmaps/distributor-logo.png
+  do
+    if [ -f "$candidate" ]; then
+      mkdir -p /usr/share/pixmaps
+      cp -f "$candidate" "$LOGO"
+      echo "    restored $LOGO from $candidate"
+      break
+    fi
+  done
+fi
+
+install -d /usr/lib
+cat >/usr/lib/os-release <<'EOF'
+PRETTY_NAME="SnipeOS 11 PPC BE"
+NAME="SnipeOS"
+VERSION_ID="11"
+VERSION="11 (bullseye)"
+VERSION_CODENAME=bullseye
+ID=snipeos
+ID_LIKE="debian"
+HOME_URL="https://snipebrowser.com/os"
+SUPPORT_URL="https://snipebrowser.com/os"
+BUG_REPORT_URL="https://snipebrowser.com/os"
+LOGO=snipeos-logo
+EOF
+ln -sfn ../usr/lib/os-release /etc/os-release
+
+cat >/etc/lsb-release <<'EOF'
+DISTRIB_ID=SnipeOS
+DISTRIB_RELEASE=11
+DISTRIB_CODENAME=bullseye
+DISTRIB_DESCRIPTION="SnipeOS 11 PPC BE"
+EOF
+
+find /etc/calamares -type f \( -name '*.conf' -o -name '*.desc' -o -name '*.qml' \) \
+  -exec sed -i 's/\r$//' {} + 2>/dev/null || true
+
+if [ -f /etc/calamares/branding/snipeos/branding.desc ]; then
+  sed -i \
+    -e 's/version:             26.04/version:             11/' \
+    -e 's/shortVersion:        26.04/shortVersion:        11/' \
+    -e 's/versionedName:       SnipeOS 26.04/versionedName:       SnipeOS 11 PPC BE/' \
+    -e 's/shortVersionedName:  SnipeOS 26.04/shortVersionedName:  SnipeOS 11/' \
+    -e 's|productUrl:.*|productUrl:          https://snipebrowser.com/os|' \
+    -e 's|supportUrl:.*|supportUrl:          https://snipebrowser.com/os|' \
+    -e 's|knownIssuesUrl:.*|knownIssuesUrl:      https://snipebrowser.com/os|' \
+    -e 's|releaseNotesUrl:.*|releaseNotesUrl:     https://snipebrowser.com/os|' \
+    /etc/calamares/branding/snipeos/branding.desc
+fi
+if [ -f /etc/calamares/settings.conf ]; then
+  sed -i 's/\r$//' /etc/calamares/settings.conf
+  sed -i 's/^branding:.*/branding: snipeos/' /etc/calamares/settings.conf || true
+fi
+
+if [ -f "$WALL" ]; then
+  for dest in \
+    /etc/xdg/pcmanfm-qt/lxqt/settings.conf \
+    /etc/skel/.config/pcmanfm-qt/lxqt/settings.conf
+  do
+    mkdir -p "$(dirname "$dest")"
+    if [ -f /etc/xdg/xdg-SnipeOS/pcmanfm-qt/lxqt/settings.conf ]; then
+      cp -f /etc/xdg/xdg-SnipeOS/pcmanfm-qt/lxqt/settings.conf "$dest"
+    fi
+    if [ -f "$dest" ]; then
+      sed -i "s|^Wallpaper=.*|Wallpaper=$WALL|" "$dest" || true
+    fi
+  done
+fi
+
+if [ -f "$PANEL" ] && [ -f "$LOGO" ]; then
+  sed -i 's|^ownIcon=.*|ownIcon=true|' "$PANEL" || true
+  if grep -q '^icon=' "$PANEL"; then
+    sed -i "s|^icon=.*|icon=$LOGO|" "$PANEL" || true
+  fi
+fi
+
+if [ -f /usr/share/plymouth/themes/snipeos-logo/snipeos-logo.plymouth ]; then
+  update-alternatives --install \
+    /usr/share/plymouth/themes/default.plymouth \
+    default.plymouth \
+    /usr/share/plymouth/themes/snipeos-logo/snipeos-logo.plymouth \
+    150 || true
+  update-alternatives --set default.plymouth \
+    /usr/share/plymouth/themes/snipeos-logo/snipeos-logo.plymouth 2>/dev/null || true
+fi
+
+if [ -f /etc/sddm.conf.d/snipeos.conf ] || [ -f /usr/share/sddm/themes/snipeos/Main.qml ]; then
+  mkdir -p /etc/sddm.conf.d
+  if [ ! -f /etc/sddm.conf.d/snipeos.conf ]; then
+    printf '[Theme]\nCurrent=snipeos\n' >/etc/sddm.conf.d/snipeos.conf
+  fi
+fi
+
+# GRUB background applies to grub-ieee1275 when grub is installed.
+if [ -f /usr/share/images/snipeos/grub-background.jpg ] && command -v update-grub >/dev/null 2>&1; then
+  update-grub || true
+fi
+
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+  gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true
+fi

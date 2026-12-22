@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SnipeOS live desktop setup
+Comment=Rebrand live-session desktop icons
+Exec=/usr/bin/snipeos-live-desktop-setup
+X-LXQt-Module=true
+OnlyShowIn=LXQt;
+NoDisplay=true

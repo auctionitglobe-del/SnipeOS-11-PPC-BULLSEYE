@@ -1,0 +1,22 @@
+#!/bin/bash
+# Launch Calamares (SnipeOS) — open installer URLs as the live user.
+set -e
+
+if [ -e '/etc/calamares/OEM_MODE_ACTIVATED' ]; then
+  msg="$(cat <<EOL
+The installer was previously run in OEM mode. Please reboot to reset the
+configuration and try again.
+EOL
+  )"
+  if command -v kdialog >/dev/null 2>&1; then
+    kdialog --msgbox "${msg}"
+  else
+    echo "${msg}" >&2
+  fi
+  exit 1
+fi
+
+export BROWSER=/usr/bin/snipeos-open-url
+export PATH="/usr/local/bin:${PATH}"
+
+exec calamares -D8

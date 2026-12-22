@@ -1,0 +1,180 @@
+#!/bin/sh
+# Live-session desktop icon / panel fixes. On an installed system this must
+# NOT re-create the Installer desktop icon (build17 regression).
+set -e
+
+is_live() {
+  grep -Eq 'boot=casper|layerfs-path=' /proc/cmdline 2>/dev/null && return 0
+  [ -d /cow ] && [ -e /cdrom/casper ] && return 0
+  return 1
+}
+
+DESKTOP="${XDG_DESKTOP_DIR:-$HOME/Desktop}"
+mkdir -p "$DESKTOP"
+
+# Installed system: strip installer leftovers and stop.
+if ! is_live; then
+  rm -f "$DESKTOP"/lubuntu-calamares.desktop \
+        "$DESKTOP"/Install-SnipeOS.desktop \
+        "$DESKTOP"/"Install SnipeOS"*.desktop \
+        "$DESKTOP"/calamares*.desktop \
+        "$DESKTOP"/lubuntu-manual.desktop \
+        "$DESKTOP"/*[Mm]anual*.desktop \
+        "$HOME/.local/share/applications/lubuntu-calamares.desktop" \
+        2>/dev/null || true
+  # Ensure wallpaper for pcmanfm-qt --profile=lxqt
+  wall=/usr/share/backgrounds/snipeos/snipeos-default-3840x2160.jpg
+  mkdir -p "$HOME/.config/pcmanfm-qt/lxqt"
+  conf="$HOME/.config/pcmanfm-qt/lxqt/settings.conf"
+  if [ -f "$wall" ]; then
+    if [ ! -f "$conf" ] || ! grep -q "^Wallpaper=$wall" "$conf" 2>/dev/null; then
+      cat >"$conf" <<WALLEOF
+[Behavior]
+QuickExec=true
+
+[Desktop]
+DesktopShortcuts=Home, Trash, Computer, Network
+WallpaperMode=zoom
+Wallpaper=$wall
+LastWallpaper=$wall
+PerScreenWallpaper=false
+WALLEOF
+    fi
+  fi
+  if [ -f /usr/share/applications/snipeos-support.desktop ]; then
+    cp -f /usr/share/applications/snipeos-support.desktop \
+      "$DESKTOP/snipeos-support.desktop" 2>/dev/null || true
+    chmod a+x "$DESKTOP/snipeos-support.desktop" 2>/dev/null || true
+  fi
+  # Installed systems: keep Snipe as default + suppress Chromium nag banner
+  if command -v xdg-settings >/dev/null 2>&1; then
+    xdg-settings set default-web-browser snipe-browser.desktop 2>/dev/null || true
+  fi
+  mkdir -p "$HOME/.config"
+  if [ -f /etc/xdg/mimeapps.list ]; then
+    cp -f /etc/xdg/mimeapps.list "$HOME/.config/mimeapps.list" 2>/dev/null || true
+  fi
+  exit 0
+fi
+
+trust_desktop() {
+  f="$1"
+  [ -f "$f" ] || return 0
+  [ ! -L "$f" ] || return 0
+  chmod a+x "$f" 2>/dev/null || true
+  if command -v gio >/dev/null 2>&1; then
+    if command -v dbus-run-session >/dev/null 2>&1; then
+      dbus-run-session -- gio set "$f" metadata::trusted true 2>/dev/null || true
+    fi
+    gio set "$f" metadata::trusted true 2>/dev/null || true
+    gio set -t string "$f" metadata::trusted true 2>/dev/null || true
+  fi
+}
+
+sweep_manual() {
+  find "$DESKTOP" -maxdepth 1 \( \
+      -iname '*manual*' \
+      -o -iname '*lubuntu*manual*' \
+    \) -exec rm -f {} + 2>/dev/null || true
+  rm -f "$DESKTOP/lubuntu-manual.desktop" 2>/dev/null || true
+}
+
+sweep_manual
+
+rm -f /opt/SnipeOffice/.lock 2>/dev/null || true
+rm -f "$HOME/.config/snipeoffice/.lock" 2>/dev/null || true
+
+if command -v xdg-settings >/dev/null 2>&1; then
+  xdg-settings set default-web-browser snipe-browser.desktop 2>/dev/null || true
+fi
+mkdir -p "$HOME/.config"
+if [ -f /etc/xdg/mimeapps.list ]; then
+  cp -f /etc/xdg/mimeapps.list "$HOME/.config/mimeapps.list" 2>/dev/null || true
+fi
+
+for prof in lxqt Lubuntu lubuntu xdg-Lubuntu xdg-lubuntu-live-environment; do
+  mkdir -p "$HOME/.config/pcmanfm-qt/$prof"
+  conf="$HOME/.config/pcmanfm-qt/$prof/settings.conf"
+  if [ ! -f "$conf" ]; then
+    printf '%s\n' '[Behavior]' 'QuickExec=true' >"$conf"
+  elif ! grep -q '^QuickExec=true' "$conf" 2>/dev/null; then
+    if grep -q '^\[Behavior\]' "$conf" 2>/dev/null; then
+      sed -i '/^\[Behavior\]/a QuickExec=true' "$conf" 2>/dev/null || true
+    else
+      printf '\n%s\n%s\n' '[Behavior]' 'QuickExec=true' >>"$conf"
+    fi
+  fi
+done
+
+mkdir -p "$HOME/.config/lxqt"
+for src in \
+  /etc/xdg/xdg-lubuntu-live-environment/lxqt/panel.conf \
+  /etc/xdg/lxqt/panel.conf
+do
+  if [ -f "$src" ]; then
+    cp -f "$src" "$HOME/.config/lxqt/panel.conf"
+    if ! grep -q '^\[General\]' "$HOME/.config/lxqt/panel.conf" 2>/dev/null; then
+      printf '%s\n%s\n\n' '[General]' '__userfile__=true' | cat - "$HOME/.config/lxqt/panel.conf" >"$HOME/.config/lxqt/panel.conf.tmp" \
+        && mv "$HOME/.config/lxqt/panel.conf.tmp" "$HOME/.config/lxqt/panel.conf"
+    elif ! grep -q '__userfile__=true' "$HOME/.config/lxqt/panel.conf" 2>/dev/null; then
+      sed -i '/^\[General\]/a __userfile__=true' "$HOME/.config/lxqt/panel.conf" 2>/dev/null || true
+    fi
+    break
+  fi
+done
+
+rm -f "$DESKTOP/Install-SnipeOS.desktop" \
+      "$DESKTOP/Install SnipeOS 26.04.desktop" 2>/dev/null || true
+
+if [ -f /usr/share/applications/lubuntu-calamares.desktop ]; then
+  if [ -L "$DESKTOP/lubuntu-calamares.desktop" ] \
+     || [ ! -e "$DESKTOP/lubuntu-calamares.desktop" ]; then
+    rm -f "$DESKTOP/lubuntu-calamares.desktop"
+    cp -f /usr/share/applications/lubuntu-calamares.desktop \
+      "$DESKTOP/lubuntu-calamares.desktop"
+  fi
+  chmod a+x "$DESKTOP/lubuntu-calamares.desktop" 2>/dev/null || true
+  trust_desktop "$DESKTOP/lubuntu-calamares.desktop"
+fi
+
+rm -f "$DESKTOP/Snipe-Support.desktop" "$DESKTOP/snipeos-support.desktop" 2>/dev/null || true
+if [ -f /usr/share/applications/snipeos-support.desktop ]; then
+  cp -f /usr/share/applications/snipeos-support.desktop \
+    "$DESKTOP/snipeos-support.desktop"
+  chmod a+x "$DESKTOP/snipeos-support.desktop"
+  trust_desktop "$DESKTOP/snipeos-support.desktop"
+fi
+
+rm -f "$DESKTOP/"*firefox*.desktop 2>/dev/null || true
+sweep_manual
+
+for f in "$DESKTOP"/*.desktop; do
+  [ -f "$f" ] || continue
+  [ -L "$f" ] && continue
+  trust_desktop "$f"
+done
+
+mkdir -p "$HOME/.local/share/applications"
+if [ -f /usr/share/applications/lubuntu-calamares.desktop ]; then
+  cp -f /usr/share/applications/lubuntu-calamares.desktop \
+    "$HOME/.local/share/applications/lubuntu-calamares.desktop" 2>/dev/null || true
+fi
+
+(
+  sleep 3
+  sweep_manual
+  rm -f /opt/SnipeOffice/.lock 2>/dev/null || true
+  for f in "$DESKTOP"/*.desktop; do
+    [ -f "$f" ] || continue
+    [ -L "$f" ] && continue
+    trust_desktop "$f"
+  done
+  sleep 5
+  for f in "$DESKTOP"/*.desktop; do
+    [ -f "$f" ] || continue
+    [ -L "$f" ] && continue
+    trust_desktop "$f"
+  done
+) >/dev/null 2>&1 &
+
+exit 0

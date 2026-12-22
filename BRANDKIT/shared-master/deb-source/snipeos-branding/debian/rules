@@ -1,0 +1,29 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_install:
+	dh_install
+	# Rename ladder files to canonical icon names (see debian/install).
+	@set -e; \
+	for size in 16 22 24 32 48 64 128 256 512; do \
+	  apps="debian/snipeos-branding/usr/share/icons/hicolor/$${size}x$${size}/apps"; \
+	  places="debian/snipeos-branding/usr/share/icons/hicolor/$${size}x$${size}/places"; \
+	  if [ -f "$$apps/snipeos-logo-$$size.png" ]; then \
+	    mv -f "$$apps/snipeos-logo-$$size.png" "$$apps/snipeos-logo.png"; \
+	  fi; \
+	  if [ -f "$$apps/distributor-logo-$$size.png" ]; then \
+	    mv -f "$$apps/distributor-logo-$$size.png" "$$apps/distributor-logo.png"; \
+	  fi; \
+	  if [ -f "$$places/start-here-$$size.png" ]; then \
+	    mv -f "$$places/start-here-$$size.png" "$$places/start-here.png"; \
+	  fi; \
+	done; \
+	pix=debian/snipeos-branding/usr/share/pixmaps; \
+	if [ -f "$$pix/snipeos-logo-256.png" ]; then \
+	  mv -f "$$pix/snipeos-logo-256.png" "$$pix/snipeos-logo.png"; \
+	fi; \
+	if [ -f "$$pix/distributor-logo-256.png" ]; then \
+	  mv -f "$$pix/distributor-logo-256.png" "$$pix/distributor-logo.png"; \
+	fi

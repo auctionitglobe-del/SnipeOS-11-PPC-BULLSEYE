@@ -1,0 +1,102 @@
+#!/bin/sh
+set -e
+
+THEME=/usr/share/plymouth/themes/snipeos-logo/snipeos-logo.plymouth
+WALLPAPER=/usr/share/backgrounds/snipeos/snipeos-default-3840x2160.jpg
+PCMANFM_SNIPE=/etc/xdg/xdg-SnipeOS/pcmanfm-qt/lxqt/settings.conf
+
+if [ "$1" = "configure" ]; then
+  if [ -f "$THEME" ]; then
+    update-alternatives --install \
+      /usr/share/plymouth/themes/default.plymouth \
+      default.plymouth \
+      "$THEME" \
+      150 || true
+    update-alternatives --set default.plymouth "$THEME" 2>/dev/null || true
+    if command -v update-initramfs >/dev/null 2>&1; then
+      update-initramfs -u || true
+    fi
+  fi
+
+  # Point Calamares at SnipeOS branding (slideshow + product art)
+  if [ -f /etc/calamares/settings.conf ] && [ -d /etc/calamares/branding/snipeos ]; then
+    if grep -q '^branding:' /etc/calamares/settings.conf; then
+      sed -i 's/^branding:.*/branding: snipeos/' /etc/calamares/settings.conf || true
+    else
+      printf '\nbranding: snipeos\n' >> /etc/calamares/settings.conf
+    fi
+  fi
+
+  # Refresh GRUB so GRUB_BACKGROUND from grub.d takes effect
+  if [ -f /usr/share/images/snipeos/grub-background.jpg ] && command -v update-grub >/dev/null 2>&1; then
+    update-grub || true
+  fi
+
+  # Apply default wallpaper into common LXQt / Lubuntu / Debian XDG paths
+  if [ -f "$WALLPAPER" ] && [ -f "$PCMANFM_SNIPE" ]; then
+    for dest in \
+      /etc/xdg/pcmanfm-qt/lxqt/settings.conf \
+      /etc/xdg/xdg-Lubuntu/pcmanfm-qt/lxqt/settings.conf \
+      /etc/skel/.config/pcmanfm-qt/lxqt/settings.conf
+    do
+      mkdir -p "$(dirname "$dest")"
+      if [ ! -f "$dest" ]; then
+        cp -f "$PCMANFM_SNIPE" "$dest"
+      else
+        if grep -q '^Wallpaper=' "$dest" 2>/dev/null; then
+          sed -i "s|^Wallpaper=.*|Wallpaper=$WALLPAPER|" "$dest" || true
+          sed -i "s|^LastWallpaper=.*|LastWallpaper=$WALLPAPER|" "$dest" || true
+        else
+          printf '\n[Desktop]\nWallpaper=%s\nWallpaperMode=zoom\n' "$WALLPAPER" >> "$dest"
+        fi
+      fi
+    done
+  fi
+
+  # Menu logo — LXQt mainmenu ownIcon (Debian / Lubuntu)
+  if [ -f /usr/share/pixmaps/snipeos-logo.png ]; then
+    mkdir -p /etc/xdg/lxqt
+    if [ -f /etc/xdg/lxqt/panel.conf ]; then
+      if grep -q '^\[mainmenu\]\|^\[fancymenu\]' /etc/xdg/lxqt/panel.conf 2>/dev/null; then
+        sed -i 's|^ownIcon=.*|ownIcon=true|' /etc/xdg/lxqt/panel.conf || true
+        if grep -q '^icon=' /etc/xdg/lxqt/panel.conf 2>/dev/null; then
+          sed -i 's|^icon=.*|icon=/usr/share/pixmaps/snipeos-logo.png|' /etc/xdg/lxqt/panel.conf || true
+        fi
+      fi
+    fi
+  fi
+
+  if [ -f /usr/share/snipeos/lsb-release ]; then
+    cp -f /usr/share/snipeos/lsb-release /etc/lsb-release || true
+  fi
+
+  # Identity files ship under /usr/share/snipeos; apply them on install.
+  if [ -f /usr/share/snipeos/os-release ]; then
+    if [ -d /usr/lib ]; then
+      cp -f /usr/share/snipeos/os-release /usr/lib/os-release || true
+      ln -sfn ../usr/lib/os-release /etc/os-release || true
+    else
+      cp -f /usr/share/snipeos/os-release /etc/os-release || true
+    fi
+  fi
+
+  # Shared Calamares art still carries 26.04 strings; retarget this product.
+  if [ -f /etc/calamares/branding/snipeos/branding.desc ]; then
+    sed -i \
+      -e 's/version:             26.04/version:             11/' \
+      -e 's/shortVersion:        26.04/shortVersion:        11/' \
+      -e 's/versionedName:       SnipeOS 26.04/versionedName:       SnipeOS 11 PPC BE/' \
+      -e 's/shortVersionedName:  SnipeOS 26.04/shortVersionedName:  SnipeOS 11/' \
+      -e 's|productUrl:.*|productUrl:          https://snipebrowser.com/os|' \
+      -e 's|supportUrl:.*|supportUrl:          https://snipebrowser.com/os|' \
+      -e 's|knownIssuesUrl:.*|knownIssuesUrl:      https://snipebrowser.com/os|' \
+      -e 's|releaseNotesUrl:.*|releaseNotesUrl:     https://snipebrowser.com/os|' \
+      /etc/calamares/branding/snipeos/branding.desc || true
+  fi
+
+  if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true
+  fi
+fi
+
+#DEBHELPER#

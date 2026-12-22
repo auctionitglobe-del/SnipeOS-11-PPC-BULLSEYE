@@ -1,0 +1,8 @@
+[Desktop Entry]
+Exec=/usr/bin/snipeos-update-autostart
+NoDisplay=true
+Hidden=false
+Name=SnipeOS Update Autostart
+Icon=system-software-update
+Type=Application
+Version=0.1

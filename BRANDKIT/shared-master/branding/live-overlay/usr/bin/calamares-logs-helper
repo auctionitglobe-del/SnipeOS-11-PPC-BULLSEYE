@@ -1,0 +1,28 @@
+#!/bin/sh
+# Stock helper fails on journald-only systems (no /var/log/syslog) — that made
+# a successful SnipeOS install report "Installation Failed" (build18).
+set -x
+
+root=$1
+install_dir=$root/var/log/installer
+[ -d "$install_dir" ] || mkdir -p "$install_dir"
+
+cp "$HOME/.cache/calamares/session.log" "$install_dir/debug" 2>/dev/null || true
+cp /cdrom/.disk/info "$install_dir/media-info" 2>/dev/null || true
+cp /var/log/casper.log "$install_dir/casper.log" 2>/dev/null || true
+
+if [ -f /var/log/syslog ]; then
+  cp /var/log/syslog "$install_dir/syslog"
+elif [ -f /var/log/messages ]; then
+  cp /var/log/messages "$install_dir/syslog"
+else
+  journalctl -b --no-pager >"$install_dir/syslog" 2>/dev/null || \
+    echo "no syslog/journal captured" >"$install_dir/syslog"
+fi
+
+gzip --stdout "$root/var/lib/dpkg/status" >"$install_dir/initial-status.gz" 2>/dev/null || true
+
+chmod -v 600 "$install_dir"/* 2>/dev/null || true
+chmod -v 644 "$install_dir/initial-status.gz" 2>/dev/null || true
+chmod -v 644 "$install_dir/media-info" 2>/dev/null || true
+exit 0

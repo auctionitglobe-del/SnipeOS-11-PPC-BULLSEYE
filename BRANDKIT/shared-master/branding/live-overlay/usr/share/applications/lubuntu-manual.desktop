@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Lubuntu Manual
+NoDisplay=true
+Hidden=true
+Exec=true
+Icon=help-contents

@@ -1,0 +1,9 @@
+#!/bin/bash
+# Autostart entrypoint — never run the updater on the live ISO.
+if grep -Eq 'boot=casper|layerfs-path=' /proc/cmdline 2>/dev/null; then
+  exit 0
+fi
+if [ -d /cow ] && [ -e /cdrom/casper ]; then
+  exit 0
+fi
+exec /usr/bin/lubuntu-update "$@"

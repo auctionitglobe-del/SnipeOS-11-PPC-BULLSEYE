@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SnipeOS panel setup
+Comment=Apply SnipeOS menu logo and pinned apps (config only — does not restart tray)
+Exec=/usr/bin/snipeos-apply-panel
+OnlyShowIn=LXQt;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+X-LXQt-Need-Tray=false

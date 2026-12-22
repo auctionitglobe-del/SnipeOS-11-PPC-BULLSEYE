@@ -1,0 +1,16 @@
+Types: deb
+URIs: file:///cdrom
+Suites: resolute
+Components: main universe
+Check-Date: no
+Signed-By:
+ -----BEGIN PGP PUBLIC KEY BLOCK-----
+ .
+ mDMEaeltSRYJKwYBBAHaRw8BAQdACOVekulOGyhKgcTeNnQbDI8d/WRjv4zOIRvh
+ t6AQgMa0N1VidW50dSBJU08gT25lLVRpbWUgU2lnbmluZyBLZXkgPG5vb25lQG5v
+ d2hlcmUuaW52YWxpZD6IkAQTFgoAOBYhBFP6R6Mzsw65EIVYk0aZNAFtiRIWBQJp
+ 6W1JAhsDBQsJCAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJEEaZNAFtiRIWljYA/37m
+ xypMjxLBtL86tc/QXueqayavJ+14k6fmCiS7gEg6AQCNzZMLnCJ7/8LPTnDWWp8v
+ jJK/pDOjoJfKF4ZZHvD9Dg==
+ =vQdk
+ -----END PGP PUBLIC KEY BLOCK-----

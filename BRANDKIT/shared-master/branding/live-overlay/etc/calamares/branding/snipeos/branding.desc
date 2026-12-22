@@ -1,0 +1,29 @@
+---
+componentName:  snipeos
+
+strings:
+    productName:         SnipeOS
+    shortProductName:    SnipeOS
+    version:             26.04
+    shortVersion:        26.04
+    versionedName:       SnipeOS 26.04
+    shortVersionedName:  SnipeOS 26.04
+    bootloaderEntryName: SnipeOS
+    productUrl:          https://support.snipesearch.co.uk/
+    supportUrl:          https://support.snipesearch.co.uk/
+    knownIssuesUrl:      https://support.snipesearch.co.uk/?s=SnipeOS+Issues
+    releaseNotesUrl:     https://support.snipesearch.co.uk/?s=Release+notes
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "icon.png"
+    productWelcome:      "welcome.jpg"
+
+slideshow:               "show.qml"
+slideshowAPI:            2
+
+style:
+   sidebarBackground:    "#1a1a1a"
+   sidebarText:          "#FFFFFF"
+   sidebarTextSelect:    "#1a1a1a"
+   sidebarTextHighlight: "#68CC59"

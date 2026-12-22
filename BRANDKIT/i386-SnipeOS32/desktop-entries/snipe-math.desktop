@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Snipe Math
+GenericName=Formula Editor
+Comment=Create and edit formulas
+Exec=/usr/bin/snipeoffice --math %U
+Icon=/opt/SnipeOffice/program/soffice.png
+Terminal=false
+StartupNotify=true
+Categories=Office;Education;Science;Math;
+MimeType=application/vnd.oasis.opendocument.formula;application/vnd.oasis.opendocument.formula-template;
+StartupWMClass=libreoffice-math
+Keywords=Math;Formula;odf;

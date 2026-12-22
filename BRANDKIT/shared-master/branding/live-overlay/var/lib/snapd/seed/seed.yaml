@@ -1,0 +1,3 @@
+# SnipeOS live: do not seed stock snaps (Firefox blocked boot for hours).
+# Empty seed → snapd.seeded.service finishes immediately.
+snaps: []

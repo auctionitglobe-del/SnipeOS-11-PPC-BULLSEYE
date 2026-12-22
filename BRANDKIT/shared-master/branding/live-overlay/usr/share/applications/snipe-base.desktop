@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Snipe Base
+GenericName=Database
+Comment=Create and edit databases
+Exec=/usr/bin/snipeoffice --base %U
+Icon=/opt/SnipeOffice/program/soffice.png
+Terminal=false
+StartupNotify=true
+Categories=Office;Database;
+MimeType=application/vnd.oasis.opendocument.base;application/vnd.oasis.opendocument.database;application/vnd.sun.xml.base;
+StartupWMClass=libreoffice-base
+Keywords=Database;Base;odb;

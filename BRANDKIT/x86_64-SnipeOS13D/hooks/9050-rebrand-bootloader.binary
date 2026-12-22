@@ -1,0 +1,239 @@
+#!/bin/sh
+# cwd = binary/ when invoked by live-build.
+# Fill @YEAR@ / @ARCHITECTURE@ / live-* version placeholders, then regen splash.png.
+set -e
+
+echo "==> rebrand live bootloader splash/menus (cwd=$(pwd))"
+
+CHROOT=../chroot
+ARCH=amd64
+if [ -f ../config/bootstrap ]; then
+  a=$(sed -n 's/^LB_ARCHITECTURES="//p' ../config/bootstrap 2>/dev/null | tr -d '"' | awk '{print $1}')
+  [ -n "$a" ] && ARCH="$a"
+fi
+
+YEAR=$(date -u +%Y)
+MONTH=$(date -u +%m)
+DAY=$(date -u +%d)
+HOUR=$(date -u +%H)
+MINUTE=$(date -u +%M)
+SECOND=$(date -u +%S)
+TIMEZONE=UTC
+
+pkg_ver() {
+  pkg="$1"
+  root="${2:-}"
+  if [ -n "$root" ] && [ -x "$root/usr/bin/dpkg-query" ]; then
+    chroot "$root" dpkg-query -W -f='${Version}' "$pkg" 2>/dev/null || true
+  else
+    dpkg-query -W -f='${Version}' "$pkg" 2>/dev/null || true
+  fi
+}
+
+LINUX_VERSIONS=""
+if [ -d "${CHROOT}/boot" ]; then
+  LINUX_VERSIONS=$(ls -1 "${CHROOT}"/boot/vmlinuz-* 2>/dev/null \
+    | sed 's|.*/vmlinuz-||' | head -n 3 | tr '\n' ' ' | sed 's/[[:space:]]*$//')
+fi
+[ -n "$LINUX_VERSIONS" ] || LINUX_VERSIONS=$(pkg_ver linux-image-amd64 "$CHROOT")
+[ -n "$LINUX_VERSIONS" ] || LINUX_VERSIONS=trixie
+
+LIVE_BUILD_VERSION=$(pkg_ver live-build)
+[ -n "$LIVE_BUILD_VERSION" ] || LIVE_BUILD_VERSION=unknown
+LIVE_BOOT_VERSION=$(pkg_ver live-boot "$CHROOT")
+[ -n "$LIVE_BOOT_VERSION" ] || LIVE_BOOT_VERSION=unknown
+LIVE_CONFIG_VERSION=$(pkg_ver live-config "$CHROOT")
+[ -n "$LIVE_CONFIG_VERSION" ] || LIVE_CONFIG_VERSION=unknown
+LIVE_TOOLS_VERSION=$(pkg_ver live-tools "$CHROOT")
+[ -n "$LIVE_TOOLS_VERSION" ] || LIVE_TOOLS_VERSION=unknown
+
+echo "    arch=$ARCH built=${YEAR}-${MONTH}-${DAY} ${HOUR}:${MINUTE}:${SECOND} ${TIMEZONE}"
+echo "    linux=$LINUX_VERSIONS"
+echo "    live-build=$LIVE_BUILD_VERSION"
+
+# Write sed script (avoids quoting hell with version strings)
+SEDSCRIPT=$(mktemp)
+trap 'rm -f "$SEDSCRIPT"' EXIT
+# Escape &, \, | for sed replacement side
+sed_esc() { printf '%s' "$1" | sed -e 's/[\\&|]/\\&/g'; }
+
+{
+  printf 's|Debian GNU/Linux|SnipeOS 13D|g\n'
+  printf 's|Debian Live|SnipeOS 13D Live|g\n'
+  printf 's|SnipeOS-13d|SnipeOS 13D|g\n'
+  printf 's|@PROJECT@ @VERSION@ (@DISTRIBUTION@)|SnipeOS 13D|g\n'
+  printf 's|@PROJECT@|SnipeOS 13D|g\n'
+  printf 's|@VERSION@||g\n'
+  printf 's|@DISTRIBUTION@|trixie|g\n'
+  printf 's|@ARCHITECTURE@|%s|g\n' "$(sed_esc "$ARCH")"
+  printf 's|@YEAR@|%s|g\n' "$(sed_esc "$YEAR")"
+  printf 's|@MONTH@|%s|g\n' "$(sed_esc "$MONTH")"
+  printf 's|@DAY@|%s|g\n' "$(sed_esc "$DAY")"
+  printf 's|@HOUR@|%s|g\n' "$(sed_esc "$HOUR")"
+  printf 's|@MINUTE@|%s|g\n' "$(sed_esc "$MINUTE")"
+  printf 's|@SECOND@|%s|g\n' "$(sed_esc "$SECOND")"
+  printf 's|@TIMEZONE@|%s|g\n' "$(sed_esc "$TIMEZONE")"
+  printf 's|@LINUX_VERSIONS@|%s|g\n' "$(sed_esc "$LINUX_VERSIONS")"
+  printf 's|@LIVE_BUILD_VERSION@|%s|g\n' "$(sed_esc "$LIVE_BUILD_VERSION")"
+  printf 's|@LIVE_BOOT_VERSION@|%s|g\n' "$(sed_esc "$LIVE_BOOT_VERSION")"
+  printf 's|@LIVE_CONFIG_VERSION@|%s|g\n' "$(sed_esc "$LIVE_CONFIG_VERSION")"
+  printf 's|@LIVE_TOOLS_VERSION@|%s|g\n' "$(sed_esc "$LIVE_TOOLS_VERSION")"
+} >"$SEDSCRIPT"
+
+if [ -f ../config/bootloaders/splash.svg ]; then
+  for dest in isolinux/splash.svg syslinux/splash.svg boot/grub/splash.svg; do
+    mkdir -p "$(dirname "$dest")"
+    cp -f ../config/bootloaders/splash.svg "$dest"
+    echo "    installed custom $dest"
+  done
+fi
+
+for f in \
+  isolinux/splash.svg \
+  syslinux/splash.svg \
+  boot/grub/splash.svg \
+  boot/grub/grub.cfg \
+  EFI/boot/*.cfg \
+  isolinux/*.cfg \
+  syslinux/*.cfg
+do
+  [ -e "$f" ] || continue
+  sed -i -f "$SEDSCRIPT" "$f"
+  echo "    patched $f"
+done
+
+if command -v rsvg-convert >/dev/null 2>&1; then
+  for svg in isolinux/splash.svg syslinux/splash.svg; do
+    [ -f "$svg" ] || continue
+    rsvg-convert -w 640 -h 480 "$svg" -o "${svg%.svg}.png"
+    echo "    regenerated ${svg%.svg}.png (rsvg)"
+  done
+elif command -v convert >/dev/null 2>&1; then
+  for svg in isolinux/splash.svg syslinux/splash.svg; do
+    [ -f "$svg" ] || continue
+    convert -background black "$svg" "${svg%.svg}.png"
+    echo "    regenerated ${svg%.svg}.png (convert)"
+  done
+else
+  echo "warning: rsvg-convert/convert missing — splash.png may still show placeholders" >&2
+fi
+
+# Keep the d-i *package pool* on the ISO (grub-pc/grub-efi for Calamares) but
+# never offer Debian-Installer in the boot menu — only Calamares via live.
+# BIOS (isolinux) AND UEFI (GRUB) both need this: Build 23 still shipped
+# boot/grub/install_start.cfg → "Start installer" (/install/vmlinuz) on UEFI.
+INSTALL_APPEND="boot=live components hostname=snipeos13d username=snipe snipeos.install"
+
+# Remove / neuter classic d-i menu includes (pool files under install/ stay).
+for f in isolinux/install.cfg syslinux/install.cfg \
+         isolinux/install_start.cfg syslinux/install_start.cfg \
+         isolinux/menu.cfg syslinux/menu.cfg; do
+  [ -f "$f" ] || continue
+  # Drop includes that pull in d-i start entries
+  sed -i \
+    -e '/include install\.cfg/d' \
+    -e '/include install_start\.cfg/d' \
+    -e '/menu begin install/,/menu end/d' \
+    "$f" 2>/dev/null || true
+done
+for f in isolinux/install.cfg syslinux/install.cfg \
+         isolinux/install_start.cfg syslinux/install_start.cfg \
+         boot/grub/install.cfg boot/grub/install_start.cfg; do
+  if [ -f "$f" ]; then
+    cat >"$f" <<'NEOF'
+# Debian-Installer boot entries disabled — use Install SnipeOS (Calamares).
+# Package pool under /install or /pool remains for apt during Calamares.
+NEOF
+    echo "    neutered $f"
+  fi
+done
+
+# Strip d-i menuentry / submenu blocks from GRUB; keep pool.
+# Also drop source lines that pull install_start.cfg / install.cfg back in.
+if [ -f boot/grub/grub.cfg ]; then
+  sed -i \
+    -e '/source[[:space:]]\+\/boot\/grub\/install_start\.cfg/d' \
+    -e '/source[[:space:]]\+\/boot\/grub\/install\.cfg/d' \
+    boot/grub/grub.cfg
+  awk '
+    BEGIN { skip=0; depth=0 }
+    /^submenu / {
+      if ($0 ~ /[Ii]nstall/ && $0 !~ /SnipeOS/) {
+        skip=1
+        depth=0
+        for (i = 1; i <= length($0); i++) if (substr($0, i, 1) == "{") depth++
+        next
+      }
+    }
+    /^menuentry / {
+      if (($0 ~ /[Ii]nstaller/ && $0 !~ /SnipeOS/) \
+          || $0 ~ /debian-installer|textual installer|graphical installer|speech synthesis|Start installer/) {
+        skip=1
+        depth=0
+        for (i = 1; i <= length($0); i++) if (substr($0, i, 1) == "{") depth++
+        next
+      }
+    }
+    skip {
+      for (i = 1; i <= length($0); i++) {
+        c = substr($0, i, 1)
+        if (c == "{") depth++
+        if (c == "}") {
+          depth--
+          if (depth <= 0) { skip=0; depth=0; next }
+        }
+      }
+      next
+    }
+    !skip { print }
+  ' boot/grub/grub.cfg >boot/grub/grub.cfg.snipe \
+    && mv boot/grub/grub.cfg.snipe boot/grub/grub.cfg
+fi
+
+# Ensure Calamares Install SnipeOS entry (live + snipeos.install).
+# Note: commented d-i lines may already contain snipeos.install from
+# LB_BOOTAPPEND_INSTALL — match the real menuentry label, not the flag.
+if [ -f boot/grub/grub.cfg ] && ! grep -qE '^menuentry "Install SnipeOS"' boot/grub/grub.cfg 2>/dev/null; then
+  LIVE_LINUX=$(grep -m1 -E '^\s*linux\s+/live/' boot/grub/grub.cfg | head -n1 || true)
+  LIVE_INITRD=$(grep -m1 -E '^\s*initrd\s+/live/' boot/grub/grub.cfg | head -n1 || true)
+  if [ -n "$LIVE_LINUX" ] && [ -n "$LIVE_INITRD" ]; then
+    KPATH=$(echo "$LIVE_LINUX" | awk '{print $2}')
+    IPATH=$(echo "$LIVE_INITRD" | awk '{print $2}')
+    if [ -n "$KPATH" ] && [ -n "$IPATH" ]; then
+      cat >>boot/grub/grub.cfg <<GEOF
+
+menuentry "Install SnipeOS" {
+	linux	${KPATH} ${INSTALL_APPEND}
+	initrd	${IPATH}
+}
+GEOF
+      echo "    injected GRUB Install SnipeOS entry"
+    fi
+  fi
+fi
+
+for menu in isolinux/menu.cfg syslinux/menu.cfg; do
+  [ -f "$menu" ] || continue
+  dir=$(dirname "$menu")
+  if [ ! -f "${dir}/install-snipeos.cfg" ]; then
+    if [ -f "${dir}/live.cfg" ]; then
+      KERNEL=$(grep -m1 -E '^\s*kernel\s+' "${dir}/live.cfg" | awk '{print $2}')
+      APPEND=$(grep -m1 -E '^\s*append\s+' "${dir}/live.cfg" | sed 's/^\s*append\s*//')
+      INITRD=$(echo "$APPEND" | tr ' ' '\n' | grep '^initrd=' | head -n1)
+      if [ -n "$KERNEL" ]; then
+        cat >"${dir}/install-snipeos.cfg" <<SEOF
+label install-snipeos
+	menu label Install SnipeOS
+	kernel ${KERNEL}
+	append ${INSTALL_APPEND} ${INITRD}
+SEOF
+        if ! grep -q 'install-snipeos.cfg' "$menu" 2>/dev/null; then
+          echo "include install-snipeos.cfg" >>"$menu"
+        fi
+        echo "    injected syslinux Install SnipeOS (${dir})"
+      fi
+    fi
+  fi
+done
+
+echo "==> bootloader rebrand done"

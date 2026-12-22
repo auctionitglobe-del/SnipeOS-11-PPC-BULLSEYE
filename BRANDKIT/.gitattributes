@@ -1,0 +1,24 @@
+# Keep shell/config/script assets LF — a CRLF flip once produced stray
+# "fastfetch\r" dirs inside a rootfs (build38 incident).
+*.sh        text eol=lf
+*.cfg       text eol=lf
+*.conf      text eol=lf
+*.jsonc     text eol=lf
+*.qml       text eol=lf
+*.desc      text eol=lf
+*.desktop   text eol=lf
+*.svg       text eol=lf
+*.py        text eol=lf
+*.yaml      text eol=lf
+*.plymouth  text eol=lf
+*.chroot    text eol=lf
+*.binary    text eol=lf
+*.txt       text eol=lf
+*.md        text eol=lf
+*postinst   text eol=lf
+*prerm      text eol=lf
+debian/rules    text eol=lf
+debian/control  text eol=lf
+debian/install  text eol=lf
+debian/changelog text eol=lf
+snipeos-apply-panel text eol=lf

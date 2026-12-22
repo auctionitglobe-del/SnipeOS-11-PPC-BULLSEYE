@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=LXQt Desktop
+Exec=/usr/bin/startlxqt
+Type=Application
+DesktopNames=LXQt
+Hidden=true
+NoDisplay=true

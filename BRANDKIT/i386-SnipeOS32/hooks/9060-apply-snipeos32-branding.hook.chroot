@@ -1,0 +1,695 @@
+#!/bin/sh
+# Full SnipeOS32 branding after packages: identity, Plymouth, SDDM, wallpaper,
+# icons, GRUB, Calamares, beginner MIME. Assets come from snipeos-branding .deb
+# and/or live-build includes.chroot staged from ../../branding/.
+#
+# NOTE: snipeos-branding may ship 26/13D os-release text — always overwrite with
+# SnipeOS32 identity below.
+set -e
+
+export DEBIAN_FRONTEND=noninteractive
+
+log() {
+  printf '==> %s\n' "$*"
+}
+
+log 'SnipeOS32 branding apply'
+
+# ---------------------------------------------------------------------------
+# Identity (always Bookworm / SnipeOS32 — never leave 26 or 13D strings)
+# ---------------------------------------------------------------------------
+log 'writing SnipeOS32 os-release / lsb-release / issue'
+mkdir -p /usr/lib /usr/share/snipeos
+cat >/usr/lib/os-release <<'EOF'
+PRETTY_NAME="SnipeOS32"
+NAME="SnipeOS32"
+VERSION_ID="12"
+VERSION="12 (bookworm)"
+VERSION_CODENAME=bookworm
+ID=snipeos32
+ID_LIKE="debian"
+HOME_URL="https://snipebrowser.com/os"
+SUPPORT_URL="https://snipebrowser.com/os"
+BUG_REPORT_URL="https://snipebrowser.com/os"
+LOGO=snipeos-logo
+EOF
+rm -f /etc/os-release
+ln -sfn ../usr/lib/os-release /etc/os-release
+cp -f /usr/lib/os-release /usr/share/snipeos/os-release
+
+cat >/etc/lsb-release <<'EOF'
+DISTRIB_ID=SnipeOS32
+DISTRIB_RELEASE=12
+DISTRIB_CODENAME=bookworm
+DISTRIB_DESCRIPTION="SnipeOS32"
+EOF
+cp -f /etc/lsb-release /usr/share/snipeos/lsb-release
+
+printf 'SnipeOS32 \\n \\l\n' >/etc/issue
+printf 'SnipeOS32\n' >/etc/issue.net
+
+# ---------------------------------------------------------------------------
+# Plymouth
+# ---------------------------------------------------------------------------
+THEME=/usr/share/plymouth/themes/snipeos-logo/snipeos-logo.plymouth
+TEXT_THEME=/usr/share/plymouth/themes/snipeos-text/snipeos-text.plymouth
+if [ -f "$THEME" ] && command -v update-alternatives >/dev/null 2>&1; then
+  log 'setting Plymouth theme snipeos-logo'
+  update-alternatives --install \
+    /usr/share/plymouth/themes/default.plymouth \
+    default.plymouth \
+    "$THEME" \
+    150 || true
+  update-alternatives --set default.plymouth "$THEME" 2>/dev/null || true
+fi
+if [ -f "$TEXT_THEME" ] && command -v update-alternatives >/dev/null 2>&1; then
+  update-alternatives --install \
+    /usr/share/plymouth/themes/text.plymouth \
+    text.plymouth \
+    "$TEXT_THEME" \
+    150 || true
+  update-alternatives --set text.plymouth "$TEXT_THEME" 2>/dev/null || true
+fi
+
+# Explicit theme + fallback: the initramfs packs its own stock plymouthd.conf,
+# so plymouthd there falls back to plymouthd.defaults — pin BOTH to snipeos-logo
+# or the Debian ceratopsian theme renders instead of our rose.
+mkdir -p /etc/plymouth
+cat >/etc/plymouth/plymouthd.conf <<'EOF'
+[Daemon]
+Theme=snipeos-logo
+ShowDelay=0
+DeviceTimeout=8
+EOF
+if [ -f /usr/share/plymouth/plymouthd.defaults ]; then
+  sed -i 's/^Theme=.*/Theme=snipeos-logo/' /usr/share/plymouth/plymouthd.defaults || true
+fi
+
+# Debian's initramfs hook overwrites <ImageDir>/watermark.png for two-step
+# themes with desktop-base's logo-text-version-64.png ("debian 13" text).
+# Replace that file's content with the SnipeOS wordmark so the packed
+# watermark.png is ours.
+WORDMARK=/usr/share/snipeos/snipeos-logo-text-version-64.png
+DEBLOGO=/usr/share/desktop-base/debian-logos/logo-text-version-64.png
+if [ -f "$WORDMARK" ] && [ -f "$DEBLOGO" ]; then
+  cp -f "$WORDMARK" "$DEBLOGO" || true
+fi
+
+if command -v update-initramfs >/dev/null 2>&1; then
+  update-initramfs -u || true
+fi
+
+# ---------------------------------------------------------------------------
+# SDDM
+# ---------------------------------------------------------------------------
+if [ -f /usr/share/snipeos/sddm-snipeos.conf ]; then
+  mkdir -p /etc/sddm.conf.d
+  cp -f /usr/share/snipeos/sddm-snipeos.conf /etc/sddm.conf.d/snipeos.conf
+elif [ -f /etc/sddm.conf.d/snipeos.conf ]; then
+  true
+elif [ -d /usr/share/sddm/themes/snipeos ]; then
+  mkdir -p /etc/sddm.conf.d
+  printf '%s\n' '[Theme]' 'Current=snipeos' > /etc/sddm.conf.d/snipeos.conf
+fi
+if [ -d /usr/share/sddm/themes/snipeos ]; then
+  log 'SDDM theme snipeos present'
+fi
+
+# Hide Kodi session greeter entries
+mkdir -p /usr/local/share/xsessions /usr/local/share/wayland-sessions
+for f in /usr/share/xsessions/kodi*.desktop /usr/share/wayland-sessions/kodi*.desktop; do
+  [ -f "$f" ] || continue
+  base=$(basename "$f")
+  printf '%s\n' '[Desktop Entry]' 'Hidden=true' 'NoDisplay=true' \
+    >"/usr/local/share/xsessions/${base}" 2>/dev/null || true
+done
+
+# ---------------------------------------------------------------------------
+# Calamares
+# ---------------------------------------------------------------------------
+if [ -f /etc/calamares/settings.conf ] && [ -d /etc/calamares/branding/snipeos ]; then
+  log 'pointing Calamares at snipeos branding'
+  if grep -q '^branding:' /etc/calamares/settings.conf; then
+    sed -i 's/^branding:.*/branding: snipeos/' /etc/calamares/settings.conf || true
+  else
+    printf '\nbranding: snipeos\n' >> /etc/calamares/settings.conf
+  fi
+fi
+if [ -d /etc/calamares/modules ]; then
+  cat >/etc/calamares/modules/welcome.conf <<'EOF'
+---
+showSupportUrl:         true
+showKnownIssuesUrl:     true
+showReleaseNotesUrl:    true
+showDonateUrl:  https://snipeoffice.org/hub-donation/
+
+requirements:
+    requiredStorage:    8
+    requiredRam:        0.5
+    internetCheckUrl:   https://snipebrowser.com/os
+
+    check:
+        - storage
+        - ram
+        - power
+        - internet
+        - root
+    required:
+        - root
+        - storage
+        - ram
+
+geoip:
+    style:  "none"
+    url:    ""
+    selector: "CountryCode"
+EOF
+fi
+if [ -f /etc/calamares/branding/snipeos/branding.desc ]; then
+  sed -i \
+    -e 's|^[[:space:]]*productUrl:.*|    productUrl:          https://snipebrowser.com/os/|' \
+    -e 's|^[[:space:]]*supportUrl:.*|    supportUrl:          https://snipebrowser.com/os/|' \
+    -e 's|^[[:space:]]*knownIssuesUrl:.*|    knownIssuesUrl:      https://snipebrowser.com/os/troubleshooting.html|' \
+    -e 's|^[[:space:]]*releaseNotesUrl:.*|    releaseNotesUrl:     https://snipebrowser.com/os/|' \
+    /etc/calamares/branding/snipeos/branding.desc || true
+  # Versioned-name fields — write final values deterministically (pattern
+  # replaces once produced "SnipeOS32.04" via prefix-eating sed order).
+  sed -i \
+    -e 's|^[[:space:]]*versionedName:.*|    versionedName:       SnipeOS 13D i686|' \
+    -e 's|^[[:space:]]*shortVersionedName:.*|    shortVersionedName:  SnipeOS 13D i686|' \
+    -e 's|^[[:space:]]*version:.*|    version:             13D|' \
+    -e 's|^[[:space:]]*shortVersion:.*|    shortVersion:        13D|' \
+    /etc/calamares/branding/snipeos/branding.desc 2>/dev/null || true
+fi
+
+# ---------------------------------------------------------------------------
+# GRUB
+# ---------------------------------------------------------------------------
+if [ -f /usr/share/images/snipeos/grub-background.jpg ]; then
+  log 'GRUB background'
+  mkdir -p /etc/default/grub.d
+  if [ ! -f /etc/default/grub.d/50_snipeos.cfg ]; then
+    printf '%s\n' \
+      '# SnipeOS GRUB menu background' \
+      'GRUB_BACKGROUND="/usr/share/images/snipeos/grub-background.jpg"' \
+      > /etc/default/grub.d/50_snipeos.cfg
+  fi
+  if [ -f /etc/default/grub ]; then
+    if grep -q '^GRUB_DISTRIBUTOR=' /etc/default/grub 2>/dev/null; then
+      sed -i 's|^GRUB_DISTRIBUTOR=.*|GRUB_DISTRIBUTOR="SnipeOS32"|' /etc/default/grub || true
+    fi
+  fi
+  if command -v update-grub >/dev/null 2>&1; then
+    update-grub || true
+  fi
+fi
+
+# ---------------------------------------------------------------------------
+# Wallpaper / LXQt
+# ---------------------------------------------------------------------------
+flatten_conf_path() {
+  _path="$1"
+  if [ -d "$_path" ] && [ ! -L "$_path" ]; then
+    log "flattening accidental directory at $_path"
+    rm -rf "$_path"
+  fi
+}
+
+WALLPAPER=/usr/share/backgrounds/snipeos/snipeos-default-3840x2160.jpg
+[ -f "$WALLPAPER" ] || WALLPAPER=/usr/share/backgrounds/snipeos/snipeos-default-1920x1080.jpg
+PCMANFM_SNIPE=/etc/xdg/xdg-SnipeOS/pcmanfm-qt/lxqt/settings.conf
+if [ -f "$WALLPAPER" ]; then
+  log "wallpaper $WALLPAPER"
+  for dest in \
+    /etc/xdg/xdg-SnipeOS/pcmanfm-qt/lxqt/settings.conf \
+    /etc/xdg/pcmanfm-qt/lxqt/settings.conf \
+    /etc/xdg/xdg-Lubuntu/pcmanfm-qt/lxqt/settings.conf \
+    /etc/skel/.config/pcmanfm-qt/lxqt/settings.conf
+  do
+    mkdir -p "$(dirname "$dest")"
+    flatten_conf_path "$dest"
+    if [ -d "$PCMANFM_SNIPE" ] && [ ! -L "$PCMANFM_SNIPE" ]; then
+      flatten_conf_path "$PCMANFM_SNIPE"
+    fi
+    if [ -f "$PCMANFM_SNIPE" ] && [ "$dest" != "$PCMANFM_SNIPE" ] && [ ! -f "$dest" ]; then
+      cp -f "$PCMANFM_SNIPE" "$dest" || true
+    fi
+    if [ -f "$dest" ] && grep -q '^Wallpaper=' "$dest" 2>/dev/null; then
+      sed -i "s|^Wallpaper=.*|Wallpaper=$WALLPAPER|" "$dest" || true
+      sed -i "s|^LastWallpaper=.*|LastWallpaper=$WALLPAPER|" "$dest" || true
+    elif [ ! -f "$dest" ]; then
+      printf '%s\n' '[Desktop]' "Wallpaper=$WALLPAPER" 'WallpaperMode=zoom' "LastWallpaper=$WALLPAPER" >"$dest" || true
+    fi
+  done
+fi
+
+# ---------------------------------------------------------------------------
+# Icons / panel
+# ---------------------------------------------------------------------------
+# Flatten logo if dh_install left a directory named *.png
+for logo in \
+  /usr/share/pixmaps/snipeos-logo.png \
+  /usr/share/icons/hicolor/48x48/apps/snipeos-logo.png \
+  /usr/share/icons/hicolor/256x256/apps/snipeos-logo.png
+do
+  if [ -d "$logo" ] && [ ! -L "$logo" ]; then
+    log "flattening logo path $logo"
+    rm -rf "$logo"
+  fi
+done
+
+LOGO48=/usr/share/icons/hicolor/48x48/apps/snipeos-logo.png
+LOGO256=/usr/share/icons/hicolor/256x256/apps/snipeos-logo.png
+if [ -f "$LOGO48" ]; then
+  log 'propagating menu / distributor logos'
+  for sz in 16 22 24 32 48 64 128 256; do
+    src="/usr/share/icons/hicolor/${sz}x${sz}/apps/snipeos-logo.png"
+    [ -f "$src" ] || continue
+    for name in start-here start-here-lubuntu distributor-logo debian debian-logo snipeos-logo; do
+      mkdir -p "/usr/share/icons/hicolor/${sz}x${sz}/places"
+      mkdir -p "/usr/share/icons/hicolor/${sz}x${sz}/apps"
+      cp -f "$src" "/usr/share/icons/hicolor/${sz}x${sz}/places/${name}.png" 2>/dev/null || true
+      cp -f "$src" "/usr/share/icons/hicolor/${sz}x${sz}/apps/${name}.png" 2>/dev/null || true
+    done
+  done
+  mkdir -p /usr/share/pixmaps
+  if [ -f "$LOGO256" ]; then
+    cp -f "$LOGO256" /usr/share/pixmaps/snipeos-logo.png
+  else
+    cp -f "$LOGO48" /usr/share/pixmaps/snipeos-logo.png
+  fi
+  cp -f "$LOGO48" /usr/share/pixmaps/start-here.png
+  cp -f "$LOGO48" /usr/share/pixmaps/distributor-logo.png
+fi
+
+if [ -d /usr/share/icons/Papirus ]; then
+  for sz in 16 22 24 32 48 64; do
+    svg="/usr/share/snipeos/icons/snipeos-logo-${sz}.svg"
+    png="/usr/share/icons/hicolor/${sz}x${sz}/apps/snipeos-logo.png"
+    src=""
+    if [ -f "$svg" ]; then
+      src="$svg"
+    elif [ -f "$png" ]; then
+      src="$png"
+    else
+      continue
+    fi
+    for sub in places apps; do
+      d="/usr/share/icons/Papirus/${sz}x${sz}/${sub}"
+      [ -d "$d" ] || continue
+      case "$src" in
+        *.svg)
+          cp -f "$src" "${d}/start-here.svg" 2>/dev/null || true
+          cp -f "$src" "${d}/distributor-logo.svg" 2>/dev/null || true
+          ;;
+        *.png)
+          cp -f "$src" "${d}/start-here.png" 2>/dev/null || true
+          cp -f "$src" "${d}/distributor-logo.png" 2>/dev/null || true
+          ;;
+      esac
+    done
+  done
+fi
+
+PANEL_ICON=/usr/share/pixmaps/snipeos-logo.png
+if [ -f "$PANEL_ICON" ]; then
+  for panel in \
+    /etc/xdg/lxqt/panel.conf \
+    /etc/xdg/xdg-Lubuntu/lxqt/panel.conf \
+    /etc/xdg/xdg-SnipeOS/lxqt/panel.conf
+  do
+    [ -f "$panel" ] || continue
+    if grep -q '^\[fancymenu\]\|^\[mainmenu\]' "$panel" 2>/dev/null; then
+      if grep -q '^icon=' "$panel" 2>/dev/null; then
+        sed -i "s|^icon=.*|icon=$PANEL_ICON|" "$panel" || true
+      else
+        sed -i "/^\[fancymenu\]/a icon=$PANEL_ICON" "$panel" 2>/dev/null || true
+        sed -i "/^\[mainmenu\]/a icon=$PANEL_ICON" "$panel" 2>/dev/null || true
+      fi
+      sed -i 's|^ownIcon=.*|ownIcon=true|' "$panel" 2>/dev/null || true
+    fi
+  done
+fi
+
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+  gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true
+  gtk-update-icon-cache -f /usr/share/icons/Papirus 2>/dev/null || true
+fi
+
+# ---------------------------------------------------------------------------
+# Beginner MIME defaults (13D parity)
+# ---------------------------------------------------------------------------
+log 'writing beginner mimeapps.list'
+mkdir -p /etc/xdg
+PDF_DESKTOP=snipe-browser.desktop
+if [ ! -f /usr/share/applications/snipe-browser.desktop ]; then
+  # Trixie i386 dropped the qpdfview binary — xpdf is the interim viewer.
+  PDF_DESKTOP=xpdf.desktop
+  [ -f /usr/share/applications/xpdf.desktop ] || PDF_DESKTOP=qpdfview.desktop
+fi
+
+# Prefer the curated live-overlay mimeapps.list when staged — it carries the
+# same patch used on the Chromebook/13D builds (keeps GIMP/Craft apps from
+# stealing pdf/image/office associations).
+[ -f /etc/xdg/mimeapps.list ] || cat >/etc/xdg/mimeapps.list <<EOF
+[Default Applications]
+text/html=snipe-browser.desktop
+x-scheme-handler/http=snipe-browser.desktop
+x-scheme-handler/https=snipe-browser.desktop
+x-scheme-handler/about=snipe-browser.desktop
+x-scheme-handler/unknown=snipe-browser.desktop
+application/xhtml+xml=snipe-browser.desktop
+application/vnd.oasis.opendocument.text=snipe-writer.desktop
+application/vnd.oasis.opendocument.text-template=snipe-writer.desktop
+application/vnd.oasis.opendocument.spreadsheet=snipe-calc.desktop
+application/vnd.oasis.opendocument.spreadsheet-template=snipe-calc.desktop
+application/vnd.oasis.opendocument.presentation=snipe-impress.desktop
+application/vnd.oasis.opendocument.presentation-template=snipe-impress.desktop
+application/vnd.oasis.opendocument.graphics=snipe-draw.desktop
+application/vnd.oasis.opendocument.formula=snipe-math.desktop
+application/vnd.oasis.opendocument.base=snipe-base.desktop
+application/msword=snipe-writer.desktop
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=snipe-writer.desktop
+application/vnd.ms-excel=snipe-calc.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=snipe-calc.desktop
+text/csv=snipe-calc.desktop
+application/vnd.ms-powerpoint=snipe-impress.desktop
+application/vnd.openxmlformats-officedocument.presentationml.presentation=snipe-impress.desktop
+application/pdf=${PDF_DESKTOP}
+application/x-pdf=${PDF_DESKTOP}
+text/plain=featherpad.desktop
+text/markdown=featherpad.desktop
+image/jpeg=lximage-qt.desktop
+image/jpg=lximage-qt.desktop
+image/png=lximage-qt.desktop
+image/gif=lximage-qt.desktop
+image/bmp=lximage-qt.desktop
+image/webp=lximage-qt.desktop
+image/tiff=lximage-qt.desktop
+video/mp4=vlc.desktop
+video/x-matroska=vlc.desktop
+video/webm=vlc.desktop
+audio/mpeg=vlc.desktop
+audio/x-wav=vlc.desktop
+audio/flac=vlc.desktop
+application/postscript=${PDF_DESKTOP}
+
+[Added Associations]
+text/html=snipe-browser.desktop;
+application/pdf=${PDF_DESKTOP};xpdf.desktop;
+image/jpeg=lximage-qt.desktop;
+video/mp4=vlc.desktop;
+text/plain=featherpad.desktop;
+
+[Removed Associations]
+application/pdf=gimp.desktop;org.gimp.GIMP.desktop;
+image/jpeg=gimp.desktop;org.gimp.GIMP.desktop;
+image/png=gimp.desktop;org.gimp.GIMP.desktop;
+text/plain=krita.desktop;org.kde.krita.desktop;
+EOF
+
+for xdgdir in \
+  /etc/xdg/xdg-Lubuntu \
+  /etc/xdg/xdg-SnipeOS \
+  /etc/xdg/xdg-lubuntu \
+  /etc/xdg/lubuntu
+do
+  mkdir -p "$xdgdir"
+  cp -f /etc/xdg/mimeapps.list "$xdgdir/mimeapps.list" 2>/dev/null || true
+done
+
+if [ -d /etc/skel ]; then
+  mkdir -p /etc/skel/.config
+  cp -f /etc/xdg/mimeapps.list /etc/skel/.config/mimeapps.list 2>/dev/null || true
+fi
+
+# Browser "not default" policy when Snipe Browser paths exist
+POLICY_JSON='{"DefaultBrowserSettingEnabled": false}'
+for policydir in \
+  /etc/snipe-browser/policies/managed \
+  /etc/snipe/policies/managed \
+  /etc/chromium/policies/managed \
+  /etc/chromium-browser/policies/managed
+do
+  mkdir -p "$policydir"
+  printf '%s\n' "$POLICY_JSON" >"$policydir/snipeos-default-browser.json"
+done
+
+BROWSER_BIN=""
+for cand in /usr/bin/snipe-browser /usr/bin/snipe; do
+  if [ -x "$cand" ]; then
+    BROWSER_BIN="$cand"
+    break
+  fi
+done
+if [ -n "$BROWSER_BIN" ] && command -v update-alternatives >/dev/null 2>&1; then
+  update-alternatives --install /usr/bin/x-www-browser x-www-browser "$BROWSER_BIN" 200 || true
+  update-alternatives --set x-www-browser "$BROWSER_BIN" 2>/dev/null || true
+fi
+
+# Trixie defaults /tmp to a tmpfs — wrong trade for low-RAM 32-bit PCs.
+# Mask tmp.mount so /tmp lives on disk again.
+mkdir -p /etc/systemd/system
+ln -sfn /dev/null /etc/systemd/system/tmp.mount
+
+# ---- SnipeOS identity (os-release) — public name: SnipeOS 13D i686 ----
+cat > /etc/os-release <<'EOSR'
+NAME="SnipeOS"
+PRETTY_NAME="SnipeOS 13D i686"
+ID=snipeos
+ID_LIKE=debian
+VERSION="13 (trixie)"
+VERSION_ID="13"
+VERSION_CODENAME=trixie
+HOME_URL="https://snipebrowser.com/os"
+SUPPORT_URL="https://snipebrowser.com/os"
+EOSR
+
+# ---- LXQt: light theme + dark icons + Snipe-logo start button ----
+# Written into the xdg-SnipeOS overlay (SnipeOS's XDG_CONFIG_DIRS entry),
+# cloned from Debian's stock configs then patched, so layout stays sane.
+mkdir -p /etc/xdg/xdg-SnipeOS/lxqt
+if [ -f /etc/xdg/lxqt/lxqt.conf ]; then
+  cp -f /etc/xdg/lxqt/lxqt.conf /etc/xdg/xdg-SnipeOS/lxqt/lxqt.conf
+else
+  printf '[General]\n__userfile__=true\n' > /etc/xdg/xdg-SnipeOS/lxqt/lxqt.conf
+fi
+sed -i '/^\[General\]/,/^\[/{ /^theme=/d; /^icon_theme=/d }' /etc/xdg/xdg-SnipeOS/lxqt/lxqt.conf
+sed -i 's|^\[General\]|[General]\nicon_theme=Adwaita\ntheme=light|' /etc/xdg/xdg-SnipeOS/lxqt/lxqt.conf
+
+if [ -f /etc/xdg/lxqt/panel.conf ]; then
+  cp -f /etc/xdg/lxqt/panel.conf /etc/xdg/xdg-SnipeOS/lxqt/panel.conf
+else
+  printf '[mainmenu]\n' > /etc/xdg/xdg-SnipeOS/lxqt/panel.conf
+fi
+sed -i '/^\[mainmenu\]/,/^\[/{ /^icon=/d }' /etc/xdg/xdg-SnipeOS/lxqt/panel.conf
+sed -i 's|^\[mainmenu\]|[mainmenu]\nicon=/usr/share/snipeos/icons/snipeos-logo-32.svg|' /etc/xdg/xdg-SnipeOS/lxqt/panel.conf
+
+# Same fixes on the REAL XDG files — the xdg-SnipeOS overlay isn't on
+# XDG_CONFIG_DIRS in this image, so patching it alone does nothing.
+for f in /etc/xdg/lxqt/lxqt.conf /etc/xdg/xdg-SnipeOS/lxqt/lxqt.conf; do
+  [ -f "$f" ] || continue
+  sed -i '/^\[General\]/,/^\[/{ /^theme=/d; /^icon_theme=/d }' "$f"
+  sed -i 's|^\[General\]|[General]\nicon_theme=Papirus\nicon_follow_color_scheme=true\ntheme=light|' "$f"
+  # Palette colorize is THE fix for the invisible tray icons — Papirus ships
+  # symbolic audio-volume-*.svg with baked #dfdfdf in BOTH variants, so theme
+  # swaps alone can't fix light-on-light (same fix as Willow build 0.1.8).
+  sed -i 's|^icon_follow_color_scheme=false|icon_follow_color_scheme=true|' "$f"
+  # Palette source for the recolor: Fusion's text resolves light on the light
+  # theme -> symbolic tray icons tint panel-grey (invisible). Windows style
+  # yields the classic dark-text palette — same recipe as Willow 0.1.8.
+  sed -i 's|^style=Fusion|style=Windows|' "$f"
+done
+for f in /etc/xdg/lxqt/panel.conf /etc/xdg/xdg-SnipeOS/lxqt/panel.conf; do
+  [ -f "$f" ] || continue
+  sed -i '/^\[mainmenu\]/,/^\[/{ /^icon=/d }' "$f"
+  sed -i 's|^\[mainmenu\]|[mainmenu]\nicon=/usr/share/snipeos/icons/snipeos-logo-32.svg|' "$f"
+  # SnipeOffice in the LEFT quicklaunch only ([quicklaunch], not the
+  # far-right [quicklaunch2] — appending to apps\size= unscoped landed it
+  # right of the clock on the last build).
+  if ! grep -q artcraft-launcher "$f"; then
+    awk -v app="/usr/share/applications/snipeoffice.desktop" -v app2=/usr/share/applications/ai.storyteller.artcraft-launcher.desktop '
+      /^\[quicklaunch\]$/ { inq=1; }
+      /^\[/ && $0 != "[quicklaunch]" { inq=0 }
+      inq && /^apps\\size=/ {
+        n=$0; gsub(/[^0-9]/,"",n);
+        print "apps\\size=" n+2;
+        print "apps\\" n+1 "\\desktop=" app;
+        print "apps\\" n+2 "\\desktop=" app2;
+        next
+      }
+      { print }
+    ' "$f" > "$f.new" && mv "$f.new" "$f"
+  fi
+done
+
+# Installer desktop entry → "Install SnipeOS" + snipe logo
+for d in /usr/share/applications/install-debian.desktop /usr/share/applications/*install*.desktop; do
+  [ -f "$d" ] || continue
+  sed -i 's|^Name=.*|Name=Install SnipeOS|; s|^Icon=.*|Icon=/usr/share/snipeos/icons/snipeos-logo-32.svg|' "$d"
+done
+
+# SDDM (not lightdm) — use the SnipeOS theme
+mkdir -p /etc/sddm.conf.d
+printf '[Theme]\nCurrent=snipeos\n' > /etc/sddm.conf.d/snipeos.conf
+chmod +x /usr/bin/snipeos-updater 2>/dev/null || true
+
+# Pin the update channel — PRETTY_NAME says "SnipeOS 13D i686" which would
+# otherwise misdetect as the 13D/amd64 channel; i386 lives on channel 32.
+mkdir -p /var/lib/snipeos
+printf 'CHANNEL=32\n' > /var/lib/snipeos/updater.conf
+
+# Force panel iconTheme=Papirus (same as Willow fix) — ensures the panel
+# renders icon-theme icons, not stale Papirus-Dark or missing-name blanks.
+for f in /etc/xdg/lxqt/panel.conf /usr/share/lxqt/panel.conf; do
+  [ -f "$f" ] || continue
+  if grep -q '^iconTheme=' "$f"; then
+    sed -i 's|^iconTheme=.*|iconTheme=Papirus|' "$f"
+  else
+    sed -i '1a iconTheme=Papirus' "$f"
+  fi
+done
+
+# Light theme VolumePopup styles the slider white-on-white — append the
+# contrast rules proven on Willow (idempotent).
+LIGHT_QSS=/usr/share/lxqt/themes/light/lxqt-panel.qss
+if [ -f "$LIGHT_QSS" ] && ! grep -q 'SnipeOS volume contrast' "$LIGHT_QSS"; then
+  cat >>"$LIGHT_QSS" <<'EOF'
+
+/* SnipeOS volume contrast — symbolic tray icons need palette colorize; slider needs explicit colors */
+VolumePopup {
+  color: #202020;
+  background: #f0f0f0;
+}
+VolumePopup QLabel {
+  color: #202020;
+}
+VolumePopup QSlider::groove:vertical {
+  background: #8a8a8a;
+  width: 8px;
+  border-radius: 3px;
+}
+VolumePopup QSlider::handle:vertical {
+  background: #303030;
+  border: 1px solid #101010;
+  height: 16px;
+  margin: 0 -5px;
+  border-radius: 4px;
+}
+VolumePopup QSlider::add-page:vertical {
+  background: #cfcfcf;
+  border-radius: 3px;
+}
+VolumePopup QSlider::sub-page:vertical {
+  background: #4a90d9;
+  border-radius: 3px;
+}
+VolumePopup QPushButton {
+  color: #202020;
+}
+EOF
+fi
+
+# Tray icons: lxqt-panel widgets request status-context names (audio-volume-*,
+# battery-*, network-*) that Papirus ships only under actions/, and hicolor's
+# status dirs are empty -> blank invisible icons. Populate hicolor/status with
+# Papirus's dark variants so lookups always resolve on the light panel.
+for sz in 16x16 22x22 24x24 32x32 48x48 scalable; do
+  for ctx in status actions panel apps symbolic/status symbolic/actions; do
+    for src in /usr/share/icons/Papirus/"$sz"/"$ctx"/audio-volume-* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/battery-* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/network-* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/nm-* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/notification* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/dialog-* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/lxqt-* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/blueman-* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/system-shutdown* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/lxqt-powermanagement* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/bell* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/indicator-* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/message* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/mail-* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/do-not-disturb* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/preferences-* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/emblem-* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/org.xfce.notification* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/cs-notifications* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/mate-notification* \
+               /usr/share/icons/Papirus/"$sz"/"$ctx"/applet-notification*; do
+      [ -f "$src" ] || continue
+      base=$(basename "$src")
+      dest="/usr/share/icons/hicolor/$sz/status/$base"
+      [ -e "$dest" ] || { mkdir -p "$(dirname "$dest")"; cp -n "$src" "$dest"; }
+      # SNI hosts request plain names (nm-signal-100) while Papirus only
+      # ships -symbolic variants — also write the stripped-name copy.
+      case "$base" in
+        *-symbolic.*)
+          plain="/usr/share/icons/hicolor/$sz/status/${base%%-symbolic.*}.${base##*.}"
+          [ -e "$plain" ] || cp -n "$src" "$plain"
+          ;;
+      esac
+    done
+  done
+done
+update-icon-caches /usr/share/icons/hicolor 2>/dev/null || true
+
+# Decisive fix for grey-on-grey tray glyphs (diag evidence: nm-tray sends
+# IconName=network-wired, lxqt-notificationd sends IconName=notifications —
+# THEME LOOKUPS, not pixmaps). The resolving files are Papirus panel-context
+# SVGs baked #dfdfdf — made for DARK panels. Our panel is light, so recolor
+# every light-grey tone to dark ink across the panel/status/symbolic
+# contexts. panel/ only feeds panels+trays; safe to darken wholesale.
+for dir in /usr/share/icons/Papirus/*/panel \
+           /usr/share/icons/Papirus/*/status \
+           /usr/share/icons/Papirus/symbolic \
+           /usr/share/icons/Papirus-Light/*/panel \
+           /usr/share/icons/Papirus-Light/*/status \
+           /usr/share/icons/hicolor/*/status; do
+  [ -d "$dir" ] || continue
+  find "$dir" -name '*.svg' -print0 | xargs -0 sed -i \
+    -e 's/#dfdfdf/#303030/gI' \
+    -e 's/#d3dae3/#303030/gI' \
+    -e 's/#e8e8e8/#303030/gI' 2>/dev/null || true
+done
+# The exact IconNames the live SNI hosts request (from tray-icons.sh dumps):
+# ensure a dark file exists under EVERY variant name per size, in both the
+# Papirus panel context AND hicolor status fallback.
+for sz in 16x16 22x22 24x24 32x32 48x48; do
+  for ctx in /usr/share/icons/Papirus/"$sz"/panel /usr/share/icons/hicolor/"$sz"/status; do
+    [ -d "$ctx" ] || mkdir -p "$ctx"
+    # network: nm-tray wants network-wired* — synthesize from Papirus's nm-*
+    for name in network-wired network-wired-offline network-wired-disconnected \
+                network-wired-acquiring network-wired-no-route; do
+      [ -e "$ctx/$name.svg" ] && continue
+      src=$(ls /usr/share/icons/Papirus/"$sz"/panel/nm-*.svg 2>/dev/null | head -1)
+      [ -n "$src" ] || src=$(ls /usr/share/icons/Papirus/"$sz"/devices/network-*.svg 2>/dev/null | head -1)
+      [ -n "$src" ] || src=$(ls /usr/share/icons/HighContrast/"$sz"/status/network-wired*.png 2>/dev/null | head -1)
+      [ -n "$src" ] && cp -n "$src" "$ctx/$name.${src##*.}"
+    done
+    # notifications bell — if Papirus panel/notifications.svg is missing,
+    # synthesize from any notification/bell glyph we populated
+    for name in notifications notification notification-new; do
+      [ -e "$ctx/$name.svg" ] && continue
+      src=$(ls /usr/share/icons/Papirus/"$sz"/panel/*notif*.svg /usr/share/icons/Papirus/"$sz"/status/*notif*.svg 2>/dev/null | head -1)
+      [ -n "$src" ] || src=$(ls /usr/share/icons/hicolor/"$sz"/status/*notif*.svg 2>/dev/null | head -1)
+      [ -n "$src" ] && cp -n "$src" "$ctx/$name.svg"
+    done
+  done
+done
+# Re-run the recolor over anything we just synthesized (cp -n copied baked greys)
+for dir in /usr/share/icons/Papirus/*/panel /usr/share/icons/hicolor/*/status; do
+  [ -d "$dir" ] || continue
+  find "$dir" -name '*.svg' -print0 | xargs -0 sed -i \
+    -e 's/#dfdfdf/#303030/gI' -e 's/#d3dae3/#303030/gI' -e 's/#e8e8e8/#303030/gI' 2>/dev/null || true
+done
+update-icon-caches /usr/share/icons/hicolor /usr/share/icons/Papirus 2>/dev/null || true
+
+# Enable the SnipeOS app-channel apt source on the image — kept .disabled
+# during the build so a missing/unpublished endpoint can't fail hook apt runs.
+if [ -f /etc/apt/sources.list.d/snipeos-craft.list.disabled ]; then
+  mv /etc/apt/sources.list.d/snipeos-craft.list.disabled /etc/apt/sources.list.d/snipeos-craft.list
+fi
+
+log 'SnipeOS32 branding apply complete'
+true

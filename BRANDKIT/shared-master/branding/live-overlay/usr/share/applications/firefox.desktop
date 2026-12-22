@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Firefox Web Browser
+NoDisplay=true
+Hidden=true
+Exec=true
+Icon=firefox

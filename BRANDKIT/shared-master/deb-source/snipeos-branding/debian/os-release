@@ -1,0 +1,13 @@
+PRETTY_NAME="SnipeOS 26 Service Pack 1"
+NAME="SnipeOS"
+VERSION_ID="26.04"
+VERSION="26.04 Service Pack 1"
+VERSION_CODENAME=resolute
+ID=snipeos
+ID_LIKE="ubuntu debian"
+HOME_URL="https://snipebrowser.com/os"
+SUPPORT_URL="https://snipebrowser.com/os"
+BUG_REPORT_URL="https://snipebrowser.com/os"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=snipeos-logo

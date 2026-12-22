@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+# Trelby vendor deb ships modules under python3.12 only; Resolute may be 3.13+.
+import sys
+from pathlib import Path
+
+for candidate in (
+    "/usr/lib/python3.12/dist-packages",
+    "/usr/lib/python3/dist-packages",
+):
+    if Path(candidate, "trelby").is_dir():
+        sys.path.insert(0, candidate)
+        break
+
+from trelby import trelby  # noqa: E402
+
+sys.exit(trelby.main())

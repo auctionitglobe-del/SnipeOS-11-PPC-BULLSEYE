@@ -1,0 +1,95 @@
+#!/bin/bash
+# Calamares install unpack for SnipeOS layered squashfs.
+#
+# Overlay deltas contain whiteout chardevs that plain rsync cannot apply.
+# Mount a RO overlay (skip live), rsync the merged view into ${ROOT}.
+set -euo pipefail
+
+ROOT="${1:-}"
+if [[ -z "${ROOT}" || ! -d "${ROOT}" ]]; then
+  echo "snipeos-calamares-unpack: missing target root '${ROOT}'" >&2
+  exit 1
+fi
+
+TIP_NAME="${SNIPEOS_INSTALL_TIP:-minimal.standard.live.snipeos.runtime.brandfix}"
+CASPER="${SNIPEOS_CASPER:-/cdrom/casper}"
+BASE=/run/snipeos-install
+MERGED="${BASE}/merged"
+
+cleanup() {
+  umount "${MERGED}" 2>/dev/null || true
+  if [[ -d "${BASE}/loop" ]]; then
+    for d in "${BASE}/loop"/*; do
+      [[ -d "${d}" ]] || continue
+      umount "${d}" 2>/dev/null || true
+    done
+  fi
+  rm -rf "${BASE}"
+}
+trap cleanup EXIT
+
+rm -rf "${BASE}"
+mkdir -p "${MERGED}" "${BASE}/loop"
+
+names=()
+name="${TIP_NAME}"
+while :; do
+  names+=("${name}")
+  parent="${name%.*}"
+  if [[ "${parent}" == "${name}" ]]; then
+    break
+  fi
+  name="${parent}"
+done
+
+install_names=()
+for n in "${names[@]}"; do
+  # Skip live: installer-only; whiteouts dracut needed on installed system.
+  if [[ "${n}" == "minimal.standard.live" ]]; then
+    continue
+  fi
+  install_names+=("${n}")
+done
+
+if [[ ${#install_names[@]} -lt 2 ]]; then
+  echo "snipeos-calamares-unpack: refused empty/short layer list" >&2
+  exit 1
+fi
+
+lower=""
+for n in "${install_names[@]}"; do
+  sq="${n}.squashfs"
+  mnt="/${sq}"
+  if ! findmnt -n "${mnt}" >/dev/null 2>&1; then
+    src="${CASPER}/${sq}"
+    if [[ ! -f "${src}" ]]; then
+      echo "snipeos-calamares-unpack: missing ${src}" >&2
+      exit 1
+    fi
+    mnt="${BASE}/loop/${sq}"
+    mkdir -p "${mnt}"
+    mount -o loop,ro "${src}" "${mnt}"
+  fi
+  if [[ -n "${lower}" ]]; then
+    lower="${lower}:${mnt}"
+  else
+    lower="${mnt}"
+  fi
+done
+
+echo "snipeos-calamares-unpack: lowerdir=${lower}"
+mount -t overlay overlay -o "lowerdir=${lower}" "${MERGED}"
+
+wo="$(find "${MERGED}" -type c 2>/dev/null | while read -r f; do
+  stat -c '%t %T' "${f}" 2>/dev/null
+done | grep -c '^0 0$' || true)"
+echo "snipeos-calamares-unpack: whiteouts in merged=${wo}"
+
+echo "snipeos-calamares-unpack: rsync → ${ROOT}"
+rsync -aHAXSr --info=progress2 --filter='-x trusted.overlay.*' \
+  "${MERGED}/" "${ROOT}/"
+
+# Match Calamares unpackfs post-step: squashfs often leaves / as 0777
+chmod 755 "${ROOT}" || true
+
+echo "snipeos-calamares-unpack: done"

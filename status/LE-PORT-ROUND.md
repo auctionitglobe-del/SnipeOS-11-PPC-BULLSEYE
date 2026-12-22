@@ -16,5 +16,6 @@
 
 ## Snipe-branded
 See `docs/SNIPE-BRANDED-GAP.md`.
+- **snipeos-branding** — Architecture:all from ported SnipeBrandKit (`0.2.2+snipeos11ppc1`).
 
-FINAL-GAP remaining: **85**
+FINAL-GAP remaining: **84**

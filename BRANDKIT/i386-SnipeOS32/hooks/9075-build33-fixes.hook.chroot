@@ -1,0 +1,46 @@
+#!/bin/sh
+# build33 recovered patches (lost in the 2026-11-10 chroot-gutting cascade):
+#  1. screensaver/locker must not run during the installer — neutralize the
+#     xscreensaver autostart so nothing can blank/lock mid-install
+#  2. grub offline install — patch the calamares bootloader-config helper so
+#     the UEFI branch falls back to vendored debs when apt has no network
+#  3. BUILD_ID stamp — fastfetch shows the build timestamp via os-release
+#     (config at /etc/xdg/fastfetch/config.jsonc formats "{pretty-name} — built {build-id}")
+set -e
+
+# 1. screensaver neutralization — LIVE SESSION ONLY.
+# Renaming the autostart file disabled the daemon on the INSTALLED system too
+# (same squashfs) -> xdg-screensaver "lock" then fails with
+# "Failed to run XDG-Screensaver 'lock'". Instead, keep the autostart entry
+# but make it self-skip when the live-boot medium is mounted
+# (/run/live/medium exists only in the live/installer session).
+XS=/etc/xdg/autostart/lxqt-xscreensaver-autostart.desktop
+# restore the file if a previous build left it renamed to .disabled
+if [ ! -f "$XS" ] && [ -f "${XS}.disabled" ]; then
+    mv "${XS}.disabled" "$XS"
+    echo "==> xscreensaver autostart file restored from .disabled"
+fi
+if [ -f "$XS" ] && ! grep -q 'run/live/medium' "$XS"; then
+    sed -i 's|^Exec=\(.*\)|Exec=/bin/sh -c "test -d /run/live/medium \|\| exec \1"|' "$XS"
+    echo "==> xscreensaver autostart scoped to installed sessions only"
+fi
+
+# 2. calamares helper offline fallback for grub-efi
+HELPER=/usr/share/calamares/helpers/calamares-bootloader-config
+if [ -f "$HELPER" ] && ! grep -q "vendor/grub-efi" "$HELPER"; then
+    sed -i 's|^\(\s*\)DEBIAN_FRONTEND=noninteractive chroot \$CHROOT apt-get -y install grub-efi\s*$|\1DEBIAN_FRONTEND=noninteractive chroot $CHROOT apt-get -y install grub-efi \|\| chroot $CHROOT dpkg -i /usr/lib/snipeos/vendor/grub-efi/grub-efi-ia32_2*.deb /usr/lib/snipeos/vendor/grub-efi/grub-efi_2*.deb|' "$HELPER"
+    echo "==> calamares bootloader helper: offline grub-efi fallback patched"
+fi
+
+# 3. BUILD_ID stamp — date of tree build, UTC
+# NOTE: /etc/os-release is a symlink to ../usr/lib/os-release — sed -i would
+# break the link. Stamp the real file directly.
+OSREL=/usr/lib/os-release
+[ -e "$OSREL" ] || OSREL=/etc/os-release
+STAMP="$(date -u +'%Y-%m-%d %H:%M UTC')"
+if grep -q '^BUILD_ID=' "$OSREL" 2>/dev/null; then
+    sed -i "s|^BUILD_ID=.*|BUILD_ID=\"${STAMP}\"|" "$OSREL"
+else
+    echo "BUILD_ID=\"${STAMP}\"" >> "$OSREL"
+fi
+echo "==> BUILD_ID stamped: ${STAMP}"

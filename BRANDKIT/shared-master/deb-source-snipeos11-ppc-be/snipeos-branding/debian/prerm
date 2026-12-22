@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+THEME=/usr/share/plymouth/themes/snipeos-logo/snipeos-logo.plymouth
+
+if [ "$1" = "remove" ] || [ "$1" = "deconfigure" ]; then
+  update-alternatives --remove default.plymouth "$THEME" 2>/dev/null || true
+fi
+
+#DEBHELPER#

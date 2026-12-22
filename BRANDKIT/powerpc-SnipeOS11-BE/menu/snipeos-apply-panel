@@ -1,0 +1,131 @@
+#!/bin/sh
+# Force SnipeOS panel config (menu logo + quicklaunch pins) into the user home.
+#
+# IMPORTANT — tray stability:
+#   Do NOT kill lxqt-panel or tray clients from this script.
+#   Clock/volume are panel plugins; Wi‑Fi (nm-tray) and power
+#   (lxqt-powermanagement) are session/tray apps. Killing the panel
+#   orphans them; pkill+relaunch of powermanagement crash-loops LXQt
+#   ("Power Management crashed too many times"); launching qtpass
+#   pops "Generate GnuPG keypair" every login.
+#
+#   This script only writes ~/.config. Panel/tray keep running.
+#   Layout changes apply next login (or after a manual panel restart).
+#
+# NEVER start panel/tray processes as root (sudo branding / system-check).
+set -e
+
+SRC=/etc/xdg/lxqt/panel.conf
+[ -f "$SRC" ] || exit 0
+
+session_user() {
+  if [ -n "${SUDO_USER:-}" ] && [ "$SUDO_USER" != root ]; then
+    printf '%s\n' "$SUDO_USER"
+    return 0
+  fi
+  if command -v loginctl >/dev/null 2>&1; then
+    u="$(loginctl list-sessions --no-legend 2>/dev/null \
+      | awk '$3!="root" && $3!="" {print $3; exit}')"
+    if [ -n "$u" ] && id "$u" >/dev/null 2>&1; then
+      printf '%s\n' "$u"
+      return 0
+    fi
+  fi
+  for h in /home/*; do
+    [ -d "$h" ] || continue
+    u="$(basename "$h")"
+    id "$u" >/dev/null 2>&1 || continue
+    printf '%s\n' "$u"
+    return 0
+  done
+  return 1
+}
+
+apply_home_files() {
+  # $1 = target home directory  $2 = username (for chown)
+  _home="$1"
+  _user="$2"
+  [ -n "$_home" ] && [ -d "$_home" ] || return 0
+
+  mkdir -p "$_home/.config/lxqt"
+  cp -f "$SRC" "$_home/.config/lxqt/panel.conf"
+
+  LXQT_CONF=/etc/xdg/lxqt/lxqt.conf
+  if [ -f "$LXQT_CONF" ]; then
+    cp -f "$LXQT_CONF" "$_home/.config/lxqt/lxqt.conf"
+  fi
+
+  if ! grep -q '^\[General\]' "$_home/.config/lxqt/panel.conf" 2>/dev/null; then
+    printf '%s\n%s\n\n' '[General]' '__userfile__=true' \
+      | cat - "$_home/.config/lxqt/panel.conf" >"$_home/.config/lxqt/panel.conf.tmp"
+    mv "$_home/.config/lxqt/panel.conf.tmp" "$_home/.config/lxqt/panel.conf"
+  elif ! grep -q '__userfile__=true' "$_home/.config/lxqt/panel.conf" 2>/dev/null; then
+    sed -i '/^\[General\]/a __userfile__=true' "$_home/.config/lxqt/panel.conf" 2>/dev/null || true
+  fi
+
+  wall=/usr/share/backgrounds/snipeos/snipeos-default-3840x2160.jpg
+  if [ -f "$wall" ]; then
+    mkdir -p "$_home/.config/pcmanfm-qt/lxqt"
+    cat >"$_home/.config/pcmanfm-qt/lxqt/settings.conf" <<EOF
+[Behavior]
+QuickExec=true
+
+[Desktop]
+DesktopShortcuts=Home,Trash,Computer,Network
+WallpaperMode=zoom
+Wallpaper=$wall
+LastWallpaper=$wall
+PerScreenWallpaper=false
+EOF
+  fi
+
+  if [ ! -f /usr/share/applications/steam.desktop ] \
+     && [ -f /usr/share/applications/steam-installer.desktop ]; then
+    sed -i 's|steam\.desktop|steam-installer.desktop|g' "$_home/.config/lxqt/panel.conf" || true
+  fi
+
+  DESKTOP="$_home/Desktop"
+  mkdir -p "$DESKTOP"
+  rm -f "$DESKTOP/"*[Ii]nstall*[Dd]ebian* \
+        "$DESKTOP/debian-installer"* \
+        "$DESKTOP/"*firefox* 2>/dev/null || true
+  find "$DESKTOP" -maxdepth 1 -iname '*install*snipe*' -exec rm -f {} + 2>/dev/null || true
+  find "$DESKTOP" -maxdepth 1 -iname '*install*debian*' -exec rm -f {} + 2>/dev/null || true
+  ICON="$DESKTOP/Install SnipeOS.desktop"
+  if [ -f /usr/share/applications/install-snipeos.desktop ]; then
+    cp -f /usr/share/applications/install-snipeos.desktop "$ICON"
+    chmod a+x "$ICON" || true
+    if command -v gio >/dev/null 2>&1; then
+      sudo -u "$_user" gio set --type=string "$ICON" metadata::trusted true 2>/dev/null || true
+    fi
+    touch "$ICON" 2>/dev/null || true
+  fi
+
+  if id "$_user" >/dev/null 2>&1; then
+    chown -R "${_user}:${_user}" "$_home/.config/lxqt" \
+      "$_home/.config/pcmanfm-qt" "$DESKTOP" 2>/dev/null || true
+  fi
+}
+
+TARGET_USER="$(session_user 2>/dev/null || true)"
+if [ "$(id -u)" -eq 0 ]; then
+  if [ -n "$TARGET_USER" ]; then
+    THOME="$(getent passwd "$TARGET_USER" | cut -d: -f6)"
+    apply_home_files "$THOME" "$TARGET_USER"
+  elif [ -n "${HOME:-}" ] && [ "$HOME" != /root ]; then
+    apply_home_files "$HOME" "$(basename "$HOME")"
+  fi
+  if [ -d /etc/skel ]; then
+    mkdir -p /etc/skel/.config/lxqt
+    cp -f "$SRC" /etc/skel/.config/lxqt/panel.conf 2>/dev/null || true
+  fi
+  echo "snipeos-apply-panel: wrote panel config for ${TARGET_USER:-user}." >&2
+  echo "snipeos-apply-panel: log out and back in (or reboot) if the panel layout looks stale." >&2
+  exit 0
+fi
+
+# Session user path: write config only — leave panel and tray alone.
+[ -n "$HOME" ] || exit 0
+ME="$(id -un)"
+apply_home_files "$HOME" "$ME"
+exit 0

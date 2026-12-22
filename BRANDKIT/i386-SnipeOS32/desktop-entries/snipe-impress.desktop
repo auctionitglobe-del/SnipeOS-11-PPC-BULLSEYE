@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Snipe Impress
+GenericName=Presentation
+Comment=Create and edit presentations
+Exec=/usr/bin/snipeoffice --impress %U
+Icon=/opt/SnipeOffice/program/soffice.png
+Terminal=false
+StartupNotify=true
+Categories=Office;Presentation;
+MimeType=application/vnd.oasis.opendocument.presentation;application/vnd.oasis.opendocument.presentation-template;application/vnd.oasis.opendocument.presentation-flat-xml;application/vnd.sun.xml.impress;application/vnd.ms-powerpoint;application/vnd.ms-powerpoint.presentation.macroEnabled.12;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.openxmlformats-officedocument.presentationml.slideshow;application/vnd.openxmlformats-officedocument.presentationml.template;
+StartupWMClass=libreoffice-impress
+Keywords=Presentation;Impress;odp;ppt;pptx;

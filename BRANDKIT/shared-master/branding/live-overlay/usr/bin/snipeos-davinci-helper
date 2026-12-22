@@ -1,0 +1,40 @@
+#!/bin/sh
+# Seed common Linux deps for Blackmagic DaVinci Resolve, then open the download page.
+# Resolve itself is never redistributed on the ISO.
+set -e
+
+export DEBIAN_FRONTEND=noninteractive
+
+PKGS="
+  fakeroot
+  xorriso
+  libglu1-mesa
+  libnss3
+  libnspr4
+  libasound2t64
+  libasound2
+  libxcb-shape0
+  libxcb-xinerama0
+  libxcb-cursor0
+  libxkbcommon-x11-0
+  ocl-icd-libopencl1
+  mesa-opencl-icd
+  libapr1t64
+  libapr1
+  libaprutil1t64
+  libaprutil1
+  libxtst6
+"
+
+echo "SnipeOS: installing DaVinci Resolve helper dependencies..."
+for p in $PKGS; do
+  apt-get install -y --no-install-recommends "$p" 2>/dev/null || true
+done
+
+URL="https://www.blackmagicdesign.com/products/davinciresolve"
+echo "Opening $URL"
+if command -v xdg-open >/dev/null 2>&1; then
+  xdg-open "$URL" >/dev/null 2>&1 || true
+elif command -v sensible-browser >/dev/null 2>&1; then
+  sensible-browser "$URL" >/dev/null 2>&1 || true
+fi

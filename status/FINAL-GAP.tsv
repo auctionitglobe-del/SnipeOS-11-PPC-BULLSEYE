@@ -78,7 +78,6 @@ qml6-module-qtquick-nativestyle	6.8.2+dfsg-7	be-compile-gap	no BE binary on curr
 qml6-module-qtwebengine	6.8.2+dfsg-4	be-compile-gap	no BE binary on current Ports sid
 snipe-browser	140.0.7339.127-1	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 snipeoffice	1.0.0	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
-snipeos-branding	0.2.2	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 snipeos13d-desktop	0.2.5	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 steam-installer	1:1.0.0.83~ds-3	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index
 steam-libs	1:1.0.0.83~ds-3	never-in-bullseye-or-bpo	no amd64/all entry in bullseye day-1 index

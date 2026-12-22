@@ -1,0 +1,20 @@
+#!/bin/sh
+# PowerPC live/installed boot branding.
+# ppc64 uses Open Firmware: grub-ieee1275, petitboot, or yaboot.
+# There is no isolinux vesamenu and no grub-efi-amd64 on this product.
+set -e
+
+echo "==> SnipeOS 11 PPC BE bootloader branding (cwd=$(pwd))"
+echo "    skip isolinux / grub-efi-amd64 / shim (x86-only)"
+
+# If a GRUB IEEE1275 tree is present, point it at the shared splash art.
+for grubdir in boot/grub boot/grub2; do
+  if [ -d "$grubdir" ] && [ -f ../chroot/usr/share/images/snipeos/grub-background.jpg ]; then
+    cp -f ../chroot/usr/share/images/snipeos/grub-background.jpg "$grubdir/snipeos-background.jpg" || true
+    echo "    staged GRUB background in $grubdir"
+  fi
+done
+
+if [ -f splash.svg ]; then
+  echo "    splash.svg kept as master; Power firmware menus do not use vesamenu splash.png"
+fi

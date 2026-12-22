@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install DaVinci Resolve
+GenericName=DaVinci Resolve
+Comment=Install helper deps, then open Blackmagic’s DaVinci Resolve download (not redistributed on the ISO)
+Exec=snipeos-davinci-helper
+Icon=applications-multimedia
+Terminal=true
+StartupNotify=true
+Categories=AudioVideo;Video;Graphics;
+Keywords=davinci;resolve;video;edit;blackmagic;

@@ -1,0 +1,4 @@
+[Bootstrap]
+InstallMode=<installmode>
+ProductKey=SnipeOfficeCC 25.8
+UserInstallation=$SYSUSERCONFIG/snipeoffice

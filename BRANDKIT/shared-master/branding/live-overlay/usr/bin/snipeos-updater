@@ -1,0 +1,256 @@
+#!/bin/bash
+# SnipeOS Update — lightweight channel updater (SnipeOS workspace rewrite).
+#
+# Channels:
+#   26  — classic Lubuntu-based SnipeOS (amd64 / arm64)
+#   13D — Debian 13 Trixie (left as-is; ALWAYS_SCRIPT rolling updates)
+#   32  — SnipeOS32 Bookworm i386 (not classic-26 i386)
+#
+# Chromebook / SnipeBookOS: refused here (separate update path).
+set -euo pipefail
+
+SNIPEOS_UPDATE_BASE="${SNIPEOS_UPDATE_BASE:-https://snipebrowser.com/os}"
+SNIPEOS_CHANNEL_BASE="${SNIPEOS_CHANNEL_BASE:-${SNIPEOS_UPDATE_BASE}/channel}"
+STATE_DIR="/var/lib/snipeos"
+CONF="${STATE_DIR}/updater.conf"
+
+die() { echo "snipeos-updater: $*" >&2; exit 1; }
+
+need_root() {
+  if [ "$(id -u)" -ne 0 ]; then
+    if command -v pkexec >/dev/null 2>&1; then
+      exec pkexec env \
+        SNIPEOS_UPDATE_BASE="$SNIPEOS_UPDATE_BASE" \
+        SNIPEOS_CHANNEL_BASE="$SNIPEOS_CHANNEL_BASE" \
+        bash "$0" "$@"
+    fi
+    die "run as root (sudo) or via Update SnipeOS menu entry"
+  fi
+}
+
+detect_arch() {
+  if command -v dpkg >/dev/null 2>&1; then
+    dpkg --print-architecture
+    return
+  fi
+  case "$(uname -m)" in
+    x86_64|amd64) echo amd64 ;;
+    aarch64|arm64) echo arm64 ;;
+    i686|i386) echo i386 ;;
+    armv7*|armhf) echo armhf ;;
+    *) uname -m ;;
+  esac
+}
+
+# Print channel id: 26 | 13D | 32 — or die for unsupported spins.
+detect_channel() {
+  local pretty="" id="" codename="" arch
+  arch="$(detect_arch)"
+
+  if [ -f "$CONF" ]; then
+    local pinned
+    pinned="$(awk -F= '/^CHANNEL=/ { sub(/^CHANNEL=/,""); gsub(/\r/,""); print; exit }' "$CONF")"
+    case "$pinned" in
+      26|13D|32) echo "$pinned"; return ;;
+    esac
+  fi
+  if [ -f "${STATE_DIR}/service-pack" ]; then
+    local pinned
+    pinned="$(awk -F= '/^CHANNEL=/ { sub(/^CHANNEL=/,""); gsub(/\r/,""); print; exit }' "${STATE_DIR}/service-pack")"
+    case "$pinned" in
+      26|13D|32) echo "$pinned"; return ;;
+    esac
+  fi
+
+  if [ -r /etc/os-release ]; then
+    # shellcheck disable=SC1091
+    . /etc/os-release
+    pretty="${PRETTY_NAME:-}"
+    id="${ID:-}"
+    codename="${VERSION_CODENAME:-${UBUNTU_CODENAME:-}}"
+  fi
+
+  case "$pretty" in
+    *SnipeBook*|*Chromebook*|*chromebook*)
+      die "SnipeBookOS / Chromebook — use the Chromebook update path, not this updater"
+      ;;
+    *SnipeOS32*|*snipeos32*) echo 32; return ;;
+    *13D*|*13d*) echo 13D; return ;;
+  esac
+
+  case "$id" in
+    snipeos32) echo 32; return ;;
+    snipebookos|snipebook) die "SnipeBookOS — use the Chromebook update path, not this updater" ;;
+  esac
+
+  case "$codename" in
+    trixie) echo 13D; return ;;
+    bookworm)
+      if [ "$arch" = "i386" ]; then
+        echo 32
+        return
+      fi
+      die "Bookworm non-i386 is not a SnipeOS updater channel (got arch=${arch})"
+      ;;
+  esac
+
+  # Classic 26 is amd64 (arm64 manifest kept for published ARM classic if any).
+  if [ "$arch" = "i386" ]; then
+    die "i386 classic-26 does not exist — this looks like SnipeOS32; set CHANNEL=32 in ${CONF} or fix os-release"
+  fi
+
+  echo 26
+}
+
+# SP0 / SP1 / "Service Pack 1" → numeric 0/1
+sp_number() {
+  local raw="$1"
+  raw="${raw#Service Pack }"
+  raw="${raw#SERVICE PACK }"
+  raw="${raw#SP}"
+  raw="${raw#sp}"
+  case "$raw" in
+    ''|*[!0-9]*) echo 0 ;;
+    *) echo "$raw" ;;
+  esac
+}
+
+read_local_sp() {
+  local name=""
+  if [ -f "${STATE_DIR}/service-pack" ]; then
+    name="$(awk -F= '/^NAME=/ { sub(/^NAME=/,""); gsub(/\r/,""); print; exit }' "${STATE_DIR}/service-pack")"
+  fi
+  if [ -z "$name" ] && [ -f "$CONF" ]; then
+    name="$(awk -F= '/^SP=/ { sub(/^SP=/,""); gsub(/\r/,""); print; exit }' "$CONF")"
+  fi
+  if [ -z "$name" ]; then
+    echo SP0
+    return
+  fi
+  case "$name" in
+    SP*|sp*) printf '%s\n' "$name" | tr '[:lower:]' '[:upper:]' ;;
+    *) echo "SP$(sp_number "$name")" ;;
+  esac
+}
+
+fetch_manifest() {
+  local channel="$1" arch="$2"
+  local url="${SNIPEOS_CHANNEL_BASE}/${channel}/${arch}/manifest"
+  local tmp
+  tmp="$(mktemp /tmp/snipeos-manifest.XXXXXX)"
+  if ! curl -fsSL "$url" -o "$tmp"; then
+    rm -f "$tmp"
+    die "could not fetch manifest: $url (is this channel/arch published?)"
+  fi
+  sed -i 's/\r$//' "$tmp"
+  printf '%s\n' "$tmp"
+}
+
+manifest_get() {
+  local file="$1" key="$2"
+  awk -F= -v k="$key" '
+    $1 == k {
+      sub(/^[^=]*=/, "")
+      gsub(/\r/, "")
+      print
+      exit
+    }
+  ' "$file"
+}
+
+run_next_script() {
+  local script_name="$1"
+  local tmp rc=0
+  tmp="$(mktemp /tmp/snipeos-next.XXXXXX)"
+  chmod 700 "$tmp"
+  if curl -fsSL "${SNIPEOS_UPDATE_BASE}/${script_name}" -o "$tmp" 2>/dev/null; then
+    :
+  elif curl -fsSL "${SNIPEOS_UPDATE_BASE}/scripts/${script_name}" -o "$tmp" 2>/dev/null; then
+    :
+  else
+    rm -f "$tmp"
+    die "could not download ${script_name}"
+  fi
+  sed -i 's/\r$//' "$tmp"
+  chmod 700 "$tmp"
+  echo "==> Running ${script_name}"
+  set +e
+  bash "$tmp"
+  rc=$?
+  set -e
+  rm -f "$tmp"
+  return "$rc"
+}
+
+refresh_menu_name() {
+  local local_sp="$1" latest_sp="$2"
+  local desktop="/usr/share/applications/snipeos-update.desktop"
+  local label="Update SnipeOS"
+  local local_n latest_n
+  local_n="$(sp_number "$local_sp")"
+  latest_n="$(sp_number "$latest_sp")"
+  if [ "$latest_n" -gt "$local_n" ]; then
+    label="Update SnipeOS (${latest_sp} available)"
+  elif [ "$local_n" -gt 0 ]; then
+    label="Update SnipeOS (on ${local_sp})"
+  fi
+  if [ -f "$desktop" ] && grep -q '^Name=' "$desktop"; then
+    sed -i "s|^Name=.*|Name=${label}|" "$desktop"
+  fi
+}
+
+main() {
+  need_root "$@"
+
+  local channel arch local_sp manifest latest next_script always_script local_n latest_n
+  channel="$(detect_channel)"
+  arch="$(detect_arch)"
+  local_sp="$(read_local_sp)"
+
+  echo "==> SnipeOS updater"
+  echo "    channel=${channel}  arch=${arch}  local=${local_sp}"
+
+  # Classic 26 has no i386 product — refuse early even if a bad manifest exists.
+  if [ "$channel" = "26" ] && [ "$arch" = "i386" ]; then
+    die "channel 26 is not published for i386 (use SnipeOS32 / channel 32)"
+  fi
+
+  manifest="$(fetch_manifest "$channel" "$arch")"
+  trap 'rm -f "$manifest"' EXIT
+
+  latest="$(manifest_get "$manifest" LATEST_SP)"
+  next_script="$(manifest_get "$manifest" NEXT_SCRIPT)"
+  always_script="$(manifest_get "$manifest" ALWAYS_SCRIPT)"
+  [ -n "$latest" ] || die "manifest missing LATEST_SP"
+
+  local_n="$(sp_number "$local_sp")"
+  latest_n="$(sp_number "$latest")"
+
+  refresh_menu_name "$local_sp" "$latest"
+
+  if [ "$latest_n" -gt "$local_n" ]; then
+    [ -n "$next_script" ] || die "manifest missing NEXT_SCRIPT for upgrade to ${latest}"
+    echo "==> Update available: ${local_sp} → ${latest}"
+    echo "    script=${next_script}"
+    run_next_script "$next_script"
+  elif [ -n "$always_script" ]; then
+    echo "==> Running channel maintenance (${always_script})"
+    run_next_script "$always_script"
+  else
+    echo "==> Up to date (${local_sp}; channel latest ${latest})"
+    exit 0
+  fi
+
+  local_sp="$(read_local_sp)"
+  rm -f "$manifest"
+  trap - EXIT
+  if manifest="$(fetch_manifest "$channel" "$arch" 2>/dev/null)"; then
+    latest="$(manifest_get "$manifest" LATEST_SP)"
+    refresh_menu_name "$local_sp" "$latest"
+    rm -f "$manifest"
+  fi
+
+  echo "==> Done. Now identified as ${local_sp}."
+}
+
+main "$@"

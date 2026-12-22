@@ -1,0 +1,11 @@
+PRETTY_NAME="SnipeOS 11 PPC BE"
+NAME="SnipeOS"
+VERSION_ID="11"
+VERSION="11 (bullseye)"
+VERSION_CODENAME=bullseye
+ID=snipeos
+ID_LIKE="debian"
+HOME_URL="https://snipebrowser.com/os"
+SUPPORT_URL="https://snipebrowser.com/os"
+BUG_REPORT_URL="https://snipebrowser.com/os"
+LOGO=snipeos-logo

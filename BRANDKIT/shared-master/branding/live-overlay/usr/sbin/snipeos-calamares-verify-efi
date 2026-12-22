@@ -1,0 +1,36 @@
+#!/bin/bash
+# Verify ESP received an EFI bootloader after Calamares bootloader module.
+set -euo pipefail
+
+ROOT="${1:-}"
+if [[ -z "${ROOT}" ]]; then
+  echo "snipeos-calamares-verify-efi: missing ROOT" >&2
+  exit 1
+fi
+
+if [[ ! -d /sys/firmware/efi ]]; then
+  echo "snipeos-calamares-verify-efi: BIOS/legacy firmware - skip ESP check"
+  exit 0
+fi
+
+esp="${ROOT}/boot/efi"
+if [[ ! -d "${esp}" ]]; then
+  echo "snipeos-calamares-verify-efi: EFI install but ${esp} missing" >&2
+  exit 1
+fi
+
+shopt -s nullglob
+efi_files=(
+  "${esp}"/EFI/ubuntu/*.efi
+  "${esp}"/EFI/BOOT/*.efi
+  "${esp}"/EFI/snipeos/*.efi
+)
+if [[ ${#efi_files[@]} -gt 0 ]]; then
+  echo "snipeos-calamares-verify-efi: OK - EFI bootloader on ESP"
+  ls -la "${efi_files[@]}" || true
+  exit 0
+fi
+
+echo "snipeos-calamares-verify-efi: no *.efi under EFI/ubuntu|BOOT|snipeos" >&2
+find "${esp}" -type f 2>/dev/null | head -50 >&2 || true
+exit 1

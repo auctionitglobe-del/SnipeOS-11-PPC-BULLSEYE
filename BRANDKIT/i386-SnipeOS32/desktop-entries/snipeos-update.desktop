@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Update SnipeOS
+GenericName=System Update
+Comment=Download and apply the next SnipeOS service pack for this channel
+Exec=x-terminal-emulator -e pkexec /usr/bin/snipeos-updater
+TryExec=/usr/bin/snipeos-updater
+Icon=system-software-update
+Terminal=false
+Categories=System;Settings;
+Keywords=upgrade;update;snipeos;service;pack
+StartupNotify=true

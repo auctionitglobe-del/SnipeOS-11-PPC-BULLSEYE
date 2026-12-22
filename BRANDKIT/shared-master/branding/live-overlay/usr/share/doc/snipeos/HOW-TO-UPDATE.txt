@@ -1,0 +1,48 @@
+SnipeOS — How to update
+=======================
+
+Online hub (menu + command line for every channel):
+  https://snipebrowser.com/os/how-to-update.html
+
+Use only the instructions for YOUR OS.
+
+
+1) From the menu (preferred after the helper is installed)
+---------------------------------------------------------
+  Applications → Update SnipeOS
+  (may also be on your Desktop)
+
+  Approve the administrator prompt and wait until it finishes.
+
+
+2) Install the Update menu (once), any of 26 / 13D / SnipeOS32
+-------------------------------------------------------------
+  curl -fsSL https://snipebrowser.com/os/scripts/snipeos-updater-install.sh | sudo bash
+
+  Later checks:
+  sudo snipeos-updater
+
+
+3) Full channel one-liners
+--------------------------
+  SnipeOS 26 (Service Pack 1 path):
+    rm -f /tmp/update.sh && curl -fsSL https://snipebrowser.com/os/update.sh -o /tmp/update.sh && sudo bash /tmp/update.sh
+    Guide: https://snipebrowser.com/os/update.html
+
+  SnipeOS 13D:
+    rm -f /tmp/13D-update.sh && curl -fsSL https://snipebrowser.com/os/13D-update.sh -o /tmp/13D-update.sh && sudo bash /tmp/13D-update.sh
+    Guide: https://snipebrowser.com/os/update-13D.html
+
+  SnipeOS32 (Bookworm i386):
+    Do NOT run the classic 26 update.sh line.
+    Install the menu helper (section 2), then: sudo snipeos-updater
+    Guide: https://snipebrowser.com/os/update-32.html
+
+  Chromebook / SnipeBookOS:
+    Different channel — do not use the commands above.
+
+
+4) Which OS am I on?
+--------------------
+  cat /etc/os-release
+  Look at PRETTY_NAME (13D, SnipeOS32, or classic SnipeOS / Service Pack 1).

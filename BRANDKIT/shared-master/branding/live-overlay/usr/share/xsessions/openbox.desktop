@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Openbox
+Exec=/usr/bin/openbox-session
+Type=Application
+Hidden=true
+NoDisplay=true

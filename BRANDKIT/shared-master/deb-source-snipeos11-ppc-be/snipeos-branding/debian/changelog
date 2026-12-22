@@ -1,0 +1,36 @@
+snipeos-branding (0.2.2+snipeos11ppc1) bullseye; urgency=medium
+
+  * SnipeOS 11 PPC BE identity overlay on the shared 0.2.2 art set.
+  * os-release / lsb-release: SnipeOS 11, Debian bullseye, powerpc/ppc64.
+  * postinst applies os-release as well as lsb-release.
+
+ -- SnipeOS Maintainers <snipeos@localhost>  Tue, 22 Dec 2026 06:30:00 +0100
+
+snipeos-branding (0.2.2) trixie; urgency=medium
+
+  * Ship DaVinci Resolve helper: menu + Desktop link runs
+    snipeos-davinci-helper (seed deps, open Blackmagic download).
+
+ -- SnipeOS Maintainers <snipeos@localhost>  Mon, 12 Oct 2026 12:10:00 +0200
+
+snipeos-branding (0.2.1) trixie; urgency=medium
+
+  * Plymouth: plain rose bgrt-fallback + SnipeOS wordmark watermark
+    (no desktop-wallpaper logo bake-in; suppress Debian logo).
+  * Depend on plymouth-themes for two-step.so on Debian.
+
+ -- SnipeOS Maintainers <snipeos@localhost>  Sun, 11 Oct 2026 14:30:00 +0200
+
+snipeos-branding (0.2.0) resolute; urgency=medium
+
+  * Ship full branding: wallpapers, hicolor icons, Plymouth, SDDM,
+    Calamares slideshow, GRUB background, LXQt wallpaper defaults,
+    os-release and lsb-release overrides.
+
+ -- SnipeOS Maintainers <snipeos@localhost>  Wed, 05 Aug 2026 16:10:00 +0200
+
+snipeos-branding (0.1.0) resolute; urgency=medium
+
+  * Initial packaging skeleton for SnipeOS branding on Lubuntu 26.04.
+
+ -- SnipeOS Maintainers <snipeos@localhost>  Sun, 02 Aug 2026 10:30:00 +0200

@@ -1,0 +1,15 @@
+#!/bin/bash
+# Prepare ISO-pool apt source for Calamares EFI bootloader package install.
+set -euo pipefail
+
+mkdir -p /tmp/calamares-cdrom-sources
+src=/etc/apt/sources.list.d/cdrom.sources
+if [[ ! -f "${src}" ]]; then
+  src=/etc/apt/sources.list.d/cdrom.sources.disabled-cdrom
+fi
+if [[ ! -f "${src}" ]]; then
+  echo "snipeos-calamares-prep-efi-apt: missing cdrom apt source" >&2
+  exit 1
+fi
+cp "${src}" /tmp/calamares-cdrom-sources/cdrom.sources
+echo "snipeos-calamares-prep-efi-apt: using ${src}"

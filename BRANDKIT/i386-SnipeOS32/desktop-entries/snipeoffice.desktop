@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=SnipeOffice
+Comment=Open documents with SnipeOffice
+Exec=/usr/bin/snipeoffice %U
+Icon=/usr/share/pixmaps/snipeoffice.png
+Terminal=false
+Type=Application
+Categories=Office;WordProcessor;Spreadsheet;Presentation;
+MimeType=application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.spreadsheet;application/vnd.oasis.opendocument.presentation;

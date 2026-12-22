@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Snipe Writer
+GenericName=Word Processor
+Comment=Create and edit text documents
+Exec=/usr/bin/snipeoffice --writer %U
+Icon=/opt/SnipeOffice/program/soffice.png
+Terminal=false
+StartupNotify=true
+Categories=Office;WordProcessor;
+MimeType=application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.text-template;application/vnd.oasis.opendocument.text-web;application/vnd.oasis.opendocument.text-master;application/vnd.oasis.opendocument.text-flat-xml;application/vnd.sun.xml.writer;application/vnd.sun.xml.writer.template;application/vnd.sun.xml.writer.global;application/msword;application/vnd.ms-word;application/vnd.ms-word.document.macroEnabled.12;application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.openxmlformats-officedocument.wordprocessingml.template;application/rtf;text/rtf;application/vnd.wordperfect;application/vnd.ms-works;text/x-subrip;text/x-ssa;text/vtt;
+StartupWMClass=libreoffice-writer
+Keywords=Text;Document;Writer;odt;doc;docx;

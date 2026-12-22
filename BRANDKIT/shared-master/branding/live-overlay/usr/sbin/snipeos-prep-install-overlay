@@ -1,0 +1,99 @@
+#!/bin/bash
+# Build a read-only overlay of the install squashfs stack for Calamares unpackfs.
+#
+# Why: casper layers (snipeos/runtime/brandfix) are overlay *deltas* with whiteout
+# char devices (c 0 0). Plain rsync of those squashfs mounts fails (rsync 13) or
+# leaves deletions unapplied. Overlayfs resolves whiteouts; unpackfs then rsyncs
+# the merged view.
+#
+# Live is intentionally omitted: stock Lubuntu only unpacks minimal+standard.
+# The live layer is installer-oriented and whiteouts dracut, which the installed
+# system still needs for Calamares' dracut step. Remaster deltas live in snipeos
+# as full file copies, so skipping live does not drop SnipeOS apps.
+set -euo pipefail
+
+TIP_NAME="${SNIPEOS_INSTALL_TIP:-minimal.standard.live.snipeos.runtime.brandfix}"
+CASPER="${SNIPEOS_CASPER:-/cdrom/casper}"
+BASE=/run/snipeos-install
+MERGED="${BASE}/merged"
+
+cleanup_partial() {
+  umount "${MERGED}" 2>/dev/null || true
+  if [[ -d "${BASE}/loop" ]]; then
+    for d in "${BASE}/loop"/*; do
+      [[ -d "${d}" ]] || continue
+      umount "${d}" 2>/dev/null || true
+    done
+  fi
+}
+
+if findmnt -n "${MERGED}" >/dev/null 2>&1; then
+  echo "snipeos-prep-install-overlay: ${MERGED} already mounted"
+  exit 0
+fi
+
+cleanup_partial
+rm -rf "${BASE}"
+mkdir -p "${MERGED}" "${BASE}/loop"
+
+# Walk tip → parents (same algorithm as casper layerfs-path).
+names=()
+name="${TIP_NAME}"
+while :; do
+  names+=("${name}")
+  parent="${name%.*}"
+  if [[ "${parent}" == "${name}" ]]; then
+    break
+  fi
+  name="${parent}"
+done
+
+# Install stack: drop the live-only segment (minimal.standard.live).
+install_names=()
+for n in "${names[@]}"; do
+  if [[ "${n}" == "minimal.standard.live" ]]; then
+    continue
+  fi
+  install_names+=("${n}")
+done
+
+if [[ ${#install_names[@]} -lt 2 ]]; then
+  echo "snipeos-prep-install-overlay: refused empty/short layer list" >&2
+  exit 1
+fi
+
+# Overlay lowerdir: leftmost = topmost → tip first (casper order).
+lower=""
+for n in "${install_names[@]}"; do
+  sq="${n}.squashfs"
+  mnt="/${sq}"
+  if ! findmnt -n "${mnt}" >/dev/null 2>&1; then
+    src="${CASPER}/${sq}"
+    if [[ ! -f "${src}" ]]; then
+      echo "snipeos-prep-install-overlay: missing ${src}" >&2
+      cleanup_partial
+      exit 1
+    fi
+    mnt="${BASE}/loop/${sq}"
+    mkdir -p "${mnt}"
+    mount -o loop,ro "${src}" "${mnt}"
+  fi
+  if [[ -n "${lower}" ]]; then
+    lower="${lower}:${mnt}"
+  else
+    lower="${mnt}"
+  fi
+done
+
+echo "snipeos-prep-install-overlay: lowerdir=${lower}"
+mount -t overlay overlay -o "lowerdir=${lower}" "${MERGED}"
+
+# Sanity: merged view must not expose whiteout chardevs.
+wo="$(find "${MERGED}" -type c 2>/dev/null | while read -r f; do
+  stat -c '%t %T' "${f}" 2>/dev/null
+done | grep -c '^0 0$' || true)"
+if [[ "${wo}" != "0" ]]; then
+  echo "snipeos-prep-install-overlay: warning: ${wo} whiteouts still visible" >&2
+fi
+
+echo "snipeos-prep-install-overlay: ready at ${MERGED}"

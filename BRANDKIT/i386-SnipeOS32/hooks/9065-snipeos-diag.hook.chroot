@@ -1,0 +1,26 @@
+#!/bin/sh
+# Seed /diag offline toolkit: executable scripts + home shortcut next to Downloads.
+set -e
+
+if [ ! -d /diag ]; then
+  echo "warning: /diag missing from includes — skipping 9065" >&2
+  exit 0
+fi
+
+chmod 755 /diag /diag/lib 2>/dev/null || true
+chmod 644 /diag/README.txt /diag/lib/common.sh 2>/dev/null || true
+chmod 755 /diag/*.sh 2>/dev/null || true
+# Strip CRLF if edited on Windows
+sed -i 's/\r$//' /diag/README.txt /diag/lib/common.sh /diag/*.sh 2>/dev/null || true
+
+# Home folder sibling to Downloads / Desktop
+mkdir -p /etc/skel
+ln -sfn /diag /etc/skel/diag
+
+# Desktop launcher executable bit (pcmanfm)
+if [ -f /etc/skel/Desktop/snipeos-diagnostics.desktop ]; then
+  chmod 755 /etc/skel/Desktop/snipeos-diagnostics.desktop
+  sed -i 's/\r$//' /etc/skel/Desktop/snipeos-diagnostics.desktop 2>/dev/null || true
+fi
+
+echo "SnipeOS /diag offline toolkit ready"
